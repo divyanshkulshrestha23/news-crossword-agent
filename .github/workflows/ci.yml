@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install -r requirements-dev.txt
+      # No network or API keys: the tests use a simulated model and made-up news.
+      - run: python -m pytest -q
+      - name: Every saved puzzle passes the official checker
+        run: find runs puzzles -name "round-*.json" -o -name "final-*.json" -o -name "untrained-*.json" | xargs python check_puzzle.py
+      - name: The player is the same one the creator trained against
+        run: |
+          python - <<'PY'
+          import json
+          from crossword.player import fingerprint
+          logged = {e["player_fingerprint"] for e in json.load(open("runs/improvement-log.json"))}
+          assert logged == {fingerprint()}, f"player changed: trained with {logged}, now {fingerprint()}"
+          PY
+      - name: The playable page matches the saved results
+        run: python -m crossword.site && git diff --exit-code --stat docs

@@ -1,5 +1,9 @@
 # News Crossword Agent
 
+[![CI](https://github.com/divyanshkulshrestha23/news-crossword-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/divyanshkulshrestha23/news-crossword-agent/actions/workflows/ci.yml)
+
+[Play the puzzles](https://divyanshkulshrestha23.github.io/news-crossword-agent/) and watch how each reader did.
+
 Two agents. The **creator** turns one day's news into a 9×9 crossword. The **player** solves it as three readers: a sports fan, an entertainment fan and a current affairs fan. After every round the creator changes itself, using only how the player played, aiming for each reader to solve 5 or 6 of the 8 words.
 
 ## How the creator learns
