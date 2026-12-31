@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+.env
+*.log
+# Cached articles hold full Guardian text, which must not be republished
+/cache/
