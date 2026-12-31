@@ -70,25 +70,28 @@ def scripted(moves, prompts=None):
     return llm
 
 
+READ = [Article("r", "Cat cow ten pig", "other", "x", "https://r", DAY, "")]
+
+
 def test_crossing_letters_appear_and_answers_never_do():
     prompts = []
-    result = play(scripted([("1A", "cat"), ("1D", "COW"), ("2D", "TEN")], prompts), PERSONAS[0], two_words(), [])
+    result = play(scripted([("1A", "cat"), ("1D", "COW"), ("2D", "TEN")], prompts), PERSONAS[0], two_words(), READ)
     assert result == {"persona": "sports_fan", "gave_up": False, "words_solved": 3, "attempts": [
         {"word": "1A", "guess": "CAT"}, {"word": "1D", "guess": "COW"}, {"word": "2D", "guess": "TEN"}]}
     assert "1D: Farm animal (3 letters) C__" in prompts[1]
-    assert "CAT" not in prompts[0] and "COW" not in prompts[1] and "TEN" not in prompts[2]
+    assert not any(w in p for p in prompts for w in ("CAT", "COW", "TEN"))
 
 
 def test_gives_up_at_the_limit_and_bad_guesses_count_as_misses():
     moves = [("1A", "HORSE"), ("2D", "CATS"), ("2D", "")]  # wrong length twice, no idea
-    result = play(scripted(moves), PERSONAS[0], two_words(), [])
+    result = play(scripted(moves), PERSONAS[0], two_words(), READ)
     assert result["gave_up"] and [a["guess"] for a in result["attempts"]] == ["", "", ""]
 
 
 def test_a_word_is_retried_only_after_new_letters():
     prompts = []
     moves = [("1D", "PIG"), ("1A", "CAT"), ("1D", "COW"), ("2D", "")]
-    result = play(scripted(moves, prompts), PERSONAS[2], two_words(), [])
+    result = play(scripted(moves, prompts), PERSONAS[2], two_words(), READ)
     assert "1D:" not in prompts[1]  # nothing new to go on yet
     assert "1D: Farm animal (3 letters) C__ [already wrong: PIG]" in prompts[2]
     assert result["words_solved"] == 2 and not result["gave_up"]
@@ -183,11 +186,27 @@ def test_the_surest_guess_that_fits_is_written():
             return {"articles": []}
         return {"guesses": [{"number": "1A", "guess": "", "sure": 0}, {"number": "1D", "guess": "HORSE", "sure": 10},
                             {"number": "2D", "guess": "TEN", "sure": 7}]}
-    result = play(llm, PERSONAS[0], two_words(), [])
+    result = play(llm, PERSONAS[0], two_words(), READ)
     assert result["attempts"][0] == {"word": "2D", "guess": "TEN"} and result["words_solved"] == 1
 
 
 def test_clue_numbers_are_read_loosely_but_never_dropped_silently():
     assert [player.clue_number(x) for x in ("2D", "2d", "2D: Pop star", " 11 A.", "Pop star")] == ["2D", "2D", "2D", "11A", ""]
     with pytest.raises(RuntimeError, match="No clue numbers"):
-        play(scripted([("Pet", "CAT")]), PERSONAS[0], two_words(), [])
+        play(scripted([("Pet", "CAT")]), PERSONAS[0], two_words(), READ)
+
+
+def test_a_persona_only_knows_what_it_read_until_letters_help():
+    words = [{"id": "1A", "direction": "across", "row": 1, "col": 1, "answer": "EMERY", "clue": "Villa manager"},
+             {"id": "1D", "direction": "down", "row": 1, "col": 1, "answer": "EAGLE", "clue": "Bird"},
+             {"id": "2D", "direction": "down", "row": 1, "col": 5, "answer": "YACHT", "clue": "Boat"}]
+    guesses = [{"number": w["id"], "guess": w["answer"], "sure": 9} for w in words]
+
+    def llm(purpose, prompt, schema):
+        if purpose == "read":
+            return {"articles": [{"headline": "h", "points": ["Unai Emery's side won"]}] if "Villa report" in prompt else []}
+        return {"guesses": [g for g in guesses if g["number"] in schema["properties"]["guesses"]["items"]["properties"]["number"]["enum"]]}
+    story = [Article("v", "Big win", "sports", "sport", "https://v", DAY, "Villa report")]
+    solved = {p.name: play(llm, p, words, story)["words_solved"] for p in PERSONAS}
+    assert solved == {"sports_fan": 1, "entertainment_fan": 0, "current_affairs_fan": 0}
+    assert player.can_know("EMERY", "E___Y", set()) and not player.can_know("EMERY", "E____", set())

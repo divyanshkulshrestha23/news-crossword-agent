@@ -7,8 +7,13 @@ It never changes and keeps nothing between puzzles. For each puzzle a persona:
 3. looks through every open clue, writes the answer it is surest of, and is told only right or
    wrong. Letters from solved words show up in the words that cross them.
 
-Rules enforced by code, not by the prompt: the give-up limit, and that a word can be
-tried a second time only if new crossing letters have appeared since the first try.
+Rules enforced by code, not by the prompt:
+- the give-up limit;
+- at most two wrong guesses per word, and a new try only after new crossing letters;
+- a persona knows what it read. The model behind it knows far more than a sports fan or a film
+  fan does, so a word that is in none of the headlines or the persona's own notes can only be
+  worked out from crossings, once a third of its letters are showing. This looks at the guess,
+  never at the answer, so right and wrong guesses are treated alike.
 A guess that doesn't fit the boxes is never written, as a person counting squares would notice.
 If no guess fits, that is a miss. The answers never appear in a prompt.
 
@@ -100,21 +105,27 @@ def fit(said: str, shown: str) -> str:
     return ""
 
 
+def can_know(guess: str, shown: str, seen: set[str]) -> bool:
+    """True if the persona read this word today, or enough letters are showing to work it out."""
+    return guess in seen or 3 * sum(c != "_" for c in shown) >= len(shown)
+
+
 def play(llm, persona: Persona, words: list[dict], articles: list[Article], trace=lambda line: None) -> dict:
     notes = read(llm, persona, articles)
     for n in notes:
         trace(f"  remembers: {n}")
     headlines = "\n".join(f"- {a.title}" for a in articles) or "(none)"
     remembered = "\n".join(f"- {n}" for n in notes) or "(nothing)"
+    seen = set(re.findall(r"[A-Z]+", f"{headlines} {remembered}".upper()))
     by_id = {w["id"]: w for w in words}
     letters: dict = {}
     solved: set[str] = set()
-    tries: dict[str, list[str]] = {w["id"]: [] for w in words}  # pattern shown at each try
+    tries: dict[str, list[str]] = {w["id"]: [] for w in words}  # letters showing at each try or blank
     wrong: dict[str, list[str]] = {w["id"]: [] for w in words}
     attempts, streak = [], 0
 
     while streak < persona.limit:
-        choices = [w for w in words if w["id"] not in solved and len(tries[w["id"]]) < MAX_TRIES
+        choices = [w for w in words if w["id"] not in solved and len(wrong[w["id"]]) < MAX_TRIES
                    and pattern(w, letters) not in tries[w["id"]]]
         if not choices:
             break
@@ -151,8 +162,10 @@ someone like you would know. Leave a guess empty only if you have no idea for th
                 continue
             shown = pattern(word, letters)
             guess = fit(said, shown)
-            trace(f"  {word['id']} {shown}: thinks {said!r}, {g['sure']}/10" + ("" if guess else ", does not fit"))
-            if guess and guess not in wrong[word["id"]]:
+            known = can_know(guess, shown, seen)
+            trace(f"  {word['id']} {shown}: thinks {said!r}, {g['sure']}/10"
+                  + (", does not fit" if not guess else "" if known else ", but never read about it"))
+            if guess and known and guess not in wrong[word["id"]]:
                 options.append((g["sure"], word, guess))
         # The surest guess is written. With nothing to write, the first open clue counts as a miss.
         _, word, guess = max(options, key=lambda o: o[0], default=(0, choices[0], ""))

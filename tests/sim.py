@@ -59,7 +59,7 @@ class SimLLM:
         return {"reviews": [{"number": i, "fair": True, "fun": 3} for i in range(n)]}
 
     def read(self, prompt):
-        return {"articles": [{"headline": "h", "points": ["a note"]}]}
+        return {"articles": [{"headline": "h", "points": [" ".join(HEAD + sum(BODY.values(), []))]}]}
 
     def play(self, prompt):
         topic = "sports" if "a sports fan" in prompt else "entertainment" if "an entertainment fan" in prompt else "current_affairs"

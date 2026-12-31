@@ -20,6 +20,7 @@ The untrained creator starts with an even mix and no lessons.
 | Building the grid | Code (randomised search) | Language models are unreliable at grid geometry |
 | Playing | Gemini Flash-Lite, temperature 0 | Fixed prompt; its fingerprint is logged every round |
 | Give-up limits, crossing letters, scoring | Code | Rules must always hold |
+| Keeping each reader to what it read | Code | The model knows far more than a sports fan does. A word the reader never saw today can only be worked out from crossing letters |
 
 ## Run it
 
