@@ -115,6 +115,9 @@ Propose {WANTED[group]} words with clues from the news below.
 Rules:
 - {rule}
 - Answers are single English words or names of 3 to 9 letters, A-Z only. Mix short and long ones.
+- The answer should be what the story is about: a person, team, place, title, company or the key thing
+  that happened. Never an incidental word that merely appears in the text.
+- Take each answer from a different story, and prefer stories that many people would talk about.
 - One clue per answer, under 15 words, about this specific news. Never use the answer or a form of it.
 - Skip stories about death, violence or abuse: this is a game.
 - Do not use these answers: {', '.join(sorted(avoid)) or '(none)'}
@@ -144,7 +147,8 @@ def review(llm, words: list[Word]) -> list[Word]:
     listing = "\n".join(f"{i}. {w.clue} -> {w.answer} (from: {w.article.title})" for i, w in enumerate(words))
     prompt = f"""You edit a news crossword. For each clue, decide:
 - fair: does it point to this one answer for somebody who knows the story, and is it true and grammatical?
-- fun (1 to 5): would a casual player enjoy it? 5 is specific, vivid or witty. 1 is dull or a dictionary definition.
+- fun (1 to 5): would a casual player enjoy it? 5 is a specific, vivid or witty clue to something people
+  care about. 1 is dull, obscure, or an answer that is only incidental to the story.
 
 {listing}"""
     verdicts = {r["number"]: r for r in llm("review", prompt, REVIEW_SCHEMA)["reviews"]}
@@ -168,7 +172,7 @@ def create(llm, state: State, articles: list[Article], seed: int = 0, tries: int
                 avoid |= {w.answer for w in written}
                 fresh.extend(written)
         pool.extend(review(llm, fresh))
-        grid = build([Candidate(w.answer, w.group, w.fun / 2) for w in pool], state.mix, seed=seed + attempt)
+        grid = build([Candidate(w.answer, w.group, w.fun / 2, w.article.id) for w in pool], state.mix, seed=seed + attempt)
         if grid:
             break
     else:

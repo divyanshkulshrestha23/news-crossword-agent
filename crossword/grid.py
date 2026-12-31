@@ -27,6 +27,7 @@ class Candidate:
     answer: str
     group: str  # quota group this word counts towards
     quality: float = 0.0  # higher is preferred when several grids are possible
+    story: str = ""  # two words from the same story never share a grid
 
 
 @dataclass(frozen=True)
@@ -136,7 +137,8 @@ def attempt(candidates: list[Candidate], quotas: dict[str, int], rng: random.Ran
     while len(placed) < WORDS and progress:
         progress = False
         for cand in list(pool):
-            if left[cand.group] <= 0 or any(p.candidate.answer == cand.answer for p in placed):
+            if left[cand.group] <= 0 or any(p.candidate.answer == cand.answer or
+                                            (cand.story and p.candidate.story == cand.story) for p in placed):
                 pool.remove(cand)
                 continue
             spots = list(positions(letters, cand.answer))

@@ -74,3 +74,10 @@ def test_words_may_cross_but_not_touch():
 def test_a_word_cannot_lie_on_top_of_another():
     letters = {(r, 0): ch for r, ch in enumerate("STRIKE")}
     assert crossings_if_placed(letters, "STRIKER", 0, 0, "down") is None
+
+
+def test_one_word_per_story():
+    words = [Candidate(c.answer, c.group, 0, f"story{i // 2}") for i, c in enumerate(pool(2))]
+    grid = build(words, QUOTAS, seed=2)
+    stories = [p.candidate.story for p in grid.placed]
+    assert len(set(stories)) == 8

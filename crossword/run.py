@@ -49,9 +49,10 @@ def show(puzzle: dict) -> None:
     print(f"\n{puzzle['puzzle_id']} ({puzzle['news_date']})")
     print("\n".join("  " + " ".join(row.replace("#", ".")) for row in puzzle["grid"]))
     for w in puzzle["words"]:
-        print(f"  {w['id']:>3} {w['clue']} -> {w['answer']}")
+        print(f"  {w['id']:>3} {w['clue']} -> {w['answer']}  [{w['topic']}: {w['source']['title'][:60]}]")
     for p in puzzle["plays"]:
         print(f"  {p['persona']}: {p['words_solved']}/8" + (" (gave up)" if p["gave_up"] else ""))
+        print("      " + ", ".join(f"{a['word']} {a['guess'] or '-'}" for a in p["attempts"]))
 
 
 def log_markdown(entries: list[dict]) -> str:
