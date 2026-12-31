@@ -1,7 +1,8 @@
 """The creator agent: turns one day's news into a crossword.
 
-What it can change about itself is its State: the *mix* of word types in a puzzle, and
-a *playbook* of clue-writing lessons. crossword/learn.py updates both after each round.
+What it can change about itself is its State: the *mix* of word types in a puzzle, a
+*playbook* of clue-writing lessons, and what it has *seen* of how words get solved, which it
+uses to choose between grids. crossword/learn.py updates all three after each round.
 
 Word types ("groups"):
 - headline: the answer is in a headline, which every persona sees;
@@ -19,9 +20,12 @@ from dataclasses import asdict, dataclass, field
 
 from crossword.grid import Candidate, build, usable
 from crossword.news import Article
+from crossword.predict import Rates, grid_chances
 
 TOPICS = ("sports", "entertainment", "current_affairs")
 GROUPS = ("headline", *TOPICS)
+ON_TARGET = 10.0  # what one more persona on target is worth when choosing a grid; a word's fun is worth up to 2.5
+GOOD = 3  # words the reviewer scores below this for fun are used only if there is no other way
 WANTED = {"headline": 16, "sports": 9, "entertainment": 9, "current_affairs": 9}
 
 WRITE_SCHEMA = {
@@ -47,14 +51,14 @@ class State:
 
     mix: dict = field(default_factory=lambda: {g: 2 for g in GROUPS})
     playbook: tuple = ()  # ({"id", "lesson", "evidence", "added_round"}, ...)
-    rates: dict = field(default_factory=dict)  # persona -> word kind -> [solved, seen], see learn.py
+    seen: tuple = ()  # one observation per persona and word played, see predict.py
 
     def to_json(self) -> dict:
-        return {**asdict(self), "playbook": list(self.playbook)}
+        return {**asdict(self), "playbook": list(self.playbook), "seen": list(self.seen)}
 
     @classmethod
     def from_json(cls, d: dict) -> "State":
-        return cls(mix=d["mix"], playbook=tuple(d["playbook"]), rates=d["rates"])
+        return cls(mix=d["mix"], playbook=tuple(d["playbook"]), seen=tuple(d["seen"]))
 
 
 @dataclass(frozen=True)
@@ -169,8 +173,9 @@ Players see only the clue and the date. For each clue, compare it with its story
   to point to this one answer? False if it is vague ("the match", "his team"), leaves out that it is
   women's sport, or is clumsy or ungrammatical.
 - whole: does the answer stand on its own? False if it is a piece of a name that nobody says alone.
-- fun (1 to 5): would a casual player enjoy it? 5 is a specific, vivid or witty clue to something people
-  care about. 1 is dull, obscure, or an answer that is only incidental to the story.
+- fun (1 to 5): would a casual player in India enjoy it? 5 is a specific, vivid or witty clue to something
+  people there talk about. 1 is dull, an answer that is only incidental to the story, or a person or
+  brand most people in India have never heard of.
 
 Clues:
 {listing}
@@ -187,6 +192,13 @@ Clues:
 
 def create(llm, state: State, articles: list[Article], seed: int = 0, tries: int = 4) -> tuple[list[str], list[dict]]:
     """(grid rows, words in puzzle-file format plus a private "group" key)."""
+    rates = Rates(state.seen)
+
+    def prefer(grid) -> float:
+        return ON_TARGET * sum(grid_chances(rates, [(p.candidate.group, p.cells()) for p in grid.placed]).values())
+
+    if not state.seen:
+        prefer = None  # nothing learned yet: take the most tightly crossed grid
     pool: list[Word] = []
     for attempt in range(tries):
         avoid = {w.answer for w in pool}
@@ -197,7 +209,11 @@ def create(llm, state: State, articles: list[Article], seed: int = 0, tries: int
                 avoid |= {w.answer for w in written}
                 fresh.extend(written)
         pool.extend(review(llm, fresh))
-        grid = build([Candidate(w.answer, w.group, w.fun / 2, w.article.id) for w in pool], state.mix, seed=seed + attempt)
+        for words in ([w for w in pool if w.fun >= GOOD], pool):
+            grid = build([Candidate(w.answer, w.group, w.fun / 2, w.article.id) for w in words],
+                         state.mix, seed=seed + attempt, prefer=prefer)
+            if grid:
+                break
         if grid:
             break
     else:

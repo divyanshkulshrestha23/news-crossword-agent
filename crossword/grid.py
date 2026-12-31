@@ -7,7 +7,8 @@
 
 It is a randomised greedy search with restarts: each restart shuffles the
 candidates, places words at their best-crossing position, and keeps the grid
-with the highest score (more crossings, and more preferred candidates).
+with the highest score (more crossings, more preferred candidates, and whatever the
+caller's `prefer` adds).
 """
 
 from __future__ import annotations
@@ -156,7 +157,7 @@ def attempt(candidates: list[Candidate], quotas: dict[str, int], rng: random.Ran
 
 
 def build(candidates: list[Candidate], quotas: dict[str, int], seed: int = 0,
-          seconds: float = 15.0, max_attempts: int | None = None) -> Grid | None:
+          seconds: float = 15.0, max_attempts: int | None = None, prefer=None) -> Grid | None:
     """The best grid found, or None if no grid meets the quotas."""
     if sum(quotas.values()) != WORDS:
         raise ValueError(f"quotas must add up to {WORDS}, got {quotas}")
@@ -170,7 +171,7 @@ def build(candidates: list[Candidate], quotas: dict[str, int], seed: int = 0,
     for _ in range(max_attempts or ATTEMPTS):
         grid = attempt(pool, quotas, rng)
         if grid is not None:
-            score = grid.crossings + sum(p.candidate.quality for p in grid.placed)
+            score = sum(p.candidate.quality for p in grid.placed) + (prefer(grid) if prefer else grid.crossings)
             if score > best_score:
                 best, best_score = grid, score
         if time.monotonic() > deadline:

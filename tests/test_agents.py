@@ -7,6 +7,7 @@ from crossword import learn, player, run, site
 from crossword.creator import GROUPS, State, Word, create, gives_away, problem, review
 from crossword.news import Article
 from crossword.player import PERSONAS, play
+from crossword.predict import Rates, cells, grid_chances
 from tests.sim import SimLLM, articles
 
 DAY = "2026-12-22"
@@ -107,25 +108,47 @@ def test_each_persona_reads_only_its_own_topic_in_full():
 
 # --- learning ---
 
+def played(*groups):
+    """Observations from (kind, share of letters crossed, solved, how many), the same for every persona."""
+    return tuple({"round": 1, "persona": p.name, "kind": k, "crossed": c, "solved": i < solved}
+                 for p in PERSONAS for k, c, solved, n in groups for i in range(n))
+
+
 def test_mix_follows_the_evidence():
-    def rates(h, own, other):
-        return {p.name: {"headline": [h * 40, 40], "own_article": [own * 40, 40], "other_article": [other * 40, 40]}
-                for p in PERSONAS}
     even = State().mix
-    hard, easy = (learn.best_mix(rates(*r), even) for r in ((0.9, 0.8, 0.05), (0.98, 0.95, 0.7)))
+    hard, easy = (learn.best_mix(Rates(played(("headline", 0.2, h, 40), ("own_article", 0.2, own, 40),
+                                              ("other_article", 0.2, other, 40))), even)
+                  for h, own, other in ((36, 32, 2), (39, 38, 28)))
     assert sum(hard.values()) == sum(easy.values()) == 8
     assert hard["headline"] > easy["headline"]
     assert all(hard[g] >= 1 and easy[g] >= 1 for g in GROUPS[1:])
 
 
 def test_mix_is_kept_when_the_gain_is_too_small():
-    counts = {k: [0, 0] for k in learn.KINDS}
-    no_evidence = {p.name: dict(counts) for p in PERSONAS}
-    assert learn.best_mix(no_evidence, State().mix) == State().mix
+    assert learn.best_mix(Rates(()), State().mix) == State().mix
+
+
+def test_crossings_are_used_only_when_the_evidence_is_clear():
+    clear = Rates(played(("other_article", 0.2, 0, 4), ("other_article", 0.4, 3, 4)))
+    assert 0.25 <= clear.cut <= 0.4
+    assert clear.rate("sports_fan", "other_article", 0.4) > 0.5 > clear.rate("sports_fan", "other_article", 0.2)
+    assert Rates(played(("other_article", 0.2, 2, 4), ("other_article", 0.4, 2, 4))).cut is None
+
+
+def test_the_grid_chosen_is_the_one_predicted_to_be_on_target():
+    seen = played(("headline", 0.2, 10, 10), ("own_article", 0.2, 8, 10), ("other_article", 0.1, 0, 10),
+                  ("other_article", 0.5, 9, 10))
+    mix = {"headline": 4, "sports": 2, "entertainment": 1, "current_affairs": 1}
+
+    def chance(state_seen, seed):
+        _, words = create(SimLLM(KNOWS), State(mix=mix, seen=state_seen), articles(DAY), seed=seed)
+        return sum(grid_chances(Rates(seen), [(w["group"], cells(w)) for w in words]).values())
+    pairs = [(chance(seen, s), chance((), s)) for s in range(3)]
+    assert all(a >= b for a, b in pairs) and sum(a for a, _ in pairs) > sum(b for _, b in pairs)
 
 
 def test_lessons_need_evidence_and_may_not_name_answers():
-    words = [{"id": "1A", "answer": "CAT", "clue": "Pet", "group": "headline"}]
+    words = [{"id": "1A", "answer": "CAT", "clue": "Pet", "group": "headline", "direction": "across", "row": 1, "col": 1}]
     plays = [{"persona": p.name, "attempts": [], "gave_up": False, "words_solved": 0} for p in PERSONAS]
     old = {"id": "L1.1", "lesson": "Old", "evidence": ["1A"], "added_round": 1}
 

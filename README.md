@@ -11,7 +11,8 @@ Two agents. The **creator** turns one day's news into a 9×9 crossword. The **pl
 After each round, with no human step:
 
 1. **The mix (code).** It counts how often each reader solves words found in a headline, in an article they read in full, or in an article they didn't read. It then picks the mix of word types with the best chance of putting every reader on 5 or 6, and only switches when the expected gain is worth it.
-2. **The playbook (model).** It studies every clue next to every guess, and may add up to two clue-writing lessons or remove ones that aren't working. Code rejects a lesson that has no evidence from the round, or that names an answer from the puzzle.
+2. **What crossings do (code).** It works out from its own logs whether words with more crossed letters get solved more often, and from what share. It is not given a rule, and ignores crossings until the evidence is clear. It then builds many grids and uses the one predicted to put the most readers on 5 or 6.
+3. **The playbook (model).** It studies every clue next to every guess, and may add up to two clue-writing lessons or remove ones that aren't working. Code rejects a lesson that has no evidence from the round, or that names an answer from the puzzle.
 
 The untrained creator starts with an even mix and no lessons.
 
@@ -57,6 +58,8 @@ Words solved out of 8. The goal is 5 or 6 for every reader. Full detail is in [I
 | 5 | 6 | 5 | 6 | 3 of 3 |
 
 Each round uses a different day's news, so the fairer test is `final`: trained against untrained on the same unseen days.
+
+`python -m experiments.simulate` tests the learning in a simulated world, without any API calls.
 
 Tests need no network or keys: `pip install -r requirements-dev.txt && pytest`
 

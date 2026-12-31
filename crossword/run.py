@@ -5,7 +5,7 @@
 
 Writes:
     runs/train/round-N.json      each puzzle and how it was played
-    runs/creator-state.json      what the creator learned (mix, playbook, solve rates)
+    runs/creator-state.json      what the creator learned (mix, playbook, what it has seen)
     IMPROVEMENT_LOG.md / runs/improvement-log.json
     puzzles/final-N.json         the 3 puzzles to submit
     runs/comparison.json         trained creator vs untrained creator on the same days
@@ -71,6 +71,10 @@ def log_markdown(entries: list[dict]) -> str:
         out += ["", f"## After round {e['round']}", "", f"**Diagnosis:** {c['diagnosis']}", "", "**What changed:**", ""]
         before, after = ("/".join(str(e[k][g]) for g in GROUPS) for k in ("mix_used", "mix_next"))
         out.append(f"- Mix {before} to {after}" if before != after else f"- Mix kept at {before}")
+        x = e["crossings"]
+        out.append(f"- Crossings: words a reader hadn't read about are solved {x['many']['other_article']:.0%} of the time when at "
+                   f"least {x['cut']:.0%} of their letters are crossed, {x['few']['other_article']:.0%} otherwise. Used to choose the next grid"
+                   if x else "- Crossings: no clear effect found yet")
         out += [f"- Added {a['id']}: {a['lesson']} (evidence: {', '.join(a['evidence'])})" for a in c["added"]]
         out += [f"- Removed {r['id']}: {r['reason']}" for r in c["removed"]]
         out += [f"- Rejected by code ({r['why']}): {r['lesson']}" for r in c["rejected"]]
