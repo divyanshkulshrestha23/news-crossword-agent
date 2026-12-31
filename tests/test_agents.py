@@ -62,11 +62,11 @@ def scripted(moves, prompts=None):
 
     def llm(purpose, prompt, schema):
         if purpose == "read":
-            return {"notes": []}
+            return {"articles": []}
         if prompts is not None:
             prompts.append(prompt)
         word, guess = next(moves)
-        return {"word": word, "guess": guess}
+        return {"guesses": [{"clue": word, "guess": guess, "sure": 5}]}
     return llm
 
 
@@ -80,7 +80,7 @@ def test_crossing_letters_appear_and_answers_never_do():
 
 
 def test_gives_up_at_the_limit_and_bad_guesses_count_as_misses():
-    moves = [("1A", "HORSE"), ("1A", "TIGER"), ("9Z", "CAT"), ("2D", "")]  # wrong length twice, no such clue, no idea
+    moves = [("1A", "HORSE"), ("9Z", "CAT"), ("2D", "")]  # wrong length, no such clue, no idea
     result = play(scripted(moves), PERSONAS[0], two_words(), [])
     assert result["gave_up"] and [a["guess"] for a in result["attempts"]] == ["", "", ""]
 
@@ -177,9 +177,11 @@ def test_a_guess_is_written_as_it_fits_the_boxes(said, shown, expected):
     assert player.fit(said, shown) == expected
 
 
-def test_a_guess_that_does_not_fit_gets_one_second_thought():
-    prompts = []
-    moves = [("1A", "HORSE"), ("1A", "CAT"), ("1D", ""), ("2D", ""), ("1D", "")]
-    result = play(scripted(moves, prompts), PERSONAS[0], two_words(), [])
-    assert result["attempts"][0] == {"word": "1A", "guess": "CAT"}
-    assert "HORSE" in prompts[1] and "HORSE" not in prompts[2]
+def test_the_surest_guess_that_fits_is_written():
+    def llm(purpose, prompt, schema):
+        if purpose == "read":
+            return {"articles": []}
+        return {"guesses": [{"clue": "1A", "guess": "", "sure": 0}, {"clue": "1D", "guess": "HORSE", "sure": 10},
+                            {"clue": "2D", "guess": "TEN", "sure": 7}]}
+    result = play(llm, PERSONAS[0], two_words(), [])
+    assert result["attempts"][0] == {"word": "2D", "guess": "TEN"} and result["words_solved"] == 1

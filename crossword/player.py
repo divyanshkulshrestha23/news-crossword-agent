@@ -4,13 +4,13 @@ It never changes and keeps nothing between puzzles. For each puzzle a persona:
 1. reads the full articles on its own topic once, *before* seeing the puzzle, and
    keeps short notes. It plays from the notes, so it can forget, like a person;
 2. sees every headline of the day;
-3. picks a clue, guesses, and is told only right or wrong. Letters from solved
-   words show up in the words that cross them.
+3. looks through every open clue, writes the answer it is surest of, and is told only right or
+   wrong. Letters from solved words show up in the words that cross them.
 
 Rules enforced by code, not by the prompt: the give-up limit, and that a word can be
 tried a second time only if new crossing letters have appeared since the first try.
-A guess that doesn't fit the boxes gets one second thought, as a person counting squares
-would have; after that it is a miss. The answers never appear in a prompt.
+A guess that doesn't fit the boxes is never written, as a person counting squares would notice.
+If no guess fits, that is a miss. The answers never appear in a prompt.
 
 Replay a saved puzzle to see what each persona remembered and said (uses the cached news):
     python -m crossword.player runs/train/round-1.json
@@ -46,12 +46,18 @@ PERSONAS = (
 )
 
 NOTES_SCHEMA = {
-    "type": "object", "required": ["notes"],
-    "properties": {"notes": {"type": "array", "items": {"type": "string"}}},
+    "type": "object", "required": ["articles"],
+    "properties": {"articles": {"type": "array", "items": {
+        "type": "object", "required": ["headline", "points"],
+        "properties": {"headline": {"type": "string"},
+                       "points": {"type": "array", "items": {"type": "string"}}}}}},
 }
-MOVE_SCHEMA = {
-    "type": "object", "required": ["word", "guess"],
-    "properties": {"word": {"type": "string"}, "guess": {"type": "string"}},
+GUESS_SCHEMA = {
+    "type": "object", "required": ["guesses"],
+    "properties": {"guesses": {"type": "array", "items": {
+        "type": "object", "required": ["clue", "guess", "sure"],
+        "properties": {"clue": {"type": "string"}, "guess": {"type": "string"},
+                       "sure": {"type": "integer", "minimum": 0, "maximum": 10}}}}},
 }
 
 
@@ -61,11 +67,11 @@ def read(llm, persona: Persona, articles: list[Article]) -> list[str]:
         return []
     text = "\n\n".join(f"HEADLINE: {a.title}\n{a.body}" for a in mine)
     prompt = f"""You are {persona.about}. You have just read today's articles on your subject.
-Write down what a keen reader would remember an hour later: for each article, two or three short
-points with the names, places, numbers and turning points that stood out. Do not copy sentences.
+Write down what a keen reader would remember an hour later: for every article, two or three short
+points with the people, teams, places, titles and turning points that stood out. Do not copy sentences.
 
 {text}"""
-    return [str(n) for n in llm("read", prompt, NOTES_SCHEMA)["notes"]]
+    return [str(p) for a in llm("read", prompt, NOTES_SCHEMA)["articles"] for p in a["points"][:3]]
 
 
 def pattern(word: dict, letters: dict) -> str:
@@ -117,23 +123,24 @@ What you remember from the articles you read in full:
 Clues you can still try (underscores are unknown letters):
 {clues}
 
-Pick the ONE clue you are most sure about and answer it. The guess must be a single word of exactly
-the right length and must match the letters shown. For a person, give only the name that fits, usually
-the surname. Use only the headlines, what you remember and what
-someone like you would know. If you have no real idea for any clue, pick one and leave the guess empty."""
-        for _ in range(2):
-            move = llm("play", prompt, MOVE_SCHEMA)
-            word = by_id.get(str(move.get("word", "")).strip().upper())
-            if word not in choices:
-                word, move = choices[0], {"guess": ""}
-            said = str(move.get("guess", "")).strip()
+Go through every clue above. For each one, give your best guess and how sure you are, from 0 to 10.
+A guess must be a single word of exactly the right length that matches the letters shown. For a person,
+give only the name that fits, usually the surname. Use only the headlines, what you remember and what
+someone like you would know. Leave a guess empty only if you have no idea for that clue."""
+        options = []
+        for g in llm("play", prompt, GUESS_SCHEMA)["guesses"]:
+            word, said = by_id.get(str(g["clue"]).strip().upper()), str(g["guess"]).strip()
+            if word not in choices or not said:
+                continue
             shown = pattern(word, letters)
             guess = fit(said, shown)
-            trace(f"  {word['id']} {shown}: said {said!r}" + ("" if guess or not said else ", which does not fit"))
-            if guess or not said:
-                break
-            prompt += (f"\n\nYou were about to write {said} for {word['id']}, but it does not fit {shown} "
-                       f"({len(shown)} letters). Think again: change it, or choose another clue.")
+            trace(f"  {word['id']} {shown}: thinks {said!r}, {g['sure']}/10" + ("" if guess else ", does not fit"))
+            if guess and guess not in wrong[word["id"]]:
+                options.append((g["sure"], word, guess))
+        # The surest guess is written. With nothing to write, the first open clue counts as a miss.
+        _, word, guess = max(options, key=lambda o: o[0], default=(0, choices[0], ""))
+        shown = pattern(word, letters)
+        trace(f"  -> {word['id']} {guess or '(no idea)'} {'RIGHT' if guess == word['answer'] else 'miss'}")
         tries[word["id"]].append(shown)
         attempts.append({"word": word["id"], "guess": guess})
         if guess == word["answer"]:

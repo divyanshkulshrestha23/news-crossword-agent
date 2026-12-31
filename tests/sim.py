@@ -59,20 +59,18 @@ class SimLLM:
         return {"reviews": [{"number": i, "fair": True, "fun": 3} for i in range(n)]}
 
     def read(self, prompt):
-        return {"notes": ["a note"]}
+        return {"articles": [{"headline": "h", "points": ["a note"]}]}
 
     def play(self, prompt):
         topic = "sports" if "a sports fan" in prompt else "entertainment" if "an entertainment fan" in prompt else "current_affairs"
-        best = None
+        guesses = []
         for word_id, clue in re.findall(r"^(\d+[AD]): (.*?) \(\d+ letters\)", prompt, re.M):
             answer, group = self.answers[clue]
             kind = "headline" if group == "headline" else "own_article" if group == topic else "other_article"
             # Knowing a word is decided once per persona and clue, as for a real reader.
             known = random.Random(f"{topic}{clue}{len(self.answers)}").random() < self.solve[kind]
-            best = best or (word_id, "")
-            if known:
-                return {"word": word_id, "guess": answer}
-        return {"word": best[0], "guess": best[1]}
+            guesses.append({"clue": word_id, "guess": answer if known else "", "sure": 8 if known else 0})
+        return {"guesses": guesses}
 
     def reflect(self, prompt):
         first = re.search(r"^(\d+[AD]) ", prompt, re.M).group(1)
