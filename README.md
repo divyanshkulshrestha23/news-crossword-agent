@@ -38,6 +38,22 @@ python -m crossword.run final   # 3 unseen days, trained creator against untrain
 python check_puzzle.py puzzles/*.json
 ```
 
+`python -m crossword.site` rebuilds the playable page in `docs/` from the saved puzzles. To replay one puzzle and see what each reader remembered and thought, run `python -m crossword.player runs/train/round-5.json`.
+
+## Training results
+
+Words solved out of 8. The goal is 5 or 6 for every reader. Full detail is in [IMPROVEMENT_LOG.md](IMPROVEMENT_LOG.md).
+
+| Round | Sports fan | Entertainment fan | Current affairs fan | On target |
+|---|---|---|---|---|
+| 1 | 3 | 4 | 5 | 1 of 3 |
+| 2 | 5 | 8 | 7 | 1 of 3 |
+| 3 | 7 | 5 | 6 | 2 of 3 |
+| 4 | 6 | 5 | 5 | 3 of 3 |
+| 5 | 6 | 5 | 6 | 3 of 3 |
+
+Each round uses a different day's news, so the fairer test is `final`: trained against untrained on the same unseen days.
+
 Tests need no network or keys: `pip install -r requirements-dev.txt && pytest`
 
 Indian news comes from [World News API](https://worldnewsapi.com).

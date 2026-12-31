@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eight words from the news</title>
+<meta name="description" content="A news crossword written by an agent that learns from how three readers play it.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/bricolage-grotesque@5/index.min.css">
+<style>
+:root { --paper:#f1f4f8; --sheet:#fff; --ink:#16243f; --soft:#5a6780; --line:#c5cedb; --mark:#ffd952; --word:#fff1b8;
+  --sports_fan:#0b7a55; --entertainment_fan:#b8215a; --current_affairs_fan:#2856c5; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--paper); color:var(--ink); font:17px/1.5 "Bricolage Grotesque Variable","Bricolage Grotesque",system-ui,sans-serif; }
+main { max-width:1040px; margin:0 auto; padding:28px 20px 56px; }
+h1 { font-size:clamp(34px,6vw,58px); line-height:1; letter-spacing:-.03em; font-weight:750; margin:0 0 12px; }
+h2 { font-size:26px; line-height:1.15; letter-spacing:-.015em; margin:56px 0 8px; }
+h3 { font-size:18px; margin:0 0 4px; }
+p { max-width:66ch; margin:0 0 12px; }
+a { color:inherit; text-underline-offset:3px; }
+button, select { font:inherit; color:inherit; }
+button { cursor:pointer; background:var(--sheet); border:1.5px solid var(--ink); border-radius:4px; padding:7px 13px; }
+button:disabled { opacity:.4; cursor:default; }
+button[aria-pressed=true] { background:var(--ink); color:#fff; }
+:focus-visible { outline:3px solid #2856c5; outline-offset:2px; }
+.bar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:22px 0 18px; }
+select { background:var(--sheet); border:1.5px solid var(--ink); border-radius:4px; padding:7px 10px; max-width:100%; }
+.play { display:grid; grid-template-columns:minmax(0,460px) minmax(0,1fr); gap:32px; align-items:start; }
+.board { position:relative; display:grid; grid-template-columns:repeat(9,1fr); aspect-ratio:1; background:var(--ink); border:3px solid var(--ink); gap:1.5px; }
+.cell { position:relative; background:var(--sheet); display:grid; place-items:center; font-weight:650; font-size:clamp(17px,4.6vw,27px); line-height:1; user-select:none; cursor:pointer; }
+.cell.block { background:var(--ink); cursor:default; }
+.cell.inword { background:var(--word); } .cell.here { background:var(--mark); }
+.cell.bad { color:#b3261e; text-decoration:line-through; }
+.cell small { position:absolute; top:2px; left:3px; font-size:10px; font-weight:500; color:var(--soft); line-height:1; }
+#key { position:absolute; opacity:0; width:1px; height:1px; border:0; padding:0; font-size:16px; }
+.now { min-height:52px; margin:12px 0; font-size:18px; line-height:1.35; }
+.clues { list-style:none; margin:0 0 18px; padding:0; }
+.clues li { border-top:1px solid var(--line); }
+.clue { display:grid; grid-template-columns:2.2em 1fr; width:100%; text-align:left; background:none; border:0; border-radius:0; padding:8px 4px; line-height:1.35; }
+.clue b { font-weight:700; } .clue.on { background:var(--word); }
+.clue.done span { color:var(--soft); }
+.src { display:block; padding:0 4px 8px 2.5em; font-size:14.5px; color:var(--soft); line-height:1.35; }
+.reader { color:var(--c); }
+.steps { list-style:none; padding:0; margin:12px 0; } .steps li { padding:3px 0; border-top:1px solid var(--line); }
+.steps .miss { color:var(--soft); }
+.rounds { width:100%; max-width:720px; display:block; margin:14px 0 8px; overflow:visible; }
+.rounds text { font:14px "Bricolage Grotesque Variable",system-ui,sans-serif; fill:var(--ink); }
+.key { display:flex; flex-wrap:wrap; gap:6px 20px; margin:0 0 20px; padding:0; list-style:none; }
+.key i { display:inline-block; width:12px; height:12px; margin-right:7px; background:var(--c); border-radius:50%; }
+.key li:nth-child(2) i { border-radius:0; } .key li:nth-child(3) i { clip-path:polygon(50% 0,100% 100%,0 100%); border-radius:0; }
+details { border-top:1px solid var(--line); padding:10px 0; max-width:720px; } summary { cursor:pointer; font-weight:650; }
+details li { margin:5px 0; }
+footer { margin-top:56px; padding-top:14px; border-top:3px solid var(--ink); color:var(--soft); font-size:15px; }
+[hidden] { display:none !important; }
+@media (max-width:780px) { .play { grid-template-columns:minmax(0,1fr); gap:14px; } main { padding:20px 14px 40px; } }
+</style>
+</head>
+<body>
+<main>
+<h1>Eight words from the news</h1>
+<p>An agent wrote this crossword from one day of Indian news. Play it, then watch how three simulated readers did on the same puzzle.</p>
+
+<div class="bar">
+  <select id="pick" aria-label="Choose a puzzle"></select>
+  <span id="modes" class="bar" style="margin:0"></span>
+</div>
+
+<div class="play">
+  <div>
+    <div class="board" id="board" role="group" aria-label="Crossword grid"></div>
+    <input id="key" aria-label="Type a letter" autocomplete="off" autocapitalize="characters" spellcheck="false">
+    <p class="now" id="now" aria-live="polite"></p>
+    <div class="bar" id="tools" style="margin:0"></div>
+  </div>
+  <div id="side"></div>
+</div>
+
+<section id="learn"></section>
+<section id="proof"></section>
+
+<footer>
+  <p>The answers and clues come from the linked stories, which belong to their publishers. News found with <a href="https://worldnewsapi.com">World News API</a>. <a href="https://github.com/divyanshkulshrestha23/news-crossword-agent">Code by Divyansh Kulshrestha</a>.</p>
+</footer>
+</main>
+<script>
+const DATA = /*DATA*/;
+const READERS = {sports_fan:"Sports fan", entertainment_fan:"Entertainment fan", current_affairs_fan:"Current affairs fan"};
+const $ = id => document.getElementById(id);
+const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+const nice = d => new Date(d + "T00:00:00").toLocaleDateString("en-IN", {day:"numeric", month:"long", year:"numeric"});
+let puzzle, words, typed, wrong, word, at, mode, step;
+
+const cellsOf = w => [...w.answer].map((_, i) => [w.row - 1 + (w.direction === "down" ? i : 0), w.col - 1 + (w.direction === "across" ? i : 0)].join());
+const answerAt = k => { const [r, c] = k.split(",").map(Number); return puzzle.grid[r][c]; };
+const solved = w => cellsOf(w).every(k => typed[k] === answerAt(k));
+
+function open(i) {
+  puzzle = DATA.puzzles[i]; words = puzzle.words.map(w => ({...w, cells: cellsOf(w)}));
+  typed = {}; wrong = new Set(); word = words[0]; at = 0; setMode("you");
+}
+function setMode(m) { mode = m; step = 0; draw(); }
+
+function draw() {
+  $("modes").replaceChildren(...[["you", "Play it"], ...Object.entries(READERS)].map(([id, name]) => {
+    const b = el("button", {type:"button", textContent:name, onclick:() => setMode(id)}); b.setAttribute("aria-pressed", mode === id); return b; }));
+  mode === "you" ? drawPlay() : drawReader();
+}
+function drawBoard(letters, color, activeWord, here) {
+  const numbers = {}; words.forEach(w => numbers[w.cells[0]] = parseInt(w.id));
+  const cells = [];
+  puzzle.grid.forEach((row, r) => [...row].forEach((ch, c) => {
+    const k = r + "," + c;
+    if (ch === "#") return cells.push(el("div", {className:"cell block"}));
+    const n = el("div", {className:"cell", onclick:() => mode === "you" && choose(k)}, letters[k] || "");
+    if (numbers[k]) n.append(el("small", {textContent:numbers[k]}));
+    if (color) n.style.color = color;
+    if (activeWord && activeWord.cells.includes(k)) n.classList.add("inword");
+    if (k === here) n.classList.add("here");
+    if (mode === "you" && wrong.has(k)) n.classList.add("bad");
+    cells.push(n);
+  }));
+  $("board").replaceChildren(...cells);
+}
+const source = w => el("span", {className:"src"}, "From: ", el("a", {href:w.source.url, target:"_blank", rel:"noopener", textContent:w.source.title}));
+
+function drawPlay() {
+  drawBoard(typed, "", word, word.cells[at]);
+  const count = words.filter(solved).length;
+  $("now").textContent = count === 8 ? "All 8 solved. Now see how the three readers did." : `${word.id}. ${word.clue} (${word.answer.length} letters)`;
+  $("tools").replaceChildren(
+    el("button", {type:"button", textContent:"Check letters", onclick:() => { wrong = new Set(Object.keys(typed).filter(k => typed[k] !== answerAt(k))); draw(); $("now").textContent = wrong.size ? `${wrong.size} wrong ${wrong.size > 1 ? "letters are" : "letter is"} crossed out.` : "No mistakes so far."; }}),
+    el("button", {type:"button", textContent:"Show this word", onclick:() => { word.cells.forEach(k => { typed[k] = answerAt(k); wrong.delete(k); }); draw(); }}),
+    el("span", {textContent:`${count} of 8 solved`}));
+  $("side").replaceChildren(...["across", "down"].flatMap(d => [el("h3", {textContent:d[0].toUpperCase() + d.slice(1)}),
+    el("ul", {className:"clues"}, ...words.filter(w => w.direction === d).sort((a, b) => parseInt(a.id) - parseInt(b.id)).map(w => {
+      const b = el("button", {type:"button", className:"clue" + (w === word ? " on" : "") + (solved(w) ? " done" : ""), onclick:() => { word = w; at = 0; draw(); focusKey(); if (innerWidth <= 780) $("board").scrollIntoView(); }},
+        el("b", {textContent:parseInt(w.id)}), el("span", {textContent:`${w.clue} (${w.answer.length})`}));
+      const li = el("li", {}, b); if (solved(w)) li.append(source(w)); return li; }))]));
+}
+function focusKey() { $("key").focus({preventScroll:true}); }
+function choose(k) {
+  const here = words.filter(w => w.cells.includes(k));
+  word = here.includes(word) && word.cells[at] === k ? here.find(w => w !== word) || word : here.includes(word) ? word : here[0];
+  at = word.cells.indexOf(k); draw(); focusKey();
+}
+function type(ch) {
+  if (mode !== "you") return;
+  const k = word.cells[at]; typed[k] = ch; wrong.delete(k);
+  if (at < word.cells.length - 1) at++;
+  draw();
+}
+$("key").addEventListener("input", e => { const ch = e.target.value.toUpperCase().replace(/[^A-Z]/g, "").slice(-1); e.target.value = ""; if (ch) type(ch); });
+$("key").addEventListener("keydown", e => {
+  const move = {ArrowRight:[0,1], ArrowLeft:[0,-1], ArrowDown:[1,0], ArrowUp:[-1,0]}[e.key];
+  if (e.key === "Backspace") {
+    e.preventDefault(); const k = word.cells[at];
+    if (!typed[k] && at > 0) at--;
+    delete typed[word.cells[at]]; wrong.delete(word.cells[at]); draw();
+  } else if (move) {
+    e.preventDefault(); const [r, c] = word.cells[at].split(",").map(Number), k = [r + move[0], c + move[1]].join();
+    const next = words.filter(w => w.cells.includes(k)); if (!next.length) return;
+    const dir = move[0] ? "down" : "across"; word = next.find(w => w.direction === dir) || next[0]; at = word.cells.indexOf(k); draw();
+  }
+});
+
+function drawReader() {
+  const play = puzzle.plays.find(p => p.persona === mode), color = `var(--${mode})`, letters = {}, byId = Object.fromEntries(words.map(w => [w.id, w]));
+  play.attempts.slice(0, step).forEach(a => { const w = byId[a.word]; if (a.guess === w.answer) w.cells.forEach((k, i) => letters[k] = w.answer[i]); });
+  const last = step ? play.attempts[step - 1] : null, over = step === play.attempts.length;
+  drawBoard(letters, color, last && byId[last.word], null);
+  const say = a => { const w = byId[a.word]; return a.guess === w.answer ? `${w.id}: wrote ${a.guess}. Right.` : a.guess ? `${w.id}: wrote ${a.guess}. Wrong, it was ${w.answer}.` : `${w.id}: had no idea.`; };
+  $("now").textContent = !last ? "Step through every move this reader made." : over ? `${say(last)} Finished with ${play.words_solved} of 8${play.gave_up ? ", after giving up" : ""}.` : say(last);
+  const go = n => () => { step = n; draw(); };
+  $("tools").replaceChildren(
+    el("button", {type:"button", textContent:"Next move", disabled:over, onclick:go(step + 1)}),
+    el("button", {type:"button", textContent:"Show all moves", disabled:over, onclick:go(play.attempts.length)}),
+    el("button", {type:"button", textContent:"Start again", disabled:!step, onclick:go(0)}));
+  const reads = {sports_fan:"sports", entertainment_fan:"films, music and celebrities", current_affairs_fan:"politics, business and technology"}[mode];
+  const limit = {sports_fan:3, entertainment_fan:4, current_affairs_fan:6}[mode];
+  const title = el("h3", {className:"reader", textContent:READERS[mode]}); title.style.setProperty("--c", color);
+  $("side").replaceChildren(title, el("p", {textContent:`Read today's stories on ${reads} in full, and only the headlines of everything else. Gives up after ${limit} misses in a row. The goal is 5 or 6 words solved.`}),
+    el("ol", {className:"steps"}, ...play.attempts.slice(0, step).map(a => el("li", {className:a.guess === byId[a.word].answer ? "" : "miss", textContent:say(a) + " " + byId[a.word].clue}))));
+}
+
+function chart() {
+  const W = 720, L = 78, x = n => L + n * (W - L - 20) / 8, H = 44, rows = DATA.log.length, top = 30;
+  const shapes = [(cx, cy, c) => `<circle cx="${cx}" cy="${cy}" r="7" fill="${c}"/>`, (cx, cy, c) => `<rect x="${cx - 6.5}" y="${cy - 6.5}" width="13" height="13" fill="${c}"/>`,
+    (cx, cy, c) => `<path d="M${cx} ${cy - 8}L${cx + 8} ${cy + 6}L${cx - 8} ${cy + 6}Z" fill="${c}"/>`];
+  let s = `<rect x="${x(4.5)}" y="${top - 8}" width="${x(6.5) - x(4.5)}" height="${rows * H + 8}" fill="var(--mark)" opacity=".55"/><text x="${x(5.5)}" y="14" text-anchor="middle">Goal: 5 or 6</text>`;
+  DATA.log.forEach((e, r) => {
+    const y = top + r * H + H / 2 - 4;
+    s += `<text x="0" y="${y + 5}">Round ${e.round}</text><line x1="${x(0)}" x2="${x(8)}" y1="${y}" y2="${y}" stroke="var(--line)" stroke-width="1.5"/>`;
+    const same = {};
+    Object.keys(READERS).forEach((p, i) => { const n = e.solved[p], k = same[n] = (same[n] || 0) + 1; s += shapes[i](x(n) + (k - 1) * 19, y, `var(--${p})`); });
+  });
+  for (let n = 0; n <= 8; n++) s += `<text x="${x(n)}" y="${top + rows * H + 16}" text-anchor="middle">${n}</text>`;
+  const words = DATA.log.map(e => `Round ${e.round}: ` + Object.entries(e.solved).map(([p, n]) => `${READERS[p]} ${n}`).join(", ")).join(". ");
+  return `<svg class="rounds" viewBox="0 0 ${W} ${top + rows * H + 24}" role="img" aria-label="Words solved out of 8. ${words}">${s}</svg>`;
+}
+if (DATA.log.length) {
+  const box = $("learn");
+  box.append(el("h2", {textContent:"How the crossword writer learned"}), el("p", {textContent:"It made five puzzles, each from a different day. After each one it looked at how the readers played and changed itself, with nobody editing it in between. The chart shows how many of the 8 words each reader solved."}));
+  box.insertAdjacentHTML("beforeend", chart());
+  box.append(el("ul", {className:"key"}, ...Object.entries(READERS).map(([p, n]) => { const li = el("li", {}, el("i"), n); li.style.setProperty("--c", `var(--${p})`); return li; })));
+  const mix = m => `${m.headline} from headlines, ${m.sports} sports, ${m.entertainment} entertainment, ${m.current_affairs} current affairs`;
+  DATA.log.forEach(e => {
+    const same = JSON.stringify(e.mix_used) === JSON.stringify(e.mix_next), c = e.playbook;
+    box.append(el("details", {}, el("summary", {textContent:`What it changed after round ${e.round}`}), el("ul", {},
+      el("li", {textContent:same ? `Kept its mix of words: ${mix(e.mix_next)}.` : `Changed its mix of words to ${mix(e.mix_next)}.`}),
+      ...c.added.map(a => el("li", {textContent:"New lesson: " + a.lesson})), ...c.removed.map(a => el("li", {textContent:"Dropped a lesson: " + a.reason})))));
+  });
+}
+if (DATA.comparison) {
+  const t = DATA.comparison.trained, u = DATA.comparison.untrained;
+  $("proof").append(el("h2", {textContent:"Did the learning help?"}), el("p", {textContent:`On the same three new days, ${t.on_target} of ${t.out_of} scores hit the goal with the trained writer, and ${u.on_target} of ${u.out_of} with an untrained one.`}));
+}
+$("pick").append(...["final", "train"].filter(g => DATA.puzzles.some(p => p.puzzle_id.startsWith(g))).map(g => { const o = el("optgroup", {label:g === "final" ? "Final puzzles" : "Practice rounds"});
+  DATA.puzzles.forEach((p, i) => p.puzzle_id.startsWith(g) && o.append(el("option", {value:i, textContent:`${g === "final" ? "Puzzle" : "Round"} ${p.puzzle_id.split("-")[1]}, news of ${nice(p.news_date)}`}))); return o; }));
+$("pick").onchange = e => open(+e.target.value);
+$("pick").value = DATA.first; open(DATA.first);
+</script>
+</body>
+</html>

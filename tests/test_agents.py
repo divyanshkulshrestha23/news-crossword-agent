@@ -3,7 +3,7 @@ import json
 import pytest
 
 from check_puzzle import check
-from crossword import learn, player, run
+from crossword import learn, player, run, site
 from crossword.creator import GROUPS, State, Word, create, gives_away, problem
 from crossword.news import Article
 from crossword.player import PERSONAS, play
@@ -163,6 +163,8 @@ def test_train_then_final_writes_valid_files(tmp_path):
         assert check(puzzle) == [] and puzzle["puzzle_id"] == f"final-{i}"
         assert "group" not in puzzle["words"][0]
     assert results["trained"]["out_of"] == results["untrained"]["out_of"] == 9
+    page = site.build(tmp_path).read_text()
+    assert "/*DATA*/" not in page and all(f'"final-{i}"' in page for i in (1, 2, 3)) and '"first": 0' in page
 
 
 def test_player_never_receives_an_answer_or_the_playbook(tmp_path):
