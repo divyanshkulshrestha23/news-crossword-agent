@@ -209,6 +209,7 @@ if (DATA.log.length) {
     const same = JSON.stringify(e.mix_used) === JSON.stringify(e.mix_next), c = e.playbook;
     box.append(el("details", {}, el("summary", {textContent:`What it changed after round ${e.round}`}), el("ul", {},
       el("li", {textContent:same ? `Kept its mix of words: ${mix(e.mix_next)}.` : `Changed its mix of words to ${mix(e.mix_next)}.`}),
+      ...(e.crossings ? [el("li", {textContent:`Found that words a reader never read about are solved ${Math.round(100 * e.crossings.many.other_article)}% of the time when at least ${Math.round(100 * e.crossings.cut)}% of their letters are crossed, and ${Math.round(100 * e.crossings.few.other_article)}% otherwise. It chose the next grid with this in mind.`})] : []),
       ...c.added.map(a => el("li", {textContent:"New lesson: " + a.lesson})), ...c.removed.map(a => el("li", {textContent:"Dropped a lesson: " + a.reason})))));
   });
 }

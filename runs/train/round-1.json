@@ -2,52 +2,24 @@
   "puzzle_id": "train-1",
   "news_date": "2026-12-22",
   "grid": [
-    "#########",
-    "###SONNET",
-    "T##W#####",
-    "R##I##G##",
-    "U##F##A#D",
-    "MONTECITO",
-    "P#I###E#V",
-    "##K###T#A",
-    "##EMERY#L"
+    "EISENKOT#",
+    "#####A###",
+    "##EMERY##",
+    "#####N###",
+    "#####AMMA",
+    "###B#T#E#",
+    "###CLAUDE",
+    "###C#K#A#",
+    "ADHIKARI#"
   ],
   "words": [
     {
       "id": "1A",
       "direction": "across",
-      "row": 2,
-      "col": 4,
-      "answer": "SONNET",
-      "clue": "One of the two upgraded Claude AI models launched by Anthropic",
-      "topic": "current_affairs",
-      "source": {
-        "title": "Anthropic Launches Claude 5.6 Models With Tighter Safeguards",
-        "url": "https://www.ndtv.com/world-news/anthropic-launches-claude-5-6-models-with-tighter-safeguards-12496948",
-        "published_date": "2026-12-22"
-      }
-    },
-    {
-      "id": "1D",
-      "direction": "down",
-      "row": 2,
-      "col": 4,
-      "answer": "SWIFT",
-      "clue": "Pop superstar who joined Donna Kelce to cheer Travis Kelce.",
-      "topic": "entertainment",
-      "source": {
-        "title": "Taylor Swift Joins Donna Kelce To Cheer Travis Kelce Against Patriots",
-        "url": "https://sports.ndtv.com/us/nfl/taylor-swift-joins-donna-kelce-in-kansas-city-chiefs-suite-as-travis-kelce-gets-family-support-against-new-england-patriots-12497044",
-        "published_date": "2026-12-22"
-      }
-    },
-    {
-      "id": "2D",
-      "direction": "down",
-      "row": 3,
+      "row": 1,
       "col": 1,
-      "answer": "TRUMP",
-      "clue": "US President-elect meeting Israel's Eisenkot to discuss Iran and Gaza.",
+      "answer": "EISENKOT",
+      "clue": "The new Israeli Prime Minister set to meet US President Donald Trump at Mar-a-Lago.",
       "topic": "current_affairs",
       "source": {
         "title": "Israel's Eisenkot To Meet Trump Today, Iran, Gaza Among Key Issues On Agenda",
@@ -56,44 +28,58 @@
       }
     },
     {
-      "id": "3D",
+      "id": "2D",
       "direction": "down",
-      "row": 4,
-      "col": 7,
-      "answer": "GAIETY",
-      "clue": "The Mumbai theatre hosting a historic early morning screening for the superstar's release.",
-      "topic": "entertainment",
-      "source": {
-        "title": "SRK's King Release: Dhols, Rallies And 5:30 AM Show Planned For Fans",
-        "url": "https://www.ndtv.com/entertainment/shah-rukh-khans-king-release-dhols-rallies-and-5-30-am-show-planned-for-fans-12500330",
-        "published_date": "2026-12-22"
-      }
-    },
-    {
-      "id": "4D",
-      "direction": "down",
-      "row": 5,
-      "col": 9,
-      "answer": "DOVAL",
-      "clue": "National Security Adviser present at the unveiling of the Delhi Declaration",
+      "row": 1,
+      "col": 6,
+      "answer": "KARNATAKA",
+      "clue": "The Indian state where newly appointed Supreme Court Judge KM Nataraj served as Additional Advocate General.",
       "topic": "current_affairs",
       "source": {
-        "title": "India And Saudi Arabia Unveil Delhi Declaration On Religious Harmony, Counter Extremism",
-        "url": "https://www.ndtv.com/world-news/india-and-saudi-arabia-unveil-delhi-declaration-on-religious-harmony-counter-extremism-12499831",
+        "title": "Justice KM Nataraj: Farmer's Son Now Top Court Judge, Future Chief Justice",
+        "url": "https://www.ndtv.com/india-news/justice-km-nataraj-farmers-son-now-top-court-judge-future-chief-justice-12499426",
         "published_date": "2026-12-22"
       }
     },
     {
-      "id": "5A",
+      "id": "3A",
       "direction": "across",
-      "row": 6,
-      "col": 1,
-      "answer": "MONTECITO",
-      "clue": "The quiet California destination where the couple planned to spend their Christmas holidays.",
+      "row": 3,
+      "col": 3,
+      "answer": "EMERY",
+      "clue": "Aston Villa manager who celebrated a 2-0 victory over Chelsea as his perfect early Christmas present.",
+      "topic": "sports",
+      "source": {
+        "title": "Alysson Scores Twice As 10-Man Aston Villa Beat Chelsea 2-0",
+        "url": "https://sports.ndtv.com/english-premier-league/alysson-scores-twice-as-10-man-aston-villa-beat-chelsea-2-0-12496730",
+        "published_date": "2026-12-22"
+      }
+    },
+    {
+      "id": "4A",
+      "direction": "across",
+      "row": 5,
+      "col": 6,
+      "answer": "AMMA",
+      "clue": "The Malayalam TV serial exploring motherhood and a child's search for her parent that completed around 1,000 episodes.",
       "topic": "entertainment",
       "source": {
-        "title": "Prince Harry and Meghan Markle skip private jet and fly commercial to the US with Archie and Lilibet for Christmas",
-        "url": "https://timesofindia.indiatimes.com/etimes/trending/prince-harry-and-meghan-markle-skip-private-jet-and-fly-commercial-to-the-us-with-archie-and-lilibet-for-christmas/articleshow/136937083.cms",
+        "title": "​From Chandanamazha to Mounaragam: Malayalam TV serials that crossed 1,000 episodes​",
+        "url": "https://timesofindia.indiatimes.com/tv/news/malayalam/from-chandanamazha-to-mounaragam-malayalam-tv-serials-that-crossed-1000-episodes/photostory/136946312.cms",
+        "published_date": "2026-12-22"
+      }
+    },
+    {
+      "id": "5D",
+      "direction": "down",
+      "row": 5,
+      "col": 8,
+      "answer": "MEDAI",
+      "clue": "The Bengaluru venue that issued an apology and approached police after a clash between a dancer and a comedian.",
+      "topic": "entertainment",
+      "source": {
+        "title": "Bengaluru venue breaks silence on Bharatanatyam show vs stand-up comic timing clash",
+        "url": "https://www.indiatoday.in/entertainment/story/pravit-arora-controversy-medai-bengaluru-apologises-approaches-police-3066522-2026-12-22",
         "published_date": "2026-12-22"
       }
     },
@@ -101,27 +87,41 @@
       "id": "6D",
       "direction": "down",
       "row": 6,
-      "col": 3,
-      "answer": "NIKE",
-      "clue": "Sportswear brand whose initial deal with Michael Jordan in 1984 paid $500,000 annually",
+      "col": 4,
+      "answer": "BCCI",
+      "clue": "The Indian cricket board that postponed a scheduled virtual selection meeting for the upcoming tour of Zimbabwe.",
       "topic": "sports",
       "source": {
-        "title": "The 1992 Michael Jordan Fan Moment That Nearly Ended In A Car Crash",
-        "url": "https://sports.ndtv.com/us/nba/the-1992-michael-jordan-fan-moment-that-nearly-ended-in-a-car-crash-12497333",
+        "title": "India ODI squad announcement for Zimbabwe series Highlights: Wait continues, Ishan vs Tilak for captaincy",
+        "url": "https://www.indiatoday.in/sports/cricket/story/india-squad-zimbabwe-odi-series-announcement-gill-ishan-rohit-live-updates-3066398-2026-12-22",
         "published_date": "2026-12-22"
       }
     },
     {
       "id": "7A",
       "direction": "across",
-      "row": 9,
-      "col": 3,
-      "answer": "EMERY",
-      "clue": "Aston Villa manager who celebrated their victory over Chelsea as a fantastic Christmas present",
-      "topic": "sports",
+      "row": 7,
+      "col": 4,
+      "answer": "CLAUDE",
+      "clue": "The name of the AI models upgraded to version 5.6 by Anthropic with tighter safeguards.",
+      "topic": "current_affairs",
       "source": {
-        "title": "Alysson Scores Twice As 10-Man Aston Villa Beat Chelsea 2-0",
-        "url": "https://sports.ndtv.com/english-premier-league/alysson-scores-twice-as-10-man-aston-villa-beat-chelsea-2-0-12496730",
+        "title": "Anthropic Launches Claude 5.6 Models With Tighter Safeguards",
+        "url": "https://www.ndtv.com/world-news/anthropic-launches-claude-5-6-models-with-tighter-safeguards-12496948",
+        "published_date": "2026-12-22"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 9,
+      "col": 1,
+      "answer": "ADHIKARI",
+      "clue": "The West Bengal Chief Minister who announced JSW Group's proposed Rs 45,000 crore investment in Singur.",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Tata, goodbye; JSW, hello? Singur eyes a revival",
+        "url": "https://economictimes.indiatimes.com/news/company/corporate-trends/jsw-group-proposes-rs-45000-crore-investment-in-singur-plans-ev-plant-industrial-park-and-township/articleshow/136945136.cms",
         "published_date": "2026-12-22"
       }
     }
@@ -131,106 +131,94 @@
       "persona": "sports_fan",
       "attempts": [
         {
-          "word": "1D",
-          "guess": "SWIFT"
-        },
-        {
-          "word": "7A",
+          "word": "3A",
           "guess": "EMERY"
         },
         {
-          "word": "2D",
-          "guess": "TRUMP"
+          "word": "7A",
+          "guess": "CLAUDE"
         },
         {
           "word": "1A",
           "guess": ""
         },
         {
-          "word": "3D",
+          "word": "2D",
           "guess": ""
         },
         {
-          "word": "4D",
+          "word": "4A",
           "guess": ""
         }
       ],
       "gave_up": true,
-      "words_solved": 3
+      "words_solved": 2
     },
     {
       "persona": "entertainment_fan",
       "attempts": [
         {
-          "word": "1D",
-          "guess": "SWIFT"
+          "word": "5D",
+          "guess": "MEDAI"
         },
         {
-          "word": "2D",
-          "guess": "TRUMP"
-        },
-        {
-          "word": "5A",
-          "guess": "MONTECITO"
-        },
-        {
-          "word": "3D",
-          "guess": "GAIETY"
+          "word": "7A",
+          "guess": "CLAUDE"
         },
         {
           "word": "1A",
           "guess": ""
         },
         {
-          "word": "4D",
+          "word": "2D",
           "guess": ""
         },
         {
-          "word": "6D",
+          "word": "3A",
           "guess": ""
         },
         {
-          "word": "7A",
+          "word": "4A",
           "guess": ""
         }
       ],
       "gave_up": true,
-      "words_solved": 4
+      "words_solved": 2
     },
     {
       "persona": "current_affairs_fan",
       "attempts": [
         {
-          "word": "1D",
-          "guess": "SWIFT"
+          "word": "1A",
+          "guess": "EISENKOT"
         },
         {
           "word": "2D",
-          "guess": "TRUMP"
+          "guess": "KARNATAKA"
         },
         {
-          "word": "4D",
-          "guess": "DOVAL"
+          "word": "7A",
+          "guess": "CLAUDE"
         },
         {
-          "word": "5A",
-          "guess": "MONTECITO"
+          "word": "3A",
+          "guess": ""
         },
         {
-          "word": "1A",
-          "guess": "SONNET"
+          "word": "4A",
+          "guess": ""
         },
         {
-          "word": "3D",
+          "word": "8A",
+          "guess": "ADHIKARI"
+        },
+        {
+          "word": "5D",
           "guess": ""
         },
         {
           "word": "6D",
-          "guess": ""
-        },
-        {
-          "word": "7A",
-          "guess": ""
+          "guess": "BCCI"
         }
       ],
       "gave_up": false,

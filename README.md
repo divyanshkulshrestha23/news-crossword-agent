@@ -51,11 +51,13 @@ Words solved out of 8. The goal is 5 or 6 for every reader. Full detail is in [I
 
 | Round | Sports fan | Entertainment fan | Current affairs fan | On target |
 |---|---|---|---|---|
-| 1 | 3 | 4 | 5 | 1 of 3 |
-| 2 | 5 | 8 | 7 | 1 of 3 |
-| 3 | 7 | 5 | 6 | 2 of 3 |
-| 4 | 6 | 5 | 5 | 3 of 3 |
+| 1 | 2 | 2 | 5 | 1 of 3 |
+| 2 | 6 | 5 | 6 | 3 of 3 |
+| 3 | 6 | 5 | 5 | 3 of 3 |
+| 4 | 6 | 5 | 7 | 2 of 3 |
 | 5 | 6 | 5 | 6 | 3 of 3 |
+
+After round 1 it moved from 2 headline words to 5. By round 4 it had also worked out that a word a reader never read about is almost never solved unless a third of its letters are crossed. That is the player's real rule, which the creator is never told.
 
 Each round uses a different day's news, so the fairer test is `final`: trained against untrained on the same unseen days.
 

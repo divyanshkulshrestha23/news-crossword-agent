@@ -2,56 +2,42 @@
   "puzzle_id": "train-2",
   "news_date": "2026-12-23",
   "grid": [
-    "#####V###",
-    "#G#FLAGG#",
-    "#A#E#I###",
-    "#V#R#B#K#",
-    "#AYODHYA#",
-    "#S#Z#A#R#",
-    "#K###V#I#",
-    "LAZIO##U#",
-    "#R###NASA"
+    "TRISHUL##",
+    "###A###A#",
+    "#S#L###X#",
+    "#HIMACHAL",
+    "#A#A#H#R#",
+    "CHENNAI##",
+    "#####D###",
+    "#####H###",
+    "##AMJAD##"
   ],
   "words": [
     {
-      "id": "1D",
-      "direction": "down",
+      "id": "1A",
+      "direction": "across",
       "row": 1,
-      "col": 6,
-      "answer": "VAIBHAV",
-      "clue": "Young cricketer whose historic debut act broke the internet.",
-      "topic": "sports",
+      "col": 1,
+      "answer": "TRISHUL",
+      "clue": "The three-pronged operation name proposed by Revanth Reddy for the Congress party's political resurgence.",
+      "topic": "current_affairs",
       "source": {
-        "title": "\"Homework\" After Historic Debut? Vaibhav Sooryavanshi's Act Breaks Internet",
-        "url": "https://sports.ndtv.com/india-vs-sri-lanka-2026-27/homework-after-historic-debut-vaibhav-sooryavanshis-act-during-1st-sri-lanka-t20i-breaks-internet-12501807",
+        "title": "Why Revanth Reddy wants Sonia Gandhi proactive in Congress again",
+        "url": "https://www.indiatoday.in/india-today-insight/story/why-revanth-reddy-wants-sonia-gandhi-proactive-in-congress-again-3067599-2026-12-23",
         "published_date": "2026-12-23"
       }
     },
     {
       "id": "2D",
       "direction": "down",
-      "row": 2,
-      "col": 2,
-      "answer": "GAVASKAR",
-      "clue": "Former Indian cricketer labeled a dictator while Gautam Gambhir faced backing.",
-      "topic": "sports",
-      "source": {
-        "title": "Sunil Gavaskar was a dictator: Former cricketer backs under-fire Gautam Gambhir",
-        "url": "https://www.indiatoday.in/sports/cricket/story/gautam-gambhir-controversy-ashok-malhotra-sunil-gavaskar-dictator-bcci-media-advisory-3067632-2026-12-23",
-        "published_date": "2026-12-23"
-      }
-    },
-    {
-      "id": "3A",
-      "direction": "across",
-      "row": 2,
+      "row": 1,
       "col": 4,
-      "answer": "FLAGG",
-      "clue": "Basketball player who scored 29 points as his team stunned the Warriors.",
-      "topic": "sports",
+      "answer": "SALMAN",
+      "clue": "Bollywood superstar whose upcoming film with Nayanthara will have its title revealed on his birthday.",
+      "topic": "entertainment",
       "source": {
-        "title": "Cooper Flagg Scores 29 As Mavericks Stun Short-Handed Warriors 128-118",
-        "url": "https://sports.ndtv.com/us/nba/dallas-mavericks-stun-short-handed-golden-state-warriors-128-118-after-rare-defense-fails-to-stop-cooper-flagg-12502886",
+        "title": "Salman's Film With Nayanthara On Track, Makers To Reveal Title On His Birthday",
+        "url": "https://www.ndtv.com/entertainment/salman-khans-film-with-nayanthara-on-track-makers-to-reveal-title-on-his-61st-birthday-12504260",
         "published_date": "2026-12-23"
       }
     },
@@ -59,37 +45,23 @@
       "id": "3D",
       "direction": "down",
       "row": 2,
-      "col": 4,
-      "answer": "FEROZ",
-      "clue": "The actor who wore a Western-inspired poncho in the film \"Khotey Sikkay\".",
-      "topic": "entertainment",
+      "col": 8,
+      "answer": "AXAR",
+      "clue": "The Indian all-rounder who took 4 for 26 to help defeat Sri Lanka in the first T20I.",
+      "topic": "sports",
       "source": {
-        "title": "Sholay To Janbaaz: How 'OG Cowboy' Clint Eastwood's Films Inspired Bollywood",
-        "url": "https://www.ndtv.com/entertainment/sholay-to-jaanbaaz-how-clint-eastwoods-spaghetti-westerns-inspired-bollywood-blockbusters-12502854",
+        "title": "SKY Pays Tribute To \"Most Underrated\" Indian Cricketer After 1st T20I vs SL",
+        "url": "https://sports.ndtv.com/india-vs-sri-lanka-2026-27/suryakumar-yadav-pays-tribute-to-most-underrated-indian-cricketer-after-star-performance-in-1st-t20i-vs-sl-12501243",
         "published_date": "2026-12-23"
       }
     },
     {
       "id": "4D",
       "direction": "down",
-      "row": 4,
-      "col": 8,
-      "answer": "KARIUS",
-      "clue": "Former Liverpool goalkeeper who recently reunited with WWE's Gunther at Veltins-Arena.",
-      "topic": "sports",
-      "source": {
-        "title": "Gunther Reunites With Former Liverpool Star",
-        "url": "https://sports.ndtv.com/us/wwe/wwe-star-gunthers-unexpected-reunion-with-a-former-liverpool-goalkeeper-12504595",
-        "published_date": "2026-12-23"
-      }
-    },
-    {
-      "id": "5A",
-      "direction": "across",
-      "row": 5,
+      "row": 3,
       "col": 2,
-      "answer": "AYODHYA",
-      "clue": "Uttar Pradesh city where Amit Shah inaugurated a monument honoring temple movement sacrifices.",
+      "answer": "SHAH",
+      "clue": "Indian Home Minister who paid tribute to those who sacrificed their lives for the Ram Mandir.",
       "topic": "current_affairs",
       "source": {
         "title": "‘5 lakh warriors sacrificed their lives’: Amit Shah remembers Ram Mandir struggle",
@@ -98,30 +70,58 @@
       }
     },
     {
-      "id": "6A",
+      "id": "5A",
       "direction": "across",
-      "row": 8,
-      "col": 1,
-      "answer": "LAZIO",
-      "clue": "Football club that defeated Inter Milan to secure the Italian Super Cup.",
-      "topic": "sports",
+      "row": 4,
+      "col": 2,
+      "answer": "HIMACHAL",
+      "clue": "Northern Indian state bracing for widespread rain and snowfall over the Christmas weekend.",
+      "topic": "other",
       "source": {
-        "title": "Lazio Down Inter Milan To Win Italian Super Cup",
-        "url": "https://sports.ndtv.com/football/lazio-down-inter-milan-to-win-italian-super-cup-12501531",
+        "title": "Himachal braces for Christmas snowfall",
+        "url": "https://economictimes.indiatimes.com/news/new-updates/planning-a-christmas-long-weekend-in-himachal-imd-forecasts-heavy-rain-and-snowfall-across-the-hill-state-manali-kufri-and-narkanda-may-get-a-white-christmas/articleshow/136983457.cms",
+        "published_date": "2026-12-23"
+      }
+    },
+    {
+      "id": "6D",
+      "direction": "down",
+      "row": 4,
+      "col": 6,
+      "answer": "CHADHA",
+      "clue": "Rajya Sabha MP Raghav who raised concerns over fake copyright strikes targeting Indian content creators.",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Raghav Chadha seeks action against fake copyright strikes on Indian content creators",
+        "url": "https://economictimes.indiatimes.com/news/short-videos/raghav-chadha-seeks-action-against-fake-copyright-strikes-on-indian-content-creators/videoshow/136969960.cms",
         "published_date": "2026-12-23"
       }
     },
     {
       "id": "7A",
       "direction": "across",
-      "row": 9,
-      "col": 6,
-      "answer": "NASA",
-      "clue": "Space agency that shared a stunning image of a cosmic Christmas tree.",
-      "topic": "other",
+      "row": 6,
+      "col": 1,
+      "answer": "CHENNAI",
+      "clue": "Indian city selected to host the opening round of the Total Chess World Championship Tour.",
+      "topic": "sports",
       "source": {
-        "title": "NASA Shares Image Of A Christmas Tree Made Of Stars, And It's Stunning",
-        "url": "https://www.ndtv.com/science/nasa-shares-stunning-image-of-christmas-tree-in-space-2-500-light-years-away-12503139",
+        "title": "Chennai To Host Opening Round Of Total Chess World Championship Tour",
+        "url": "https://sports.ndtv.com/chess/chennai-to-host-opening-round-of-total-chess-world-championship-tour-12503709",
+        "published_date": "2026-12-23"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 9,
+      "col": 3,
+      "answer": "AMJAD",
+      "clue": "Actor who played the iconic, ruthless dacoit Gabbar Singh in the landmark 1975 film Sholay.",
+      "topic": "entertainment",
+      "source": {
+        "title": "Sholay To Janbaaz: How 'OG Cowboy' Clint Eastwood's Films Inspired Bollywood",
+        "url": "https://www.ndtv.com/entertainment/sholay-to-jaanbaaz-how-clint-eastwoods-spaghetti-westerns-inspired-bollywood-blockbusters-12502854",
         "published_date": "2026-12-23"
       }
     }
@@ -131,118 +131,126 @@
       "persona": "sports_fan",
       "attempts": [
         {
-          "word": "2D",
-          "guess": "GAVASKAR"
-        },
-        {
-          "word": "3A",
-          "guess": "FLAGG"
+          "word": "3D",
+          "guess": "AXAR"
         },
         {
           "word": "4D",
-          "guess": "KARIUS"
+          "guess": "AMIT"
         },
         {
-          "word": "6A",
-          "guess": "LAZIO"
-        },
-        {
-          "word": "7A",
-          "guess": "NASA"
-        },
-        {
-          "word": "1D",
-          "guess": ""
-        },
-        {
-          "word": "3D",
-          "guess": ""
+          "word": "2D",
+          "guess": "SALMAN"
         },
         {
           "word": "5A",
+          "guess": "HIMACHAL"
+        },
+        {
+          "word": "4D",
+          "guess": "SHAH"
+        },
+        {
+          "word": "6D",
+          "guess": "CHADHA"
+        },
+        {
+          "word": "7A",
+          "guess": "CHENNAI"
+        },
+        {
+          "word": "1A",
+          "guess": ""
+        },
+        {
+          "word": "8A",
           "guess": ""
         }
       ],
-      "gave_up": true,
-      "words_solved": 5
+      "gave_up": false,
+      "words_solved": 6
     },
     {
       "persona": "entertainment_fan",
       "attempts": [
         {
           "word": "2D",
-          "guess": "GAVASKAR"
-        },
-        {
-          "word": "3A",
-          "guess": "FLAGG"
-        },
-        {
-          "word": "1D",
-          "guess": "VAIBHAV"
-        },
-        {
-          "word": "6A",
-          "guess": "LAZIO"
-        },
-        {
-          "word": "3D",
-          "guess": "FEROZ"
-        },
-        {
-          "word": "5A",
-          "guess": "AYODHYA"
-        },
-        {
-          "word": "7A",
-          "guess": "NASA"
+          "guess": "SALMAN"
         },
         {
           "word": "4D",
-          "guess": "KARIUS"
+          "guess": "AMIT"
+        },
+        {
+          "word": "6D",
+          "guess": "CHADHA"
+        },
+        {
+          "word": "5A",
+          "guess": "HIMACHAL"
+        },
+        {
+          "word": "7A",
+          "guess": "CHENNAI"
+        },
+        {
+          "word": "1A",
+          "guess": ""
+        },
+        {
+          "word": "3D",
+          "guess": ""
+        },
+        {
+          "word": "4D",
+          "guess": "SHAH"
+        },
+        {
+          "word": "8A",
+          "guess": ""
         }
       ],
       "gave_up": false,
-      "words_solved": 8
+      "words_solved": 5
     },
     {
       "persona": "current_affairs_fan",
       "attempts": [
         {
+          "word": "1A",
+          "guess": "TRISHUL"
+        },
+        {
           "word": "2D",
-          "guess": "GAVASKAR"
-        },
-        {
-          "word": "3A",
-          "guess": "FLAGG"
-        },
-        {
-          "word": "1D",
-          "guess": "VAIBHAV"
-        },
-        {
-          "word": "5A",
-          "guess": "AYODHYA"
-        },
-        {
-          "word": "6A",
-          "guess": "LAZIO"
-        },
-        {
-          "word": "7A",
-          "guess": "NASA"
+          "guess": "SALMAN"
         },
         {
           "word": "4D",
-          "guess": "KARIUS"
+          "guess": "SHAH"
+        },
+        {
+          "word": "5A",
+          "guess": "HIMACHAL"
+        },
+        {
+          "word": "6D",
+          "guess": "CHADHA"
+        },
+        {
+          "word": "7A",
+          "guess": "CHENNAI"
         },
         {
           "word": "3D",
           "guess": ""
+        },
+        {
+          "word": "8A",
+          "guess": ""
         }
       ],
       "gave_up": false,
-      "words_solved": 7
+      "words_solved": 6
     }
   ]
 }

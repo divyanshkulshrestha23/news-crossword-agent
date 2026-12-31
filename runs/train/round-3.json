@@ -2,126 +2,126 @@
   "puzzle_id": "train-3",
   "news_date": "2026-12-24",
   "grid": [
-    "####H####",
-    "##J#R####",
-    "AWAMI####",
-    "R#Y#TRUMP",
-    "Y#P#H##A#",
-    "ADANI##R#",
-    "N#L#K##T#",
-    "#######I#",
-    "##POORAN#"
+    "###S##M##",
+    "#B#V##A#W",
+    "#E#AXAR#A",
+    "#N#T##S#R",
+    "RAJASTHAN",
+    "#P#N####E",
+    "YOUTUBE#R",
+    "#L#R#####",
+    "#E#ARBAAZ"
   ],
   "words": [
     {
       "id": "1D",
       "direction": "down",
       "row": 1,
-      "col": 5,
-      "answer": "HRITHIK",
-      "clue": "Bollywood star who attended Anil Kapoor's party with girlfriend Saba Azad.",
-      "topic": "entertainment",
+      "col": 4,
+      "answer": "SVATANTRA",
+      "clue": "The microfinance company that recently debuted on Dalal Street with a market cap of over 10,000 crore rupees.",
+      "topic": "current_affairs",
       "source": {
-        "title": "Anil Kapoor's 70th Birthday: King Co-Stars SRK, Abhishek Attend",
-        "url": "https://www.ndtv.com/entertainment/anil-kapoors-king-co-stars-shah-rukh-khan-abhishek-bachchan-attend-his-70th-birthday-bash-12506698",
+        "title": "Svatantra Microfin debuts on D-Street, m-cap at Rs 10,432 crore",
+        "url": "https://economictimes.indiatimes.com/markets/stocks/news/svatantra-microfin-debuts-on-d-street-m-cap-at-rs-10432-crore/articleshow/136998981.cms",
         "published_date": "2026-12-24"
       }
     },
     {
       "id": "2D",
       "direction": "down",
-      "row": 2,
-      "col": 3,
-      "answer": "JAYPAL",
-      "clue": "The shooter who won India's first LA twenty-eight Olympic quota.",
+      "row": 1,
+      "col": 7,
+      "answer": "MARSH",
+      "clue": "Last name of the Australian all-rounder, Mitchell, who explained his decision to skip the IPL for the PSL.",
       "topic": "sports",
       "source": {
-        "title": "From shooting balloons at village fairs: How Jaypal won India's first LA28 Oly quota",
-        "url": "https://timesofindia.indiatimes.com/sports/more-sports/shooting/from-shooting-balloons-at-village-fairs-to-winning-indias-first-la-2028-olympic-quota-meet-jaypal-malviya-the-mahakaal-devotee-mimicry-artist/articleshow/137001231.cms",
-        "published_date": "2026-12-24"
-      }
-    },
-    {
-      "id": "3A",
-      "direction": "across",
-      "row": 3,
-      "col": 1,
-      "answer": "AWAMI",
-      "clue": "The banned political party in Bangladesh rejuvenated by their leader's planned homecoming.",
-      "topic": "current_affairs",
-      "source": {
-        "title": "Hasina's Bangladesh return 'fraught with danger'",
-        "url": "https://economictimes.indiatimes.com/news/international/world-news/sheikh-hasinas-bangladesh-return-fraught-with-danger-rahman-govt-unlikely-to-issue-travel-papers-to-awami-leaders/articleshow/137025462.cms",
+        "title": "Big money or family? Mitchell Marsh breaks silence on ditching IPL for PSL",
+        "url": "https://www.indiatoday.in/sports/cricket/story/mitchell-marsh-ipl-exit-psl-money-hyderabad-kingsmen-deal-breaks-silence-3068224-2026-12-24",
         "published_date": "2026-12-24"
       }
     },
     {
       "id": "3D",
       "direction": "down",
-      "row": 3,
-      "col": 1,
-      "answer": "ARYAN",
-      "clue": "The son set to clash with father SRK in a big-screen debut.",
-      "topic": "entertainment",
-      "source": {
-        "title": "Aryan Khan To Make Big-Screen Debut With King 2, Clash With Father SRK",
-        "url": "https://www.ndtv.com/entertainment/aryan-khan-to-make-big-screen-debut-with-king-2-post-credit-scene-hints-at-clash-with-father-srk-12507682",
-        "published_date": "2026-12-24"
-      }
-    },
-    {
-      "id": "4A",
-      "direction": "across",
-      "row": 4,
-      "col": 5,
-      "answer": "TRUMP",
-      "clue": "The US President who thanked Air India for purchasing Boeing aircraft.",
+      "row": 2,
+      "col": 2,
+      "answer": "BENAPOLE",
+      "clue": "The Bangladeshi land crossing where security was tightened with sandbag bunkers ahead of Sheikh Hasina's rumored return.",
       "topic": "current_affairs",
       "source": {
-        "title": "\"Thank You For Buying\": Trump To Air India On Boeing Aircraft Deployment",
-        "url": "https://www.ndtv.com/world-news/thank-you-for-buying-trump-to-air-india-on-boeing-aircraft-deployment-12506799",
+        "title": "Hasina return buzz triggers border watch? BSF puts up barricades at Petrapole",
+        "url": "https://www.indiatoday.in/india/story/sheikh-hasina-bangladesh-return-bsf-sandbag-barricades-petrapole-border-3068344-2026-12-24",
         "published_date": "2026-12-24"
       }
     },
     {
-      "id": "5D",
+      "id": "4D",
       "direction": "down",
-      "row": 4,
-      "col": 8,
-      "answer": "MARTIN",
-      "clue": "Mavericks player who scored twenty-six points, including a crucial late three-pointer.",
+      "row": 2,
+      "col": 9,
+      "answer": "WARNER",
+      "clue": "This former Australian opener signed a one-year deal with Pakistan Super League's The Pindiz for 2027.",
       "topic": "sports",
       "source": {
-        "title": "Cooper Flagg Drops 39 Points as Mavericks Beat Sacramento Kings 117-111",
-        "url": "https://sports.ndtv.com/us/nba/why-caleb-martin-says-mavericks-are-in-a-great-place-despite-10-missed-free-throws-against-kings-12507417",
+        "title": "Australia Great, Who Won An IPL Title, Joins Pakistan Super League Franchise",
+        "url": "https://sports.ndtv.com/cricket/australia-great-david-warner-who-won-an-ipl-title-joins-pakistan-super-league-franchise-12507430",
+        "published_date": "2026-12-24"
+      }
+    },
+    {
+      "id": "5A",
+      "direction": "across",
+      "row": 3,
+      "col": 4,
+      "answer": "AXAR",
+      "clue": "First name of the Indian all-rounder who received backing for an ODI World Cup spot after defeating Sri Lanka.",
+      "topic": "sports",
+      "source": {
+        "title": "After Match-Winning Spell vs SL, Axar Gets Backing For ODI World Cup Spot",
+        "url": "https://sports.ndtv.com/india-vs-sri-lanka-2026-27/after-match-winning-spell-vs-sri-lanka-axar-patel-gets-backing-for-odi-world-cup-spot-12502818",
         "published_date": "2026-12-24"
       }
     },
     {
       "id": "6A",
       "direction": "across",
-      "row": 6,
+      "row": 5,
       "col": 1,
-      "answer": "ADANI",
-      "clue": "The businessman paired with the Prime Minister in Gandhi's critique of a ritual.",
+      "answer": "RAJASTHAN",
+      "clue": "The Indian state where women elected as sarpanchs are reportedly sidelined by men running the show.",
       "topic": "current_affairs",
       "source": {
-        "title": "Anyone against PM, Adani is impure: Rahul hits back at BJP's shuddhikaran ritual",
-        "url": "https://www.indiatoday.in/india/story/rahul-gandhi-proud-to-be-impure-adani-pm-narendra-modi-bjp-rss-purification-ritual-west-bengal-chinakuri-coal-mine-blast-congress-3068274-2026-12-24",
+        "title": "Women Elected Sarpanch, But Men Run The Show: The Reality In Rajasthan",
+        "url": "https://www.ndtv.com/india-news/women-elected-sarpanch-but-men-run-the-show-the-reality-in-rajasthan-women-reservation-33-12508071",
         "published_date": "2026-12-24"
       }
     },
     {
       "id": "7A",
       "direction": "across",
-      "row": 9,
-      "col": 3,
-      "answer": "POORAN",
-      "clue": "West Indies batter appointed captain of Lucknow Super Giants for the 2027 season.",
-      "topic": "sports",
+      "row": 7,
+      "col": 1,
+      "answer": "YOUTUBE",
+      "clue": "The video platform where Golmaal 5 music composer Yashraj Mukhate has over five million subscribers.",
+      "topic": "entertainment",
       "source": {
-        "title": "Big money or family? Mitchell Marsh breaks silence on ditching IPL for PSL",
-        "url": "https://www.indiatoday.in/sports/cricket/story/mitchell-marsh-ipl-exit-psl-money-hyderabad-kingsmen-deal-breaks-silence-3068224-2026-12-24",
+        "title": "Who Is Yashraj Mukhate? Music Creator To Make Bollywood Debut With Golmaal 5",
+        "url": "https://www.ndtv.com/entertainment/who-is-yashraj-mukhate-viral-music-creator-set-to-make-bollywood-debut-with-golmaal-5-12507202",
+        "published_date": "2026-12-24"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 9,
+      "col": 4,
+      "answer": "ARBAAZ",
+      "clue": "First name of the actor who, with his wife Sshura, revealed their daughter Sipaara's face on their anniversary.",
+      "topic": "entertainment",
+      "source": {
+        "title": "Arbaaz And Sshura Reveal Daughter Sipaara's Face On 3rd Wedding Anniversary",
+        "url": "https://www.ndtv.com/entertainment/arbaaz-khan-and-sshura-khan-reveal-daughter-sipaaras-face-on-3rd-wedding-anniversary-12507332",
         "published_date": "2026-12-24"
       }
     }
@@ -131,32 +131,32 @@
       "persona": "sports_fan",
       "attempts": [
         {
+          "word": "1D",
+          "guess": "SVATANTRA"
+        },
+        {
           "word": "2D",
-          "guess": "JAYPAL"
+          "guess": "MARSH"
         },
         {
-          "word": "3D",
-          "guess": "ARYAN"
+          "word": "4D",
+          "guess": "WARNER"
         },
         {
-          "word": "4A",
-          "guess": "TRUMP"
-        },
-        {
-          "word": "3A",
-          "guess": "AWAMI"
-        },
-        {
-          "word": "5D",
-          "guess": "MARTIN"
+          "word": "5A",
+          "guess": "AXAR"
         },
         {
           "word": "6A",
-          "guess": "ADANI"
+          "guess": "RAJASTHAN"
         },
         {
-          "word": "1D",
-          "guess": "HRITHIK"
+          "word": "8A",
+          "guess": "ARBAAZ"
+        },
+        {
+          "word": "3D",
+          "guess": ""
         },
         {
           "word": "7A",
@@ -164,37 +164,37 @@
         }
       ],
       "gave_up": false,
-      "words_solved": 7
+      "words_solved": 6
     },
     {
       "persona": "entertainment_fan",
       "attempts": [
         {
+          "word": "1D",
+          "guess": "SVATANTRA"
+        },
+        {
           "word": "2D",
-          "guess": "JAYPAL"
+          "guess": "MARSH"
         },
         {
-          "word": "3D",
-          "guess": "ARYAN"
-        },
-        {
-          "word": "4A",
-          "guess": "TRUMP"
+          "word": "5A",
+          "guess": "AXAR"
         },
         {
           "word": "6A",
-          "guess": "ADANI"
+          "guess": "RAJASTHAN"
         },
         {
-          "word": "1D",
-          "guess": "HRITHIK"
+          "word": "8A",
+          "guess": "ARBAAZ"
         },
         {
-          "word": "3A",
-          "guess": "ALAMI"
+          "word": "3D",
+          "guess": ""
         },
         {
-          "word": "5D",
+          "word": "4D",
           "guess": ""
         },
         {
@@ -209,31 +209,31 @@
       "persona": "current_affairs_fan",
       "attempts": [
         {
+          "word": "1D",
+          "guess": "SVATANTRA"
+        },
+        {
           "word": "2D",
-          "guess": "JAYPAL"
+          "guess": "MARSH"
         },
         {
-          "word": "3A",
-          "guess": "AWAMI"
-        },
-        {
-          "word": "3D",
-          "guess": "ARYAN"
-        },
-        {
-          "word": "4A",
-          "guess": "TRUMP"
+          "word": "5A",
+          "guess": "AXAR"
         },
         {
           "word": "6A",
-          "guess": "ADANI"
+          "guess": "RAJASTHAN"
         },
         {
-          "word": "1D",
-          "guess": "HRITHIK"
+          "word": "8A",
+          "guess": "ARBAAZ"
         },
         {
-          "word": "5D",
+          "word": "3D",
+          "guess": ""
+        },
+        {
+          "word": "4D",
           "guess": ""
         },
         {
@@ -242,7 +242,7 @@
         }
       ],
       "gave_up": false,
-      "words_solved": 6
+      "words_solved": 5
     }
   ]
 }

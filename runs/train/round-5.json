@@ -2,108 +2,24 @@
   "puzzle_id": "train-5",
   "news_date": "2026-12-27",
   "grid": [
-    "########H",
-    "SHREYAS#Y",
-    "##A###H#D",
-    "##E#SPACE",
-    "###G##M#R",
-    "###HASINA",
-    "###O####B",
-    "###SUHANA",
-    "###H####D"
+    "#J######A",
+    "#A#SALMAN",
+    "#S#H####U",
+    "#H#A#J##S",
+    "GOLMAAL#H",
+    "#R#I#N##K",
+    "#E##DHAKA",
+    "#####V###",
+    "#CUMMINS#"
   ],
   "words": [
     {
       "id": "1D",
       "direction": "down",
       "row": 1,
-      "col": 9,
-      "answer": "HYDERABAD",
-      "clue": "Indian city whose IPL franchise is fighting a PSL rival over a Big Bash team.",
-      "topic": "sports",
-      "source": {
-        "title": "Hyderabad vs Hyderabad: IPL vs PSL Fight To Acquire Team In Aus' Big Bash",
-        "url": "https://sports.ndtv.com/cricket/hyderabad-vs-hyderabad-ipl-vs-psl-tussle-to-continue-in-australia-in-fight-to-acquire-big-bash-team-melbourne-renegades-12516265",
-        "published_date": "2026-12-27"
-      }
-    },
-    {
-      "id": "2A",
-      "direction": "across",
-      "row": 2,
-      "col": 1,
-      "answer": "SHREYAS",
-      "clue": "Indian batter in focus as his team eyes a T20I series sweep.",
-      "topic": "sports",
-      "source": {
-        "title": "Shreyas Iyer in focus as India eye grand 2026 finish with Sri Lanka T20Is whitewash",
-        "url": "https://www.indiatoday.in/sports/cricket/story/india-vs-sri-lanka-3rd-t20i-preview-head-to-head-live-streaming-pune-3069185-2026-12-27",
-        "published_date": "2026-12-27"
-      }
-    },
-    {
-      "id": "3D",
-      "direction": "down",
-      "row": 2,
-      "col": 3,
-      "answer": "RAE",
-      "clue": "Tall New Zealand bowler who earned cult-hero status during the Boxing Day test.",
-      "topic": "sports",
-      "source": {
-        "title": "Australia strikes late as New Zealand reaches 109-3 at stumps on Day 2 of Boxing Day test",
-        "url": "https://economictimes.indiatimes.com/news/sports/cricket/australia-strikes-late-as-new-zealand-reaches-109-3-at-stumps-on-day-2-of-boxing-day-test/articleshow/137089593.cms",
-        "published_date": "2026-12-27"
-      }
-    },
-    {
-      "id": "4D",
-      "direction": "down",
-      "row": 2,
-      "col": 7,
-      "answer": "SHAMI",
-      "clue": "Indian fast bowler who recently joined the Rashtriya Lok Dal party.",
-      "topic": "current_affairs",
-      "source": {
-        "title": "Mohammed Shami Joins Rashtriya Lok Dal, Sparks Election Speculation",
-        "url": "https://sports.ndtv.com/cricket/mohammed-shami-joins-rashtriya-lok-dal-days-after-meeting-pm-narendra-modi-sparks-election-speculation-12517943",
-        "published_date": "2026-12-27"
-      }
-    },
-    {
-      "id": "5A",
-      "direction": "across",
-      "row": 4,
-      "col": 5,
-      "answer": "SPACE",
-      "clue": "The department whose potential restructuring has sparked debates about regulatory independence in India.",
-      "topic": "current_affairs",
-      "source": {
-        "title": "Parallax: Isro needs autonomy, not another layer of bureaucracy",
-        "url": "https://timesofindia.indiatimes.com/science/isro-needs-autonomy-not-another-layer-of-bureaucracy/articleshow/137075204.cms",
-        "published_date": "2026-12-27"
-      }
-    },
-    {
-      "id": "6D",
-      "direction": "down",
-      "row": 5,
-      "col": 4,
-      "answer": "GHOSH",
-      "clue": "Indian wicketkeeper-batter who sealed the T20I victory over South Africa with a six.",
-      "topic": "sports",
-      "source": {
-        "title": "Mandhana Delivers Big Praise For Shafali After Historic Knock vs South Africa",
-        "url": "https://sports.ndtv.com/cricket/smriti-mandhana-delivers-big-praise-for-shafali-verma-after-historic-knock-vs-south-africa-12516740",
-        "published_date": "2026-12-27"
-      }
-    },
-    {
-      "id": "7A",
-      "direction": "across",
-      "row": 6,
-      "col": 4,
-      "answer": "HASINA",
-      "clue": "Ousted leader of Bangladesh whose future remains a key issue as lockdowns continue.",
+      "col": 2,
+      "answer": "JASHORE",
+      "clue": "The Bangladeshi district where security was heavily tightened and checkpoints set up ahead of Sheikh Hasina's planned return.",
       "topic": "current_affairs",
       "source": {
         "title": "'Extradition Only': Bangladesh Locks Down, Sheikh Hasina Stays On Course",
@@ -112,16 +28,100 @@
       }
     },
     {
-      "id": "8A",
-      "direction": "across",
-      "row": 8,
-      "col": 4,
-      "answer": "SUHANA",
-      "clue": "Shah Rukh Khan's daughter who stars alongside him in the action thriller King.",
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 9,
+      "answer": "ANUSHKA",
+      "clue": "The first name of the actress whose family trip with her cricketer husband was disrupted by aggressive fans.",
       "topic": "entertainment",
       "source": {
-        "title": "King Actor Karanvir Malhotra Calls Working With SRK \"A Magical Experience\"",
-        "url": "https://www.ndtv.com/entertainment/king-actor-karanvir-malhotra-calls-working-with-shah-rukh-khan-a-magical-experience-12517008",
+        "title": "Chinmayi Sripaada Reacts After Virat Kohli Calls Out Fans For Scaring His Kids",
+        "url": "https://www.ndtv.com/entertainment/good-thing-he-left-india-chinmayi-sripaada-reacts-after-virat-kohli-calls-out-fans-for-scaring-his-kids-12518818",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "3A",
+      "direction": "across",
+      "row": 2,
+      "col": 4,
+      "answer": "SALMAN",
+      "clue": "First name of the Bollywood superstar who cut a cake with paparazzi on his 61st birthday.",
+      "topic": "entertainment",
+      "source": {
+        "title": "Salman Khan Cuts Cake With Paps On 61st Birthday, Flaunts Ripped Physique",
+        "url": "https://www.ndtv.com/entertainment/salman-khan-cuts-cake-with-paps-on-61st-birthday-his-ripped-physique-steals-the-show-12518088",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 2,
+      "col": 4,
+      "answer": "SHAMI",
+      "clue": "Last name of the Indian pacer who joined the Rashtriya Lok Dal, sparking election speculation.",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Mohammed Shami Joins Rashtriya Lok Dal, Sparks Election Speculation",
+        "url": "https://sports.ndtv.com/cricket/mohammed-shami-joins-rashtriya-lok-dal-days-after-meeting-pm-narendra-modi-sparks-election-speculation-12517943",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 4,
+      "col": 6,
+      "answer": "JANHVI",
+      "clue": "First name of the actress whose Christmas wish list reportedly disappointed boyfriend Shikhar.",
+      "topic": "entertainment",
+      "source": {
+        "title": "Janhvi Kapoor's Christmas Wish Disappoints Boyfriend Shikhar Pahariya",
+        "url": "https://www.ndtv.com/entertainment/janhvi-kapoor-has-a-long-christmas-wishlist-boyfriend-shikhar-pahariya-reacts-12516901",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "5A",
+      "direction": "across",
+      "row": 5,
+      "col": 1,
+      "answer": "GOLMAAL",
+      "clue": "The comedy film franchise whose fifth installment team brought laughter to the KBC 18 show.",
+      "topic": "entertainment",
+      "source": {
+        "title": "KBC 18: Ajay Devgn, Rohit Shetty and Golmaal 5 team bring laughter to Amitabh Bachchan's show; Tusshar teaches him Lucky's language",
+        "url": "https://timesofindia.indiatimes.com/tv/news/hindi/kbc-18-ajay-devgn-rohit-shetty-and-golmaal-5-team-bring-laughter-to-amitabh-bachchans-show-tusshar-teaches-him-luckys-language/articleshow/137080750.cms",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 7,
+      "col": 5,
+      "answer": "DHAKA",
+      "clue": "The capital city that wants to keep Sheikh Hasina away during her planned homecoming.",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Sheikh Hasina's Homecoming: Why Dhaka Wants To Keep Her Away",
+        "url": "https://www.ndtv.com/world-news/sheikh-hasinas-homecoming-why-dhaka-wants-to-keep-her-away-12518997",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 9,
+      "col": 2,
+      "answer": "CUMMINS",
+      "clue": "The surname of the Australian cricketer who top-scored with 58 runs in the Boxing Day Test.",
+      "topic": "sports",
+      "source": {
+        "title": "Australia strikes late as New Zealand reaches 109-3 at stumps on Day 2 of Boxing Day test",
+        "url": "https://economictimes.indiatimes.com/news/sports/cricket/australia-strikes-late-as-new-zealand-reaches-109-3-at-stumps-on-day-2-of-boxing-day-test/articleshow/137089593.cms",
         "published_date": "2026-12-27"
       }
     }
@@ -131,35 +131,35 @@
       "persona": "sports_fan",
       "attempts": [
         {
-          "word": "1D",
-          "guess": "HYDERABAD"
-        },
-        {
-          "word": "2A",
-          "guess": "SHREYAS"
-        },
-        {
-          "word": "4D",
-          "guess": "SHAMI"
-        },
-        {
-          "word": "7A",
-          "guess": "HASINA"
-        },
-        {
-          "word": "5A",
-          "guess": "SPACE"
+          "word": "3A",
+          "guess": "SALMAN"
         },
         {
           "word": "3D",
-          "guess": "RAE"
+          "guess": "SHAMI"
         },
         {
-          "word": "6D",
+          "word": "4D",
+          "guess": "JANHVI"
+        },
+        {
+          "word": "5A",
+          "guess": "GOLMAAL"
+        },
+        {
+          "word": "6A",
+          "guess": "DHAKA"
+        },
+        {
+          "word": "7A",
+          "guess": "CUMMINS"
+        },
+        {
+          "word": "1D",
           "guess": ""
         },
         {
-          "word": "8A",
+          "word": "2D",
           "guess": ""
         }
       ],
@@ -170,35 +170,35 @@
       "persona": "entertainment_fan",
       "attempts": [
         {
-          "word": "1D",
-          "guess": "HYDERABAD"
-        },
-        {
-          "word": "2A",
-          "guess": "SHREYAS"
-        },
-        {
-          "word": "7A",
-          "guess": "HASINA"
-        },
-        {
-          "word": "4D",
-          "guess": "SHAMI"
+          "word": "3A",
+          "guess": "SALMAN"
         },
         {
           "word": "3D",
-          "guess": "RAE"
+          "guess": "SHAMI"
+        },
+        {
+          "word": "4D",
+          "guess": "JANHVI"
         },
         {
           "word": "5A",
+          "guess": "GOLMAAL"
+        },
+        {
+          "word": "6A",
+          "guess": "DHAKA"
+        },
+        {
+          "word": "1D",
           "guess": ""
         },
         {
-          "word": "6D",
+          "word": "2D",
           "guess": ""
         },
         {
-          "word": "8A",
+          "word": "7A",
           "guess": ""
         }
       ],
@@ -209,35 +209,35 @@
       "persona": "current_affairs_fan",
       "attempts": [
         {
-          "word": "1D",
-          "guess": "HYDERABAD"
-        },
-        {
-          "word": "4D",
-          "guess": "SHAMI"
-        },
-        {
-          "word": "7A",
-          "guess": "HASINA"
-        },
-        {
-          "word": "2A",
-          "guess": "SHREYAS"
-        },
-        {
-          "word": "5A",
-          "guess": "SPACE"
+          "word": "3A",
+          "guess": "SALMAN"
         },
         {
           "word": "3D",
-          "guess": "RAE"
+          "guess": "SHAMI"
         },
         {
-          "word": "6D",
+          "word": "4D",
+          "guess": "JANHVI"
+        },
+        {
+          "word": "5A",
+          "guess": "GOLMAAL"
+        },
+        {
+          "word": "6A",
+          "guess": "DHAKA"
+        },
+        {
+          "word": "1D",
+          "guess": "JASHORE"
+        },
+        {
+          "word": "2D",
           "guess": ""
         },
         {
-          "word": "8A",
+          "word": "7A",
           "guess": ""
         }
       ],

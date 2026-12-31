@@ -2,56 +2,56 @@
   "puzzle_id": "train-4",
   "news_date": "2026-12-26",
   "grid": [
-    "####SHREK",
-    "#####E###",
-    "###SWIFT#",
-    "##R##G##R",
-    "#MANDHANA",
-    "##M##T##M",
-    "#BEERS##D",
-    "##S#####E",
-    "#CHAWLA#V"
+    "#########",
+    "VOGUE####",
+    "##A######",
+    "#IMRAN##J",
+    "##B#S###I",
+    "KOHLI###N",
+    "##I#ANAND",
+    "##R#####A",
+    "####GOYAL"
   ],
   "words": [
     {
       "id": "1A",
       "direction": "across",
-      "row": 1,
-      "col": 5,
-      "answer": "SHREK",
-      "clue": "Popular green ogre whose upcoming movie is highly anticipated for 2027.",
+      "row": 2,
+      "col": 1,
+      "answer": "VOGUE",
+      "clue": "The fashion magazine whose January-February 2027 cover story featured Bollywood actress Ananya Panday.",
       "topic": "entertainment",
       "source": {
-        "title": "Spider-Man, Shrek And Superman: Most Anticipated Hollywood Movies Of 2027",
-        "url": "https://www.ndtv.com/entertainment/spider-man-to-shrek-2027-is-going-to-be-huge-for-hollywood-12514989",
+        "title": "‘The biggest love story of my life’: Ananya Panday opens up about her unbreakable bond with Shanaya Kapoor and Suhana Khan",
+        "url": "https://timesofindia.indiatimes.com/relationships/the-biggest-love-story-of-my-life-ananya-panday-opens-up-about-her-unbreakable-bond-with-shanaya-kapoor-and-suhana-khan/articleshow/137065037.cms",
         "published_date": "2026-12-26"
       }
     },
     {
       "id": "2D",
       "direction": "down",
-      "row": 1,
-      "col": 6,
-      "answer": "HEIGHTS",
-      "clue": "The successful podcast hosted by NFL brothers Travis and Jason Kelce.",
-      "topic": "entertainment",
+      "row": 2,
+      "col": 3,
+      "answer": "GAMBHIR",
+      "clue": "Last name of the leader called the \"Best Captain\" over Dhoni by a World Cup winner.",
+      "topic": "sports",
       "source": {
-        "title": "Travis Kelce And Jason Kelce Could Be Making Their TV debut Together",
-        "url": "https://sports.ndtv.com/us/nfl/travis-kelce-and-jason-kelce-could-be-set-for-another-major-career-move-together-amid-new-heights-success-12516067",
+        "title": "WC Winner Calls Gambhir \"Best Captain\" Over Dhoni, Lalit Modi's Reaction Viral",
+        "url": "https://sports.ndtv.com/ipl-2027/2011-world-cup-winner-calls-gautam-gambhir-best-captain-over-ms-dhoni-lalit-modis-blockbuster-reaction-viral-12513336",
         "published_date": "2026-12-26"
       }
     },
     {
       "id": "3A",
       "direction": "across",
-      "row": 3,
-      "col": 4,
-      "answer": "SWIFT",
-      "clue": "Pop superstar Taylor who might consider releasing her wedding pictures.",
-      "topic": "entertainment",
+      "row": 4,
+      "col": 2,
+      "answer": "IMRAN",
+      "clue": "First name of the jailed former Pakistani captain Khan, who was the subject of Wasim Akram's emotional remarks.",
+      "topic": "current_affairs",
       "source": {
-        "title": "Taylor Swift And Travis Kelce Might Consider Releasing Wedding Pictures",
-        "url": "https://sports.ndtv.com/us/nfl/she-s-sitting-on-a-gold-mine-taylor-swift-reportedly-has-a-plan-for-her-wedding-pictures-with-travis-kelce-12515981",
+        "title": "\"Kabhi Toh Bahar Aayenge\": Wasim Akram's Emotional Take On Imran Khan",
+        "url": "https://sports.ndtv.com/cricket/kabhi-toh-skipper-bahar-aayenge-wasim-akrams-emotional-take-on-imran-khan-12514185",
         "published_date": "2026-12-26"
       }
     },
@@ -59,13 +59,13 @@
       "id": "4D",
       "direction": "down",
       "row": 4,
-      "col": 3,
-      "answer": "RAMESH",
-      "clue": "The former India opener who urged management to let Virat Kohli chase 100 centuries.",
+      "col": 5,
+      "answer": "ASIA",
+      "clue": "The continent whose Cup was won twice by the Indian women's cricket team in 2026.",
       "topic": "sports",
       "source": {
-        "title": "Ex-India Star Backs Virat Kohli To Play Beyond 2027 World Cup",
-        "url": "https://sports.ndtv.com/cricket/why-should-there-be-a-limit-sadagoppan-ramesh-wants-kohli-to-continue-playing-beyond-2027-wc-12514149",
+        "title": "India Women's Cricket 2026: Double Asia Cup Triumphs, Lord's Test Win Among Highlights",
+        "url": "https://sports.ndtv.com/cricket/ians-year-ender-double-asia-cup-triumphs-lords-test-win-among-highlights-for-india-women-s-cricket-team-12513856",
         "published_date": "2026-12-26"
       }
     },
@@ -74,26 +74,26 @@
       "direction": "down",
       "row": 4,
       "col": 9,
-      "answer": "RAMDEV",
-      "clue": "Yoga guru Baba who urged people to shun New Year celebrations.",
-      "topic": "other",
+      "answer": "JINDAL",
+      "clue": "The last name of the Delhi Capitals co-owner who compared players leaving the IPL to Saudi league moves.",
+      "topic": "sports",
       "source": {
-        "title": "'Rishi putra bhi daru pi rahe': Baba Ramdev urges people to shun New Year celebrations",
-        "url": "https://economictimes.indiatimes.com/news/politics-and-nation/rishi-putra-bhi-daru-pi-rahe-baba-ramdev-urges-people-to-shun-new-year-celebrations/videoshow/137055228.cms",
+        "title": "'Players Go To Saudi League': DC Owner's Hilarious Take On IPL vs PSL Debate",
+        "url": "https://sports.ndtv.com/ipl-2027/players-going-to-saudi-pro-league-delhi-capitals-owners-hilarious-take-on-ipl-vs-psl-debate-12513660",
         "published_date": "2026-12-26"
       }
     },
     {
       "id": "6A",
       "direction": "across",
-      "row": 5,
-      "col": 2,
-      "answer": "MANDHANA",
-      "clue": "Indian women's cricket star who Javed Akhtar wants to score 78 runs.",
+      "row": 6,
+      "col": 1,
+      "answer": "KOHLI",
+      "clue": "Last name of the Indian batting star backed by an ex-national player to play beyond the 2027 World Cup.",
       "topic": "sports",
       "source": {
-        "title": "Why Javed Akhtar Wants Smriti Mandhana To Score At Least 78 Runs vs SA",
-        "url": "https://sports.ndtv.com/cricket/why-javed-akhtar-wants-smriti-mandhana-to-score-at-least-78-runs-against-south-africa-12513912",
+        "title": "Ex-India Star Backs Virat Kohli To Play Beyond 2027 World Cup",
+        "url": "https://sports.ndtv.com/cricket/why-should-there-be-a-limit-sadagoppan-ramesh-wants-kohli-to-continue-playing-beyond-2027-wc-12514149",
         "published_date": "2026-12-26"
       }
     },
@@ -101,13 +101,13 @@
       "id": "7A",
       "direction": "across",
       "row": 7,
-      "col": 2,
-      "answer": "BEERS",
-      "clue": "Diamond producer that mining giant Anglo American plans to sell amid falling demand.",
-      "topic": "current_affairs",
+      "col": 5,
+      "answer": "ANAND",
+      "clue": "Last name of director Siddharth, who confirmed a nine-minute cut for the film \"King\".",
+      "topic": "entertainment",
       "source": {
-        "title": "China's lab-grown diamond glut threatens global industry as buyers ditch natural stones",
-        "url": "https://economictimes.indiatimes.com/news/international/business/chinas-lab-grown-diamond-glut-threatens-global-industry-as-buyers-ditch-natural-stones/articleshow/137051269.cms",
+        "title": "King: Siddharth Anand Confirms 9-Minute Cut, 'Certain Sequence' Removed",
+        "url": "https://www.ndtv.com/entertainment/king-siddharth-anand-confirms-9-minute-cut-certain-sequence-removed-after-legal-row-12514738",
         "published_date": "2026-12-26"
       }
     },
@@ -115,13 +115,13 @@
       "id": "8A",
       "direction": "across",
       "row": 9,
-      "col": 2,
-      "answer": "CHAWLA",
-      "clue": "The spinner who declared Gautam Gambhir was the best captain he played under.",
-      "topic": "sports",
+      "col": 5,
+      "answer": "GOYAL",
+      "clue": "Last name of the Union Commerce Minister who met with the AEPC chairman to discuss textile trade agreements.",
+      "topic": "current_affairs",
       "source": {
-        "title": "WC Winner Calls Gambhir \"Best Captain\" Over Dhoni, Lalit Modi's Reaction Viral",
-        "url": "https://sports.ndtv.com/ipl-2027/2011-world-cup-winner-calls-gautam-gambhir-best-captain-over-ms-dhoni-lalit-modis-blockbuster-reaction-viral-12513336",
+        "title": "AEPC urges duty-free US access for Indian apparel made with US-origin cotton",
+        "url": "https://economictimes.indiatimes.com/small-biz/trade/exports/insights/aepc-urges-duty-free-us-access-for-indian-apparel-made-with-us-origin-cotton/articleshow/137054616.cms",
         "published_date": "2026-12-26"
       }
     }
@@ -131,35 +131,35 @@
       "persona": "sports_fan",
       "attempts": [
         {
-          "word": "1A",
-          "guess": "SHREK"
+          "word": "2D",
+          "guess": "GAMBHIR"
         },
         {
           "word": "3A",
-          "guess": "SWIFT"
-        },
-        {
-          "word": "5D",
-          "guess": "RAMDEV"
-        },
-        {
-          "word": "6A",
-          "guess": "MANDHANA"
+          "guess": "IMRAN"
         },
         {
           "word": "4D",
-          "guess": "RAMESH"
+          "guess": "ASIA"
         },
         {
-          "word": "8A",
-          "guess": "CHAWLA"
+          "word": "5D",
+          "guess": "JINDAL"
         },
         {
-          "word": "2D",
-          "guess": ""
+          "word": "6A",
+          "guess": "KOHLI"
         },
         {
           "word": "7A",
+          "guess": "ANAND"
+        },
+        {
+          "word": "1A",
+          "guess": ""
+        },
+        {
+          "word": "8A",
           "guess": ""
         }
       ],
@@ -170,31 +170,31 @@
       "persona": "entertainment_fan",
       "attempts": [
         {
-          "word": "1A",
-          "guess": "SHREK"
-        },
-        {
           "word": "2D",
-          "guess": "HEIGHTS"
+          "guess": "GAMBHIR"
         },
         {
           "word": "3A",
-          "guess": "SWIFT"
-        },
-        {
-          "word": "5D",
-          "guess": "RAMDEV"
-        },
-        {
-          "word": "6A",
-          "guess": "MANDHANA"
+          "guess": "IMRAN"
         },
         {
           "word": "4D",
-          "guess": ""
+          "guess": "ASIA"
+        },
+        {
+          "word": "6A",
+          "guess": "KOHLI"
         },
         {
           "word": "7A",
+          "guess": "ANAND"
+        },
+        {
+          "word": "1A",
+          "guess": ""
+        },
+        {
+          "word": "5D",
           "guess": ""
         },
         {
@@ -209,44 +209,40 @@
       "persona": "current_affairs_fan",
       "attempts": [
         {
-          "word": "1A",
-          "guess": "SHREK"
-        },
-        {
           "word": "3A",
-          "guess": "SWIFT"
-        },
-        {
-          "word": "5D",
-          "guess": "RAMDEV"
-        },
-        {
-          "word": "6A",
-          "guess": "MANDHANA"
+          "guess": "IMRAN"
         },
         {
           "word": "2D",
-          "guess": ""
-        },
-        {
-          "word": "7A",
-          "guess": "BEERS"
-        },
-        {
-          "word": "8A",
-          "guess": "PIYUSH"
-        },
-        {
-          "word": "2D",
-          "guess": ""
+          "guess": "GAMBHIR"
         },
         {
           "word": "4D",
+          "guess": "ASIA"
+        },
+        {
+          "word": "6A",
+          "guess": "KOHLI"
+        },
+        {
+          "word": "7A",
+          "guess": "ANAND"
+        },
+        {
+          "word": "8A",
+          "guess": "GOYAL"
+        },
+        {
+          "word": "5D",
+          "guess": "JINDAL"
+        },
+        {
+          "word": "1A",
           "guess": ""
         }
       ],
       "gave_up": false,
-      "words_solved": 5
+      "words_solved": 7
     }
   ]
 }
