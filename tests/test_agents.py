@@ -4,7 +4,7 @@ import pytest
 
 from check_puzzle import check
 from crossword import learn, player, run, site
-from crossword.creator import GROUPS, State, Word, create, gives_away, problem
+from crossword.creator import GROUPS, State, Word, create, gives_away, problem, review
 from crossword.news import Article
 from crossword.player import PERSONAS, play
 from tests.sim import SimLLM, articles
@@ -212,3 +212,16 @@ def test_a_persona_only_knows_what_it_read_until_letters_help():
     solved = {p.name: play(llm, p, words, story)["words_solved"] for p in PERSONAS}
     assert solved == {"sports_fan": 1, "entertainment_fan": 0, "current_affairs_fan": 0}
     assert player.can_know("EMERY", "E___Y", set()) and not player.can_know("EMERY", "E____", set())
+
+
+def test_reviewer_sees_the_whole_story_and_drops_wrong_or_vague_clues():
+    prompts = []
+    words = [Word(a, "A clue", "sports", SPORT) for a in ("ONE", "TWO", "THREE", "FOUR")]
+
+    def llm(purpose, prompt, schema):
+        prompts.append(prompt)
+        ok = {"true": True, "clear": True, "whole": True, "fun": 4}
+        return {"reviews": [{"number": 0, **ok}, {"number": 1, **ok, "true": False},
+                            {"number": 2, **ok, "clear": False}, {"number": 3, **ok, "whole": False}]}
+    assert [w.answer for w in review(llm, words)] == ["ONE"]
+    assert "Kohli hit a century" in prompts[0] and f"Today is {DAY}" in prompts[0]

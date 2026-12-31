@@ -34,8 +34,9 @@ WRITE_SCHEMA = {
 REVIEW_SCHEMA = {
     "type": "object", "required": ["reviews"],
     "properties": {"reviews": {"type": "array", "items": {
-        "type": "object", "required": ["number", "fair", "fun"],
-        "properties": {"number": {"type": "integer"}, "fair": {"type": "boolean"},
+        "type": "object", "required": ["number", "true", "clear", "whole", "fun"],
+        "properties": {"number": {"type": "integer"}, "true": {"type": "boolean"},
+                       "clear": {"type": "boolean"}, "whole": {"type": "boolean"},
                        "fun": {"type": "integer", "minimum": 1, "maximum": 5}}}}},
 }
 
@@ -97,12 +98,19 @@ def problem(answer: str, clue: str, group: str, article: Article | None, article
     return None
 
 
+def today(day: str) -> str:
+    """Models tend to treat dates after their training as the future, and use out-of-date job titles."""
+    return (f"Today is {day}. The stories below are today's real news, even where they differ from what you know. "
+            "Trust them for who holds which job, what has been released and what has happened.")
+
+
 def write(llm, state: State, group: str, articles: list[Article], avoid: set[str]) -> list[Word]:
     if group == "headline":
         shown = list(enumerate(articles))
-        listing = "\n".join(f"[{i}] ({a.topic}) {a.title}" for i, a in shown)
+        listing = "\n".join(f"[{i}] ({a.topic}) {a.title} | {a.body[:600]}" for i, a in shown)
         rule = ("Each answer must be a word that appears in the headline you cite, and the clue must be "
-                "answerable by someone who saw only that headline. Spread the words over all the topics.")
+                "answerable by someone who saw only that headline. The text after | is there so that you get "
+                "the facts right. Spread the words over all the topics.")
     else:
         shown = [(i, a) for i, a in enumerate(articles) if a.topic == group]
         listing = "\n\n".join(f"[{i}] {a.title}\n{a.body}" for i, a in shown)
@@ -110,16 +118,21 @@ def write(llm, state: State, group: str, articles: list[Article], avoid: set[str
                 "headlines, so only somebody who read the article would know it.")
     lessons = "\n".join(f"- {p['lesson']}" for p in state.playbook) or "- (none yet)"
     prompt = f"""You write a daily news crossword that people play for fun on their phones.
-Propose {WANTED[group]} words with clues from the news below.
+Propose {WANTED[group]} words with clues from the news below. {today(articles[0].published_date)}
 
 Rules:
 - {rule}
 - Answers are single English words or names of 3 to 9 letters, A-Z only. Mix short and long ones.
 - The answer should be what the story is about: a person, team, place, title, company or the key thing
   that happened. Never an incidental word that merely appears in the text.
+- The answer must stand on its own. Never use a piece of a name that nobody says alone, such as YORK
+  for New York.
+- The player sees only the clue and the date, not the story. Say enough to know who or what it is about:
+  which team, event, film or company, and men's or women's where both exist. Never "the match", "the
+  film" or "his team" without saying which.
 - Take each answer from a different story, and prefer stories that many people in India,
   where the players live, would talk about.
-- One clue per answer, under 15 words, about this specific news. Never use the answer or a form of it.
+- One clue per answer, under 20 words, about this specific news. Never use the answer or a form of it.
 - Skip stories about death, violence or abuse: this is a game.
 - Do not use these answers: {', '.join(sorted(avoid)) or '(none)'}
 
@@ -142,21 +155,32 @@ News (cite the number in brackets as "article"):
 
 
 def review(llm, words: list[Word]) -> list[Word]:
-    """Drop unfair clues and score the rest for fun. This never sees how anyone played."""
+    """Check every clue against its full story, drop wrong or vague ones, and score the rest for fun. This never sees how anyone played."""
     if not words:
         return []
-    listing = "\n".join(f"{i}. {w.clue} -> {w.answer} (from: {w.article.title})" for i, w in enumerate(words))
-    prompt = f"""You edit a news crossword. For each clue, decide:
-- fair: does it point to this one answer for somebody who knows the story, and is it true and grammatical?
+    stories = list({w.article.id: w.article for w in words}.values())
+    number = {a.id: i for i, a in enumerate(stories)}
+    texts = "\n\n".join(f"STORY {i}: {a.title}\n{a.body}" for i, a in enumerate(stories))
+    listing = "\n".join(f"{i}. {w.clue} -> {w.answer} (story {number[w.article.id]})" for i, w in enumerate(words))
+    prompt = f"""You are the strict editor of a news crossword. {today(stories[0].published_date)}
+Players see only the clue and the date. For each clue, compare it with its story and decide:
+- true: is every detail in the clue supported by the story, including job titles, teams and numbers?
+- clear: does the clue alone, without the story, make sense and say who or what it is about, well enough
+  to point to this one answer? False if it is vague ("the match", "his team"), leaves out that it is
+  women's sport, or is clumsy or ungrammatical.
+- whole: does the answer stand on its own? False if it is a piece of a name that nobody says alone.
 - fun (1 to 5): would a casual player enjoy it? 5 is a specific, vivid or witty clue to something people
   care about. 1 is dull, obscure, or an answer that is only incidental to the story.
 
-{listing}"""
+Clues:
+{listing}
+
+{texts}"""
     verdicts = {r["number"]: r for r in llm("review", prompt, REVIEW_SCHEMA)["reviews"]}
     out = []
     for i, w in enumerate(words):
         v = verdicts.get(i)
-        if v and v["fair"]:
+        if v and v["true"] and v["clear"] and v["whole"]:
             out.append(Word(w.answer, w.clue, w.group, w.article, max(1, min(5, v["fun"]))))
     return out
 

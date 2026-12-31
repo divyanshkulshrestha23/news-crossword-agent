@@ -18,7 +18,7 @@ import itertools
 import re
 from dataclasses import replace
 
-from crossword.creator import GROUPS, TOPICS, State
+from crossword.creator import GROUPS, TOPICS, State, today
 from crossword.grid import WORDS
 from crossword.player import PERSONAS
 
@@ -126,7 +126,9 @@ def reflect(llm, state: State, number: int, words: list[dict], plays: list[dict]
     """(new playbook, what changed)."""
     past = "\n".join(f"round {h['round']}: {h['solved']}" for h in history) or "(this is the first round)"
     current = "\n".join(f"{p['id']} (since round {p['added_round']}): {p['lesson']}" for p in state.playbook) or "(empty)"
+    day = words[0].get("source", {}).get("published_date", "the day of this news")
     result = llm("reflect", f"""You improve a news crossword writer by studying how three readers played its puzzle.
+{today(day)}
 Each reader should solve 5 or 6 of the 8 words. Fewer is too hard, more is too easy.
 The sports, entertainment and current affairs fans read full articles on their own topic and only
 headlines on the rest. The number of words per topic is adjusted separately: you only change HOW clues are written.
@@ -137,14 +139,14 @@ This round:
 Scores in earlier rounds:
 {past}
 
-Current lessons:
+Current lessons ({len(state.playbook)} of at most {MAX_LESSONS}; when it is full, a new lesson needs a weaker one removed):
 {current}
 
 Look for causes: clues that needed a detail nobody remembers, clues that fit several answers, or clues that were
 too obvious. Compare solved clues with missed ones. Then:
 - add at most {MAX_NEW} lessons, each one instruction for writing clues or choosing words on ANY day's news, with the
   ids of the words that show it. Never mention this puzzle's answers, people or stories. Add nothing if the evidence is weak.
-- remove a lesson if later rounds show it did not help or it pushes scores away from 5 or 6.
+- remove a lesson if it is too narrow to help on other days, repeats another, or if later rounds show it did not help or it pushes scores away from 5 or 6.
 Give the diagnosis in one or two sentences.""", REFLECT_SCHEMA)
 
     ids = {w["id"] for w in words}

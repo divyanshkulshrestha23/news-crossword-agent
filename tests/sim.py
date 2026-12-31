@@ -56,7 +56,7 @@ class SimLLM:
 
     def review(self, prompt):
         n = len(re.findall(r"^\d+\. ", prompt, re.M))
-        return {"reviews": [{"number": i, "fair": True, "fun": 3} for i in range(n)]}
+        return {"reviews": [{"number": i, "true": True, "clear": True, "whole": True, "fun": 3} for i in range(n)]}
 
     def read(self, prompt):
         return {"articles": [{"headline": "h", "points": [" ".join(HEAD + sum(BODY.values(), []))]}]}
