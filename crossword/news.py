@@ -35,8 +35,8 @@ SECTIONS = {
     "current_affairs": ["politics", "business", "technology"],
     "other": ["world", "uk-news", "us-news", "science", "environment"],
 }
-PER_TOPIC = 25
-MAX_BODY_CHARS = 5000
+PER_TOPIC = 15
+MAX_BODY_CHARS = 3500
 
 
 @dataclass(frozen=True)

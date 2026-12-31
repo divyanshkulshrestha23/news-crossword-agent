@@ -19,6 +19,7 @@ from dataclasses import dataclass
 SIZE = 9
 WORDS = 8
 MIN_LEN, MAX_LEN = 3, SIZE
+ATTEMPTS = 2000  # about 2 seconds; around 1 attempt in 15 succeeds
 
 
 @dataclass(frozen=True)
@@ -109,8 +110,10 @@ def positions(letters: dict, answer: str):
 def attempt(candidates: list[Candidate], quotas: dict[str, int], rng: random.Random) -> Grid | None:
     left = dict(quotas)
     pool = [c for c in candidates if left.get(c.group, 0) > 0]
-    # Shuffled, with a pull towards longer words early (easier to cross) and better clues.
-    pool.sort(key=lambda c: -(len(c.answer) / 9 + c.quality + rng.random() * 1.5))
+    # Shuffled, with a pull towards better clues. How much long words are favoured varies between
+    # attempts: long words cross more easily, but too many of them fill the grid before 8 fit.
+    length_pull = rng.uniform(-1.5, 1.0)
+    pool.sort(key=lambda c: -(length_pull * len(c.answer) / SIZE + 0.3 * c.quality + rng.random()))
     letters: dict = {}
     placed: list[Placed] = []
     crossings = 0
@@ -151,7 +154,7 @@ def attempt(candidates: list[Candidate], quotas: dict[str, int], rng: random.Ran
 
 
 def build(candidates: list[Candidate], quotas: dict[str, int], seed: int = 0,
-          seconds: float = 5.0, max_attempts: int = 4000) -> Grid | None:
+          seconds: float = 15.0, max_attempts: int | None = None) -> Grid | None:
     """The best grid found, or None if no grid meets the quotas."""
     if sum(quotas.values()) != WORDS:
         raise ValueError(f"quotas must add up to {WORDS}, got {quotas}")
@@ -162,7 +165,7 @@ def build(candidates: list[Candidate], quotas: dict[str, int], seed: int = 0,
     rng = random.Random(seed)
     best, best_score = None, float("-inf")
     deadline = time.monotonic() + seconds
-    for _ in range(max_attempts):
+    for _ in range(max_attempts or ATTEMPTS):
         grid = attempt(pool, quotas, rng)
         if grid is not None:
             score = grid.crossings + sum(p.candidate.quality for p in grid.placed)
