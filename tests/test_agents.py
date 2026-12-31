@@ -66,7 +66,7 @@ def scripted(moves, prompts=None):
         if prompts is not None:
             prompts.append(prompt)
         word, guess = next(moves)
-        return {"guesses": [{"clue": word, "guess": guess, "sure": 5}]}
+        return {"guesses": [{"number": word, "guess": guess, "sure": 5}]}
     return llm
 
 
@@ -80,7 +80,7 @@ def test_crossing_letters_appear_and_answers_never_do():
 
 
 def test_gives_up_at_the_limit_and_bad_guesses_count_as_misses():
-    moves = [("1A", "HORSE"), ("9Z", "CAT"), ("2D", "")]  # wrong length, no such clue, no idea
+    moves = [("1A", "HORSE"), ("2D", "CATS"), ("2D", "")]  # wrong length twice, no idea
     result = play(scripted(moves), PERSONAS[0], two_words(), [])
     assert result["gave_up"] and [a["guess"] for a in result["attempts"]] == ["", "", ""]
 
@@ -181,7 +181,13 @@ def test_the_surest_guess_that_fits_is_written():
     def llm(purpose, prompt, schema):
         if purpose == "read":
             return {"articles": []}
-        return {"guesses": [{"clue": "1A", "guess": "", "sure": 0}, {"clue": "1D", "guess": "HORSE", "sure": 10},
-                            {"clue": "2D", "guess": "TEN", "sure": 7}]}
+        return {"guesses": [{"number": "1A", "guess": "", "sure": 0}, {"number": "1D", "guess": "HORSE", "sure": 10},
+                            {"number": "2D", "guess": "TEN", "sure": 7}]}
     result = play(llm, PERSONAS[0], two_words(), [])
     assert result["attempts"][0] == {"word": "2D", "guess": "TEN"} and result["words_solved"] == 1
+
+
+def test_clue_numbers_are_read_loosely_but_never_dropped_silently():
+    assert [player.clue_number(x) for x in ("2D", "2d", "2D: Pop star", " 11 A.", "Pop star")] == ["2D", "2D", "2D", "11A", ""]
+    with pytest.raises(RuntimeError, match="No clue numbers"):
+        play(scripted([("Pet", "CAT")]), PERSONAS[0], two_words(), [])

@@ -52,13 +52,23 @@ NOTES_SCHEMA = {
         "properties": {"headline": {"type": "string"},
                        "points": {"type": "array", "items": {"type": "string"}}}}}},
 }
-GUESS_SCHEMA = {
-    "type": "object", "required": ["guesses"],
-    "properties": {"guesses": {"type": "array", "items": {
-        "type": "object", "required": ["clue", "guess", "sure"],
-        "properties": {"clue": {"type": "string"}, "guess": {"type": "string"},
-                       "sure": {"type": "integer", "minimum": 0, "maximum": 10}}}}},
-}
+
+
+def guess_schema(ids: list[str]) -> dict:
+    """The reply format for one turn. Only the numbers of open clues are allowed."""
+    return {
+        "type": "object", "required": ["guesses"],
+        "properties": {"guesses": {"type": "array", "items": {
+            "type": "object", "required": ["number", "guess", "sure"],
+            "properties": {"number": {"type": "string", "enum": ids}, "guess": {"type": "string"},
+                           "sure": {"type": "integer", "minimum": 0, "maximum": 10}}}}},
+    }
+
+
+def clue_number(text: str) -> str:
+    """"2D" from "2D", "2d" or "2D: Pop superstar ..."; "" if there is none."""
+    m = re.match(r"\s*(\d+)\s*([AD])", str(text).upper())
+    return m.group(1) + m.group(2) if m else ""
 
 
 def read(llm, persona: Persona, articles: list[Article]) -> list[str]:
@@ -123,14 +133,21 @@ What you remember from the articles you read in full:
 Clues you can still try (underscores are unknown letters):
 {clues}
 
-Go through every clue above. For each one, give your best guess and how sure you are, from 0 to 10.
+Go through every clue above. For each one, give its number (like {choices[0]['id']}), your best guess and how sure you are, from 0 to 10.
 A guess must be a single word of exactly the right length that matches the letters shown. For a person,
 give only the name that fits, usually the surname. Use only the headlines, what you remember and what
 someone like you would know. Leave a guess empty only if you have no idea for that clue."""
         options = []
-        for g in llm("play", prompt, GUESS_SCHEMA)["guesses"]:
-            word, said = by_id.get(str(g["clue"]).strip().upper()), str(g["guess"]).strip()
-            if word not in choices or not said:
+        replies = llm("play", prompt, guess_schema([w["id"] for w in choices]))["guesses"]
+        if replies and not any(clue_number(g["number"]) in by_id for g in replies):
+            # Stop rather than score a persona 0 for replies we could not read.
+            raise RuntimeError(f"No clue numbers in the player's reply: {replies[:2]}")
+        for g in replies:
+            word, said = by_id.get(clue_number(g["number"])), str(g["guess"]).strip()
+            if word not in choices:
+                continue
+            if not said:
+                trace(f"  {word['id']}: no guess")
                 continue
             shown = pattern(word, letters)
             guess = fit(said, shown)

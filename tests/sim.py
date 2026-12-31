@@ -69,7 +69,7 @@ class SimLLM:
             kind = "headline" if group == "headline" else "own_article" if group == topic else "other_article"
             # Knowing a word is decided once per persona and clue, as for a real reader.
             known = random.Random(f"{topic}{clue}{len(self.answers)}").random() < self.solve[kind]
-            guesses.append({"clue": word_id, "guess": answer if known else "", "sure": 8 if known else 0})
+            guesses.append({"number": word_id, "guess": answer if known else "", "sure": 8 if known else 0})
         return {"guesses": guesses}
 
     def reflect(self, prompt):
