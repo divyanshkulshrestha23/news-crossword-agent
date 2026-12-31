@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "train-5",
+  "news_date": "2026-12-27",
+  "grid": [
+    "########H",
+    "SHREYAS#Y",
+    "##A###H#D",
+    "##E#SPACE",
+    "###G##M#R",
+    "###HASINA",
+    "###O####B",
+    "###SUHANA",
+    "###H####D"
+  ],
+  "words": [
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 9,
+      "answer": "HYDERABAD",
+      "clue": "Indian city whose IPL franchise is fighting a PSL rival over a Big Bash team.",
+      "topic": "sports",
+      "source": {
+        "title": "Hyderabad vs Hyderabad: IPL vs PSL Fight To Acquire Team In Aus' Big Bash",
+        "url": "https://sports.ndtv.com/cricket/hyderabad-vs-hyderabad-ipl-vs-psl-tussle-to-continue-in-australia-in-fight-to-acquire-big-bash-team-melbourne-renegades-12516265",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "2A",
+      "direction": "across",
+      "row": 2,
+      "col": 1,
+      "answer": "SHREYAS",
+      "clue": "Indian batter in focus as his team eyes a T20I series sweep.",
+      "topic": "sports",
+      "source": {
+        "title": "Shreyas Iyer in focus as India eye grand 2026 finish with Sri Lanka T20Is whitewash",
+        "url": "https://www.indiatoday.in/sports/cricket/story/india-vs-sri-lanka-3rd-t20i-preview-head-to-head-live-streaming-pune-3069185-2026-12-27",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 2,
+      "col": 3,
+      "answer": "RAE",
+      "clue": "Tall New Zealand bowler who earned cult-hero status during the Boxing Day test.",
+      "topic": "sports",
+      "source": {
+        "title": "Australia strikes late as New Zealand reaches 109-3 at stumps on Day 2 of Boxing Day test",
+        "url": "https://economictimes.indiatimes.com/news/sports/cricket/australia-strikes-late-as-new-zealand-reaches-109-3-at-stumps-on-day-2-of-boxing-day-test/articleshow/137089593.cms",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 2,
+      "col": 7,
+      "answer": "SHAMI",
+      "clue": "Indian fast bowler who recently joined the Rashtriya Lok Dal party.",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Mohammed Shami Joins Rashtriya Lok Dal, Sparks Election Speculation",
+        "url": "https://sports.ndtv.com/cricket/mohammed-shami-joins-rashtriya-lok-dal-days-after-meeting-pm-narendra-modi-sparks-election-speculation-12517943",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "5A",
+      "direction": "across",
+      "row": 4,
+      "col": 5,
+      "answer": "SPACE",
+      "clue": "The department whose potential restructuring has sparked debates about regulatory independence in India.",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Parallax: Isro needs autonomy, not another layer of bureaucracy",
+        "url": "https://timesofindia.indiatimes.com/science/isro-needs-autonomy-not-another-layer-of-bureaucracy/articleshow/137075204.cms",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "6D",
+      "direction": "down",
+      "row": 5,
+      "col": 4,
+      "answer": "GHOSH",
+      "clue": "Indian wicketkeeper-batter who sealed the T20I victory over South Africa with a six.",
+      "topic": "sports",
+      "source": {
+        "title": "Mandhana Delivers Big Praise For Shafali After Historic Knock vs South Africa",
+        "url": "https://sports.ndtv.com/cricket/smriti-mandhana-delivers-big-praise-for-shafali-verma-after-historic-knock-vs-south-africa-12516740",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 6,
+      "col": 4,
+      "answer": "HASINA",
+      "clue": "Ousted leader of Bangladesh whose future remains a key issue as lockdowns continue.",
+      "topic": "current_affairs",
+      "source": {
+        "title": "'Extradition Only': Bangladesh Locks Down, Sheikh Hasina Stays On Course",
+        "url": "https://www.ndtv.com/world-news/extradition-only-bangladesh-locks-down-sheikh-hasina-stays-on-course-12517234",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 8,
+      "col": 4,
+      "answer": "SUHANA",
+      "clue": "Shah Rukh Khan's daughter who stars alongside him in the action thriller King.",
+      "topic": "entertainment",
+      "source": {
+        "title": "King Actor Karanvir Malhotra Calls Working With SRK \"A Magical Experience\"",
+        "url": "https://www.ndtv.com/entertainment/king-actor-karanvir-malhotra-calls-working-with-shah-rukh-khan-a-magical-experience-12517008",
+        "published_date": "2026-12-27"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "HYDERABAD"
+        },
+        {
+          "word": "2A",
+          "guess": "SHREYAS"
+        },
+        {
+          "word": "4D",
+          "guess": "SHAMI"
+        },
+        {
+          "word": "7A",
+          "guess": "HASINA"
+        },
+        {
+          "word": "5A",
+          "guess": "SPACE"
+        },
+        {
+          "word": "3D",
+          "guess": "RAE"
+        },
+        {
+          "word": "6D",
+          "guess": ""
+        },
+        {
+          "word": "8A",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "HYDERABAD"
+        },
+        {
+          "word": "2A",
+          "guess": "SHREYAS"
+        },
+        {
+          "word": "7A",
+          "guess": "HASINA"
+        },
+        {
+          "word": "4D",
+          "guess": "SHAMI"
+        },
+        {
+          "word": "3D",
+          "guess": "RAE"
+        },
+        {
+          "word": "5A",
+          "guess": ""
+        },
+        {
+          "word": "6D",
+          "guess": ""
+        },
+        {
+          "word": "8A",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 5
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "HYDERABAD"
+        },
+        {
+          "word": "4D",
+          "guess": "SHAMI"
+        },
+        {
+          "word": "7A",
+          "guess": "HASINA"
+        },
+        {
+          "word": "2A",
+          "guess": "SHREYAS"
+        },
+        {
+          "word": "5A",
+          "guess": "SPACE"
+        },
+        {
+          "word": "3D",
+          "guess": "RAE"
+        },
+        {
+          "word": "6D",
+          "guess": ""
+        },
+        {
+          "word": "8A",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    }
+  ]
+}

@@ -1,0 +1,328 @@
+[
+  {
+    "round": 1,
+    "solved": {
+      "sports_fan": 3,
+      "entertainment_fan": 4,
+      "current_affairs_fan": 5
+    },
+    "gave_up": [
+      "sports_fan",
+      "entertainment_fan"
+    ],
+    "on_target": 1,
+    "mix_used": {
+      "headline": 2,
+      "sports": 2,
+      "entertainment": 2,
+      "current_affairs": 2
+    },
+    "mix_next": {
+      "headline": 5,
+      "sports": 1,
+      "entertainment": 1,
+      "current_affairs": 1
+    },
+    "solve_rates": {
+      "sports_fan": {
+        "headline": 0.92,
+        "own_article": 0.67,
+        "other_article": 0.07
+      },
+      "entertainment_fan": {
+        "headline": 0.92,
+        "own_article": 0.83,
+        "other_article": 0.07
+      },
+      "current_affairs_fan": {
+        "headline": 0.92,
+        "own_article": 0.83,
+        "other_article": 0.2
+      }
+    },
+    "expected_chance_on_target": {
+      "sports_fan": 0.8,
+      "entertainment_fan": 0.83,
+      "current_affairs_fan": 0.72
+    },
+    "playbook": {
+      "diagnosis": "The sports and entertainment fans fell short of the target score because several clues required highly specific niche knowledge—such as technical AI model names, local venues, or obscure historical contract details—making them inaccessible to non-specialists.",
+      "added": [
+        {
+          "id": "L1.1",
+          "lesson": "Avoid basing clues for widely known brands or subjects on obscure historical trivia or specific financial figures, which can make an otherwise recognizable answer inaccessible to general readers.",
+          "evidence": [
+            "6D"
+          ],
+          "added_round": 1
+        },
+        {
+          "id": "L1.2",
+          "lesson": "When cluing niche or topic-specific terms, provide broader contextual definitions or wordplay rather than relying solely on highly specific proper nouns or technical details.",
+          "evidence": [
+            "1A",
+            "3D",
+            "4D"
+          ],
+          "added_round": 1
+        }
+      ],
+      "removed": [],
+      "rejected": []
+    },
+    "news_date": "2026-12-22",
+    "player_fingerprint": "0f0f44d68d16"
+  },
+  {
+    "round": 2,
+    "solved": {
+      "sports_fan": 5,
+      "entertainment_fan": 8,
+      "current_affairs_fan": 7
+    },
+    "gave_up": [
+      "sports_fan"
+    ],
+    "on_target": 1,
+    "mix_used": {
+      "headline": 5,
+      "sports": 1,
+      "entertainment": 1,
+      "current_affairs": 1
+    },
+    "mix_next": {
+      "headline": 4,
+      "sports": 2,
+      "entertainment": 1,
+      "current_affairs": 1
+    },
+    "solve_rates": {
+      "sports_fan": {
+        "headline": 0.86,
+        "own_article": 0.78,
+        "other_article": 0.14
+      },
+      "entertainment_fan": {
+        "headline": 0.96,
+        "own_article": 0.88,
+        "other_article": 0.38
+      },
+      "current_affairs_fan": {
+        "headline": 0.96,
+        "own_article": 0.88,
+        "other_article": 0.33
+      }
+    },
+    "expected_chance_on_target": {
+      "sports_fan": 0.7,
+      "entertainment_fan": 0.67,
+      "current_affairs_fan": 0.71
+    },
+    "playbook": {
+      "diagnosis": "The puzzle was too easy for the entertainment and current affairs fans because clues for article-specific words contained highly recognizable political and pop-culture references, allowing readers to solve them without having read the articles.",
+      "added": [
+        {
+          "id": "L2.1",
+          "lesson": "When cluing words restricted to topic-specific articles, avoid including highly prominent public figures or cross-disciplinary pop-culture references that make the answer easily guessable to readers who only read headlines.",
+          "evidence": [
+            "4D",
+            "5A"
+          ],
+          "added_round": 2
+        }
+      ],
+      "removed": [],
+      "rejected": []
+    },
+    "news_date": "2026-12-23",
+    "player_fingerprint": "0f0f44d68d16"
+  },
+  {
+    "round": 3,
+    "solved": {
+      "sports_fan": 7,
+      "entertainment_fan": 5,
+      "current_affairs_fan": 6
+    },
+    "gave_up": [],
+    "on_target": 2,
+    "mix_used": {
+      "headline": 4,
+      "sports": 2,
+      "entertainment": 1,
+      "current_affairs": 1
+    },
+    "mix_next": {
+      "headline": 4,
+      "sports": 2,
+      "entertainment": 1,
+      "current_affairs": 1
+    },
+    "solve_rates": {
+      "sports_fan": {
+        "headline": 0.93,
+        "own_article": 0.68,
+        "other_article": 0.39
+      },
+      "entertainment_fan": {
+        "headline": 0.98,
+        "own_article": 0.85,
+        "other_article": 0.27
+      },
+      "current_affairs_fan": {
+        "headline": 0.98,
+        "own_article": 0.85,
+        "other_article": 0.35
+      }
+    },
+    "expected_chance_on_target": {
+      "sports_fan": 0.61,
+      "entertainment_fan": 0.77,
+      "current_affairs_fan": 0.71
+    },
+    "playbook": {
+      "diagnosis": "The sports fan solved too many clues because headline clues like ARYAN and ADANI were too easy due to highly recognizable associations, while POORAN was missed by everyone because it relied on a future-dated sports event.",
+      "added": [
+        {
+          "id": "L3.1",
+          "lesson": "Avoid cluing sports figures using future-dated events or speculative roster changes, as these details are not yet part of the common knowledge base even for sports fans.",
+          "evidence": [
+            "7A"
+          ],
+          "added_round": 3
+        },
+        {
+          "id": "L3.2",
+          "lesson": "When cluing headline words, avoid using extremely famous parent-child relationships or highly recognizable political associations that make the answer trivial to deduce.",
+          "evidence": [
+            "3D",
+            "6A"
+          ],
+          "added_round": 3
+        }
+      ],
+      "removed": [],
+      "rejected": []
+    },
+    "news_date": "2026-12-24",
+    "player_fingerprint": "0f0f44d68d16"
+  },
+  {
+    "round": 4,
+    "solved": {
+      "sports_fan": 6,
+      "entertainment_fan": 5,
+      "current_affairs_fan": 5
+    },
+    "gave_up": [],
+    "on_target": 3,
+    "mix_used": {
+      "headline": 4,
+      "sports": 2,
+      "entertainment": 1,
+      "current_affairs": 1
+    },
+    "mix_next": {
+      "headline": 4,
+      "sports": 2,
+      "entertainment": 1,
+      "current_affairs": 1
+    },
+    "solve_rates": {
+      "sports_fan": {
+        "headline": 0.96,
+        "own_article": 0.81,
+        "other_article": 0.23
+      },
+      "entertainment_fan": {
+        "headline": 0.98,
+        "own_article": 0.89,
+        "other_article": 0.15
+      },
+      "current_affairs_fan": {
+        "headline": 0.98,
+        "own_article": 0.89,
+        "other_article": 0.19
+      }
+    },
+    "expected_chance_on_target": {
+      "sports_fan": 0.7,
+      "entertainment_fan": 0.85,
+      "current_affairs_fan": 0.83
+    },
+    "playbook": {
+      "diagnosis": "All readers scored within the target range of 5 to 6 this round, showing excellent balance. However, the clue for CHAWLA led to an incorrect first-name guess of PIYUSH because both names have six letters and the clue did not specify the surname.",
+      "added": [
+        {
+          "id": "L4.1",
+          "lesson": "When cluing a person by their surname, ensure the clue contains indicators that specify the family name is required, particularly when their first name has the same length and could easily be guessed instead.",
+          "evidence": [
+            "8A"
+          ],
+          "added_round": 4
+        }
+      ],
+      "removed": [],
+      "rejected": []
+    },
+    "news_date": "2026-12-26",
+    "player_fingerprint": "0f0f44d68d16"
+  },
+  {
+    "round": 5,
+    "solved": {
+      "sports_fan": 6,
+      "entertainment_fan": 5,
+      "current_affairs_fan": 6
+    },
+    "gave_up": [],
+    "on_target": 3,
+    "mix_used": {
+      "headline": 4,
+      "sports": 2,
+      "entertainment": 1,
+      "current_affairs": 1
+    },
+    "mix_next": {
+      "headline": 4,
+      "sports": 2,
+      "entertainment": 1,
+      "current_affairs": 1
+    },
+    "solve_rates": {
+      "sports_fan": {
+        "headline": 0.97,
+        "own_article": 0.68,
+        "other_article": 0.32
+      },
+      "entertainment_fan": {
+        "headline": 0.99,
+        "own_article": 0.65,
+        "other_article": 0.24
+      },
+      "current_affairs_fan": {
+        "headline": 0.99,
+        "own_article": 0.81,
+        "other_article": 0.26
+      }
+    },
+    "expected_chance_on_target": {
+      "sports_fan": 0.66,
+      "entertainment_fan": 0.73,
+      "current_affairs_fan": 0.77
+    },
+    "playbook": {
+      "diagnosis": "All readers achieved scores within the target range of 5 to 6. However, GHOSH was missed by the sports fan because the clue failed to specify that a surname was required (validating L4.1), and SUHANA was missed by the entertainment fan because it referenced an unreleased film.",
+      "added": [],
+      "removed": [],
+      "rejected": [
+        {
+          "lesson": "Avoid cluing creative professionals or public figures using upcoming, unreleased, or speculative projects, as these details are often not yet known even to dedicated fans of the topic.",
+          "why": "playbook is full"
+        }
+      ]
+    },
+    "news_date": "2026-12-27",
+    "player_fingerprint": "0f0f44d68d16"
+  }
+]

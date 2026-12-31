@@ -1,0 +1,106 @@
+{
+  "mix": {
+    "headline": 4,
+    "sports": 2,
+    "entertainment": 1,
+    "current_affairs": 1
+  },
+  "playbook": [
+    {
+      "id": "L1.1",
+      "lesson": "Avoid basing clues for widely known brands or subjects on obscure historical trivia or specific financial figures, which can make an otherwise recognizable answer inaccessible to general readers.",
+      "evidence": [
+        "6D"
+      ],
+      "added_round": 1
+    },
+    {
+      "id": "L1.2",
+      "lesson": "When cluing niche or topic-specific terms, provide broader contextual definitions or wordplay rather than relying solely on highly specific proper nouns or technical details.",
+      "evidence": [
+        "1A",
+        "3D",
+        "4D"
+      ],
+      "added_round": 1
+    },
+    {
+      "id": "L2.1",
+      "lesson": "When cluing words restricted to topic-specific articles, avoid including highly prominent public figures or cross-disciplinary pop-culture references that make the answer easily guessable to readers who only read headlines.",
+      "evidence": [
+        "4D",
+        "5A"
+      ],
+      "added_round": 2
+    },
+    {
+      "id": "L3.1",
+      "lesson": "Avoid cluing sports figures using future-dated events or speculative roster changes, as these details are not yet part of the common knowledge base even for sports fans.",
+      "evidence": [
+        "7A"
+      ],
+      "added_round": 3
+    },
+    {
+      "id": "L3.2",
+      "lesson": "When cluing headline words, avoid using extremely famous parent-child relationships or highly recognizable political associations that make the answer trivial to deduce.",
+      "evidence": [
+        "3D",
+        "6A"
+      ],
+      "added_round": 3
+    },
+    {
+      "id": "L4.1",
+      "lesson": "When cluing a person by their surname, ensure the clue contains indicators that specify the family name is required, particularly when their first name has the same length and could easily be guessed instead.",
+      "evidence": [
+        "8A"
+      ],
+      "added_round": 4
+    }
+  ],
+  "rates": {
+    "sports_fan": {
+      "headline": [
+        8.963,
+        9.179
+      ],
+      "own_article": [
+        2.906,
+        4.395
+      ],
+      "other_article": [
+        1.72,
+        4.87
+      ]
+    },
+    "entertainment_fan": {
+      "headline": [
+        9.179,
+        9.179
+      ],
+      "own_article": [
+        1.435,
+        2.435
+      ],
+      "other_article": [
+        1.432,
+        6.83
+      ]
+    },
+    "current_affairs_fan": {
+      "headline": [
+        9.179,
+        9.179
+      ],
+      "own_article": [
+        2.435,
+        2.435
+      ],
+      "other_article": [
+        1.706,
+        6.83
+      ]
+    }
+  }
+}

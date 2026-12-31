@@ -1,0 +1,240 @@
+{
+  "puzzle_id": "train-1",
+  "news_date": "2026-12-22",
+  "grid": [
+    "#########",
+    "###SONNET",
+    "T##W#####",
+    "R##I##G##",
+    "U##F##A#D",
+    "MONTECITO",
+    "P#I###E#V",
+    "##K###T#A",
+    "##EMERY#L"
+  ],
+  "words": [
+    {
+      "id": "1A",
+      "direction": "across",
+      "row": 2,
+      "col": 4,
+      "answer": "SONNET",
+      "clue": "One of the two upgraded Claude AI models launched by Anthropic",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Anthropic Launches Claude 5.6 Models With Tighter Safeguards",
+        "url": "https://www.ndtv.com/world-news/anthropic-launches-claude-5-6-models-with-tighter-safeguards-12496948",
+        "published_date": "2026-12-22"
+      }
+    },
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 2,
+      "col": 4,
+      "answer": "SWIFT",
+      "clue": "Pop superstar who joined Donna Kelce to cheer Travis Kelce.",
+      "topic": "entertainment",
+      "source": {
+        "title": "Taylor Swift Joins Donna Kelce To Cheer Travis Kelce Against Patriots",
+        "url": "https://sports.ndtv.com/us/nfl/taylor-swift-joins-donna-kelce-in-kansas-city-chiefs-suite-as-travis-kelce-gets-family-support-against-new-england-patriots-12497044",
+        "published_date": "2026-12-22"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 3,
+      "col": 1,
+      "answer": "TRUMP",
+      "clue": "US President-elect meeting Israel's Eisenkot to discuss Iran and Gaza.",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Israel's Eisenkot To Meet Trump Today, Iran, Gaza Among Key Issues On Agenda",
+        "url": "https://www.ndtv.com/world-news/israel-pm-gadi-eisenkot-to-meet-trump-today-iran-gaza-among-key-issues-on-agenda-12496780",
+        "published_date": "2026-12-22"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 4,
+      "col": 7,
+      "answer": "GAIETY",
+      "clue": "The Mumbai theatre hosting a historic early morning screening for the superstar's release.",
+      "topic": "entertainment",
+      "source": {
+        "title": "SRK's King Release: Dhols, Rallies And 5:30 AM Show Planned For Fans",
+        "url": "https://www.ndtv.com/entertainment/shah-rukh-khans-king-release-dhols-rallies-and-5-30-am-show-planned-for-fans-12500330",
+        "published_date": "2026-12-22"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 5,
+      "col": 9,
+      "answer": "DOVAL",
+      "clue": "National Security Adviser present at the unveiling of the Delhi Declaration",
+      "topic": "current_affairs",
+      "source": {
+        "title": "India And Saudi Arabia Unveil Delhi Declaration On Religious Harmony, Counter Extremism",
+        "url": "https://www.ndtv.com/world-news/india-and-saudi-arabia-unveil-delhi-declaration-on-religious-harmony-counter-extremism-12499831",
+        "published_date": "2026-12-22"
+      }
+    },
+    {
+      "id": "5A",
+      "direction": "across",
+      "row": 6,
+      "col": 1,
+      "answer": "MONTECITO",
+      "clue": "The quiet California destination where the couple planned to spend their Christmas holidays.",
+      "topic": "entertainment",
+      "source": {
+        "title": "Prince Harry and Meghan Markle skip private jet and fly commercial to the US with Archie and Lilibet for Christmas",
+        "url": "https://timesofindia.indiatimes.com/etimes/trending/prince-harry-and-meghan-markle-skip-private-jet-and-fly-commercial-to-the-us-with-archie-and-lilibet-for-christmas/articleshow/136937083.cms",
+        "published_date": "2026-12-22"
+      }
+    },
+    {
+      "id": "6D",
+      "direction": "down",
+      "row": 6,
+      "col": 3,
+      "answer": "NIKE",
+      "clue": "Sportswear brand whose initial deal with Michael Jordan in 1984 paid $500,000 annually",
+      "topic": "sports",
+      "source": {
+        "title": "The 1992 Michael Jordan Fan Moment That Nearly Ended In A Car Crash",
+        "url": "https://sports.ndtv.com/us/nba/the-1992-michael-jordan-fan-moment-that-nearly-ended-in-a-car-crash-12497333",
+        "published_date": "2026-12-22"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 9,
+      "col": 3,
+      "answer": "EMERY",
+      "clue": "Aston Villa manager who celebrated their victory over Chelsea as a fantastic Christmas present",
+      "topic": "sports",
+      "source": {
+        "title": "Alysson Scores Twice As 10-Man Aston Villa Beat Chelsea 2-0",
+        "url": "https://sports.ndtv.com/english-premier-league/alysson-scores-twice-as-10-man-aston-villa-beat-chelsea-2-0-12496730",
+        "published_date": "2026-12-22"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "SWIFT"
+        },
+        {
+          "word": "7A",
+          "guess": "EMERY"
+        },
+        {
+          "word": "2D",
+          "guess": "TRUMP"
+        },
+        {
+          "word": "1A",
+          "guess": ""
+        },
+        {
+          "word": "3D",
+          "guess": ""
+        },
+        {
+          "word": "4D",
+          "guess": ""
+        }
+      ],
+      "gave_up": true,
+      "words_solved": 3
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "SWIFT"
+        },
+        {
+          "word": "2D",
+          "guess": "TRUMP"
+        },
+        {
+          "word": "5A",
+          "guess": "MONTECITO"
+        },
+        {
+          "word": "3D",
+          "guess": "GAIETY"
+        },
+        {
+          "word": "1A",
+          "guess": ""
+        },
+        {
+          "word": "4D",
+          "guess": ""
+        },
+        {
+          "word": "6D",
+          "guess": ""
+        },
+        {
+          "word": "7A",
+          "guess": ""
+        }
+      ],
+      "gave_up": true,
+      "words_solved": 4
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "SWIFT"
+        },
+        {
+          "word": "2D",
+          "guess": "TRUMP"
+        },
+        {
+          "word": "4D",
+          "guess": "DOVAL"
+        },
+        {
+          "word": "5A",
+          "guess": "MONTECITO"
+        },
+        {
+          "word": "1A",
+          "guess": "SONNET"
+        },
+        {
+          "word": "3D",
+          "guess": ""
+        },
+        {
+          "word": "6D",
+          "guess": ""
+        },
+        {
+          "word": "7A",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 5
+    }
+  ]
+}

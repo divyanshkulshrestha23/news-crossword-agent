@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "train-2",
+  "news_date": "2026-12-23",
+  "grid": [
+    "#####V###",
+    "#G#FLAGG#",
+    "#A#E#I###",
+    "#V#R#B#K#",
+    "#AYODHYA#",
+    "#S#Z#A#R#",
+    "#K###V#I#",
+    "LAZIO##U#",
+    "#R###NASA"
+  ],
+  "words": [
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 6,
+      "answer": "VAIBHAV",
+      "clue": "Young cricketer whose historic debut act broke the internet.",
+      "topic": "sports",
+      "source": {
+        "title": "\"Homework\" After Historic Debut? Vaibhav Sooryavanshi's Act Breaks Internet",
+        "url": "https://sports.ndtv.com/india-vs-sri-lanka-2026-27/homework-after-historic-debut-vaibhav-sooryavanshis-act-during-1st-sri-lanka-t20i-breaks-internet-12501807",
+        "published_date": "2026-12-23"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 2,
+      "col": 2,
+      "answer": "GAVASKAR",
+      "clue": "Former Indian cricketer labeled a dictator while Gautam Gambhir faced backing.",
+      "topic": "sports",
+      "source": {
+        "title": "Sunil Gavaskar was a dictator: Former cricketer backs under-fire Gautam Gambhir",
+        "url": "https://www.indiatoday.in/sports/cricket/story/gautam-gambhir-controversy-ashok-malhotra-sunil-gavaskar-dictator-bcci-media-advisory-3067632-2026-12-23",
+        "published_date": "2026-12-23"
+      }
+    },
+    {
+      "id": "3A",
+      "direction": "across",
+      "row": 2,
+      "col": 4,
+      "answer": "FLAGG",
+      "clue": "Basketball player who scored 29 points as his team stunned the Warriors.",
+      "topic": "sports",
+      "source": {
+        "title": "Cooper Flagg Scores 29 As Mavericks Stun Short-Handed Warriors 128-118",
+        "url": "https://sports.ndtv.com/us/nba/dallas-mavericks-stun-short-handed-golden-state-warriors-128-118-after-rare-defense-fails-to-stop-cooper-flagg-12502886",
+        "published_date": "2026-12-23"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 2,
+      "col": 4,
+      "answer": "FEROZ",
+      "clue": "The actor who wore a Western-inspired poncho in the film \"Khotey Sikkay\".",
+      "topic": "entertainment",
+      "source": {
+        "title": "Sholay To Janbaaz: How 'OG Cowboy' Clint Eastwood's Films Inspired Bollywood",
+        "url": "https://www.ndtv.com/entertainment/sholay-to-jaanbaaz-how-clint-eastwoods-spaghetti-westerns-inspired-bollywood-blockbusters-12502854",
+        "published_date": "2026-12-23"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 4,
+      "col": 8,
+      "answer": "KARIUS",
+      "clue": "Former Liverpool goalkeeper who recently reunited with WWE's Gunther at Veltins-Arena.",
+      "topic": "sports",
+      "source": {
+        "title": "Gunther Reunites With Former Liverpool Star",
+        "url": "https://sports.ndtv.com/us/wwe/wwe-star-gunthers-unexpected-reunion-with-a-former-liverpool-goalkeeper-12504595",
+        "published_date": "2026-12-23"
+      }
+    },
+    {
+      "id": "5A",
+      "direction": "across",
+      "row": 5,
+      "col": 2,
+      "answer": "AYODHYA",
+      "clue": "Uttar Pradesh city where Amit Shah inaugurated a monument honoring temple movement sacrifices.",
+      "topic": "current_affairs",
+      "source": {
+        "title": "‘5 lakh warriors sacrificed their lives’: Amit Shah remembers Ram Mandir struggle",
+        "url": "https://economictimes.indiatimes.com/news/india/5-lakh-warriors-sacrificed-their-lives-amit-shah-remembers-ram-mandir-struggle/videoshow/136980425.cms",
+        "published_date": "2026-12-23"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 8,
+      "col": 1,
+      "answer": "LAZIO",
+      "clue": "Football club that defeated Inter Milan to secure the Italian Super Cup.",
+      "topic": "sports",
+      "source": {
+        "title": "Lazio Down Inter Milan To Win Italian Super Cup",
+        "url": "https://sports.ndtv.com/football/lazio-down-inter-milan-to-win-italian-super-cup-12501531",
+        "published_date": "2026-12-23"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 9,
+      "col": 6,
+      "answer": "NASA",
+      "clue": "Space agency that shared a stunning image of a cosmic Christmas tree.",
+      "topic": "other",
+      "source": {
+        "title": "NASA Shares Image Of A Christmas Tree Made Of Stars, And It's Stunning",
+        "url": "https://www.ndtv.com/science/nasa-shares-stunning-image-of-christmas-tree-in-space-2-500-light-years-away-12503139",
+        "published_date": "2026-12-23"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "2D",
+          "guess": "GAVASKAR"
+        },
+        {
+          "word": "3A",
+          "guess": "FLAGG"
+        },
+        {
+          "word": "4D",
+          "guess": "KARIUS"
+        },
+        {
+          "word": "6A",
+          "guess": "LAZIO"
+        },
+        {
+          "word": "7A",
+          "guess": "NASA"
+        },
+        {
+          "word": "1D",
+          "guess": ""
+        },
+        {
+          "word": "3D",
+          "guess": ""
+        },
+        {
+          "word": "5A",
+          "guess": ""
+        }
+      ],
+      "gave_up": true,
+      "words_solved": 5
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "2D",
+          "guess": "GAVASKAR"
+        },
+        {
+          "word": "3A",
+          "guess": "FLAGG"
+        },
+        {
+          "word": "1D",
+          "guess": "VAIBHAV"
+        },
+        {
+          "word": "6A",
+          "guess": "LAZIO"
+        },
+        {
+          "word": "3D",
+          "guess": "FEROZ"
+        },
+        {
+          "word": "5A",
+          "guess": "AYODHYA"
+        },
+        {
+          "word": "7A",
+          "guess": "NASA"
+        },
+        {
+          "word": "4D",
+          "guess": "KARIUS"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 8
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "2D",
+          "guess": "GAVASKAR"
+        },
+        {
+          "word": "3A",
+          "guess": "FLAGG"
+        },
+        {
+          "word": "1D",
+          "guess": "VAIBHAV"
+        },
+        {
+          "word": "5A",
+          "guess": "AYODHYA"
+        },
+        {
+          "word": "6A",
+          "guess": "LAZIO"
+        },
+        {
+          "word": "7A",
+          "guess": "NASA"
+        },
+        {
+          "word": "4D",
+          "guess": "KARIUS"
+        },
+        {
+          "word": "3D",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 7
+    }
+  ]
+}
