@@ -35,6 +35,8 @@ SECTIONS = {
     "current_affairs": ["politics", "business", "technology"],
     "other": ["world", "uk-news", "us-news", "science", "environment"],
 }
+# Stories that players in India are likelier to enjoy. They are kept first when a topic is full.
+PRIORITY_TAGS = "world/india|sport/cricket"
 PER_TOPIC = 15
 MAX_BODY_CHARS = 3500
 
@@ -89,16 +91,19 @@ def fetch(day: str, get=get_json, pause: float = 1.1) -> list[Article]:
     key = os.environ.get("GUARDIAN_API_KEY")
     if not key:
         raise SystemExit("Set GUARDIAN_API_KEY first (free key: open-platform.theguardian.com/access)")
-    articles, seen = [], set()
+    common = {"api-key": key, "from-date": day, "to-date": day, "type": "article",
+              "show-fields": "bodyText", "page-size": 200, "order-by": "oldest"}
+    topic_of = {section: topic for topic, sections in SECTIONS.items() for section in sections}
+
+    results = get({**common, "tag": PRIORITY_TAGS})["results"]
+    priority = [a for r in results for a in parse([r], topic_of.get(r["sectionId"], "other"), day)]
+    articles, seen = [], {a.id for a in priority}
     for topic, sections in SECTIONS.items():
-        response = get({
-            "api-key": key, "from-date": day, "to-date": day, "section": "|".join(sections),
-            "type": "article", "show-fields": "bodyText", "page-size": 50, "order-by": "oldest",
-        })
-        fresh = [a for a in parse(response["results"], topic, day) if a.id not in seen]
-        seen.update(a.id for a in fresh)
-        articles.extend(spread(fresh, PER_TOPIC))
         time.sleep(pause)  # the developer key allows one call per second
+        response = get({**common, "section": "|".join(sections)})
+        rest = [a for a in parse(response["results"], topic, day) if a.id not in seen]
+        first = spread([a for a in priority if a.topic == topic], PER_TOPIC // 2)
+        articles.extend(first + spread(rest, PER_TOPIC - len(first)))
     return articles
 
 
@@ -130,7 +135,7 @@ def main() -> None:
         counts = {t: sum(a.topic == t for a in articles) for t in SECTIONS}
         print(f"{day}: {len(articles)} articles {counts}")
         for topic in SECTIONS:
-            for a in [a for a in articles if a.topic == topic][:2]:
+            for a in [a for a in articles if a.topic == topic][:3]:
                 print(f"   [{topic}] {a.title}")
 
 
