@@ -7,7 +7,7 @@ DAY = "2026-12-22"
 
 @pytest.fixture(autouse=True)
 def no_real_keys(monkeypatch):
-    monkeypatch.delenv("NEWSAPI_AI_KEY", raising=False)
+    monkeypatch.delenv("WORLD_NEWS_API_KEY", raising=False)
 
 
 def result(i, **changes):
@@ -63,25 +63,29 @@ def test_india_and_cricket_come_first_but_do_not_fill_a_topic(monkeypatch):
     assert sum("cricket" in i for i in ids) == news.PER_TOPIC // 2 and "cricket" in ids[0]
 
 
-def indian(uri, title="India win", when=f"{DAY}T08:00:00Z", event=None, body="word " * 200):
-    return {"uri": uri, "title": title, "dateTime": when, "dateTimePub": when, "eventUri": event, "body": body,
-            "url": f"https://example.com/{uri}", "source": {"title": "The Hindu", "uri": "thehindu.com"}}
+def indian(number, title, when=f"{DAY} 08:00:00", text="word " * 200):
+    return {"id": number, "title": title, "publish_date": when, "text": text,
+            "url": f"https://www.thehindu.com/{number}"}
 
 
-def test_indian_source_keeps_one_story_per_event_from_that_day_in_india(tmp_path, monkeypatch):
-    monkeypatch.setenv("NEWSAPI_AI_KEY", "secret-key")
-    bodies = []
+def test_indian_source_keeps_one_real_story_each_from_that_day(tmp_path, monkeypatch):
+    monkeypatch.setenv("WORLD_NEWS_API_KEY", "secret-key")
+    calls = []
 
-    def post(body):
-        bodies.append(body)
-        return {"results": [
-            indian("a", event="e1"), indian("b", event="e1"),  # the same story twice
-            indian("c", when=f"{DAY}T19:00:00Z"),  # already the 23rd in India
-            indian("d", title="Horoscope today"), indian("e", body="short"), indian("f"),
+    def get(params):
+        calls.append(params)
+        return {"news": [
+            indian(1, "Smriti Mandhana hits century against Australia"),
+            indian(2, "Century for Smriti Mandhana sinks Australia"),  # the same story
+            indian(3, "Isro launches weather satellite", when="2026-12-23 00:10:00"),
+            indian(4, "Horoscope today: what the stars say"),
+            indian(5, "Metro line opens", text="short"),
+            indian(6, "New trailer released for spy film"),
         ]}
 
-    got = news.load(DAY, cache=tmp_path, post=post)
-    assert [a.id for a in got] == ["a", "f"]  # and nothing repeated under the other topics
-    assert got[0].topic == "sports" and got[0].section == "The Hindu"
-    assert len(bodies) == 3 and bodies[0]["dateStart"] == bodies[0]["dateEnd"] == DAY
+    got = news.load(DAY, cache=tmp_path, get=get, pause=0)
+    assert [a.id for a in got] == ["1", "6"]  # and nothing repeated in later searches
+    assert got[0].topic == "sports" and got[0].section == "thehindu.com"
+    assert len(calls) == 6 and calls[0]["earliest-publish-date"] == f"{DAY} 00:00:00"
+    assert len(news.INDIA_SOURCES) <= 10  # the API's limit
     assert "secret-key" not in (tmp_path / f"india-{DAY}.json").read_text()

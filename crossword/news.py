@@ -1,13 +1,13 @@
 """One day's news, cached to disk.
 
 Two sources, both with full article text (the personas need it) and past dates:
-- newsapi.ai, limited to large Indian outlets, if NEWSAPI_AI_KEY is set;
+- World News API (worldnewsapi.com), limited to large Indian outlets, if WORLD_NEWS_API_KEY is set;
 - otherwise the Guardian Open Platform, with GUARDIAN_API_KEY.
 
 Each day is saved to cache/, so later runs of that day use the same articles and need
 no network. The cache holds full article text and is not committed.
 
-A day is the publication date in India for newsapi.ai, and in UTC for the Guardian.
+A day is the publication date each source reports.
 
 Usage: python -m crossword.news 2026-12-22 2026-12-23
 """
@@ -41,13 +41,16 @@ SECTIONS = {
 # Stories that players in India are likelier to enjoy. They are kept first when a topic is full.
 PRIORITY_TAGS = "world/india|sport/cricket"
 
-INDIA_URL = "https://eventregistry.org/api/v1/article/getArticles"
-INDIA_SOURCES = ["timesofindia.indiatimes.com", "hindustantimes.com", "indianexpress.com", "thehindu.com", "ndtv.com"]
+INDIA_URL = "https://api.worldnewsapi.com/search-news"
+INDIA_SOURCES = ["timesofindia.indiatimes.com", "hindustantimes.com", "indianexpress.com", "thehindu.com",
+                 "ndtv.com", "indiatoday.in", "news18.com", "espncricinfo.com"]
 INDIA_CATEGORIES = {
-    "sports": ["news/Sports"],
-    "entertainment": ["news/Arts_and_Entertainment"],
-    "current_affairs": ["news/Politics", "news/Business", "news/Technology"],
+    "sports": "sports",
+    "entertainment": "entertainment",
+    "current_affairs": "politics,business,technology",
 }
+# Two searches per topic, so that evening stories don't crowd out the morning.
+WINDOWS = (("00:00:00", "11:59:59"), ("12:00:00", "23:59:59"))
 IST = timezone(timedelta(hours=5, minutes=30))
 # Pages that aren't one news story.
 NOT_A_STORY = re.compile(r"horoscope|live updates?|wordle|quiz|lottery|\bhints?\b|photos?:|watch:|box office collection day",
@@ -79,6 +82,8 @@ def call(request: urllib.request.Request, key_name: str, retries: int = 4) -> di
                 return json.load(response)
         except urllib.error.HTTPError as exc:
             # Never let the request, which holds the API key, reach a log.
+            if exc.code == 402:
+                raise SystemExit("Today's free news points are used up. They reset at midnight UTC (5:30 am IST).") from None
             if exc.code in (401, 403):
                 raise SystemExit(f"The news source rejected {key_name}. Check the key.") from None
             if exc.code != 429 and exc.code < 500 or i == retries - 1:
@@ -94,37 +99,39 @@ def get_json(params: dict) -> dict:
     return call(urllib.request.Request(f"{URL}?{urllib.parse.urlencode(params)}"), "GUARDIAN_API_KEY")["response"]
 
 
-def post_json(body: dict) -> dict:
-    data = call(urllib.request.Request(INDIA_URL, json.dumps(body).encode(), {"Content-Type": "application/json"}),
-                "NEWSAPI_AI_KEY")
-    if "articles" not in data:
-        raise SystemExit(f"newsapi.ai error: {str(data.get('error', data))[:300]}")
-    return data["articles"]
+def get_india(params: dict) -> dict:
+    request = urllib.request.Request(f"{INDIA_URL}?{urllib.parse.urlencode(params)}",
+                                     headers={"x-api-key": os.environ["WORLD_NEWS_API_KEY"],
+                                              "User-Agent": "news-crossword-agent"})
+    return call(request, "WORLD_NEWS_API_KEY")
 
 
-def fetch_india(day: str, post=post_json, pages: int = 3) -> list[Article]:
-    """Stories from large Indian outlets, spread over the day. Costs up to 9 of the 2,000 free tokens."""
-    articles, seen, events = [], set(), set()
+def same_story(a: str, b: str) -> bool:
+    """True if two headlines share at least half of their longer words."""
+    x, y = ({w for w in re.findall(r"[a-z]+", t.lower()) if len(w) > 3} for t in (a, b))
+    return bool(x and y) and len(x & y) / min(len(x), len(y)) >= 0.5
+
+
+def fetch_india(day: str, get=get_india, pause: float = 1.2) -> list[Article]:
+    """Stories from large Indian outlets, spread over the day. Costs 9 of the 50 free points a day."""
+    articles: list[Article] = []
     for topic, categories in INDIA_CATEGORIES.items():
-        usable = []
-        for page in range(1, pages + 1):
-            found = post({
-                "apiKey": os.environ["NEWSAPI_AI_KEY"], "resultType": "articles", "categoryUri": categories,
-                "sourceUri": INDIA_SOURCES, "lang": "eng", "dateStart": day, "dateEnd": day,
-                "isDuplicateFilter": "skipDuplicates", "articlesSortBy": "date",
-                "articlesPage": page, "articlesCount": 100, "articleBodyLen": -1,
+        usable: list[Article] = []
+        for start, end in WINDOWS:
+            found = get({
+                "news-sources": ",".join(INDIA_SOURCES), "categories": categories, "language": "en",
+                "earliest-publish-date": f"{day} {start}", "latest-publish-date": f"{day} {end}",
+                "sort": "publish-time", "sort-direction": "ASC", "number": 50,
             })
-            for r in found["results"]:
-                published = datetime.fromisoformat((r.get("dateTimePub") or r["dateTime"]).replace("Z", "+00:00"))
-                title, body, event = clean(r["title"]), clean(r["body"]), r.get("eventUri")
-                if (published.astimezone(IST).date().isoformat() != day or len(body) < 400
-                        or NOT_A_STORY.search(title) or r["uri"] in seen or (event and event in events)):
-                    continue  # `event` groups reports of the same story, so each story appears once
-                seen.add(r["uri"])
-                events.add(event)
-                usable.append(Article(r["uri"], title, topic, r["source"]["title"], r["url"], day, body[:MAX_BODY_CHARS]))
-            if page >= found.get("pages", 1):
-                break
+            for r in found["news"]:
+                title, body = clean(r["title"]), clean(r["text"])
+                if ((r["publish_date"] or "")[:10] != day or not title or len(body) < 400 or not r["url"]
+                        or NOT_A_STORY.search(title)
+                        or any(same_story(title, a.title) for a in articles + usable)):
+                    continue
+                outlet = urllib.parse.urlparse(r["url"]).netloc.removeprefix("www.")
+                usable.append(Article(str(r["id"]), title, topic, outlet, r["url"], day, body[:MAX_BODY_CHARS]))
+            time.sleep(pause)  # the free plan allows one call per second
         articles.extend(spread(usable, PER_TOPIC))
     return articles
 
@@ -144,7 +151,7 @@ def parse(results: list[dict], topic: str, day: str) -> list[Article]:
 def fetch(day: str, get=get_json, pause: float = 1.1) -> list[Article]:
     key = os.environ.get("GUARDIAN_API_KEY")
     if not key:
-        raise SystemExit("Set NEWSAPI_AI_KEY or GUARDIAN_API_KEY first")
+        raise SystemExit("Set WORLD_NEWS_API_KEY or GUARDIAN_API_KEY first")
     common = {"api-key": key, "from-date": day, "to-date": day, "type": "article",
               "show-fields": "bodyText", "page-size": 200, "order-by": "oldest"}
     topic_of = {section: topic for topic, sections in SECTIONS.items() for section in sections}
@@ -170,7 +177,7 @@ def spread(items: list, n: int) -> list:
 
 def load(day: str, cache: Path = CACHE, **kwargs) -> list[Article]:
     date.fromisoformat(day)
-    source, fetcher = ("india", fetch_india) if os.environ.get("NEWSAPI_AI_KEY") else ("guardian", fetch)
+    source, fetcher = ("india", fetch_india) if os.environ.get("WORLD_NEWS_API_KEY") else ("guardian", fetch)
     path = cache / f"{source}-{day}.json"
     if path.exists():
         return [Article(**a) for a in json.loads(path.read_text(encoding="utf-8"))]

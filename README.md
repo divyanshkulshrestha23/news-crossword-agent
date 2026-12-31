@@ -29,7 +29,7 @@ Needs Python 3.10+, a Google Cloud project with Vertex AI, and a news API key.
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 export GOOGLE_CLOUD_PROJECT=your-project
-export NEWSAPI_AI_KEY=your-key   # Indian news from newsapi.ai; or GUARDIAN_API_KEY for the Guardian
+export WORLD_NEWS_API_KEY=your-key   # Indian news; or GUARDIAN_API_KEY for the Guardian
 
 python -m crossword.run train   # 5 rounds on 5 days of news
 python -m crossword.run final   # 3 unseen days, trained creator against untrained
@@ -37,3 +37,5 @@ python check_puzzle.py puzzles/*.json
 ```
 
 Tests need no network or keys: `pip install -r requirements-dev.txt && pytest`
+
+Indian news comes from [World News API](https://worldnewsapi.com).
