@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 import json
+from functools import partial
 from pathlib import Path
 
 from check_puzzle import check
@@ -35,6 +36,7 @@ def save(path: Path, data) -> None:
 def make_puzzle(llm, state: State, day: str, puzzle_id: str, load, seed: int = 0):
     """Create, check and play one puzzle. Returns (puzzle file, words with their group)."""
     articles = load(day)
+    print(f"\n{day}: " + ", ".join(f"{sum(a.topic == t for a in articles)} {t}" for t in news.SECTIONS))
     grid, words = create(llm, state, articles, seed=seed)
     plays = player.play_all(llm, words, articles)
     puzzle = {"puzzle_id": puzzle_id, "news_date": day, "grid": grid,
@@ -132,10 +134,11 @@ def main() -> None:
     from crossword.llm import Gemini
 
     llm = Gemini()
+    load = partial(news.load_sorted, llm)
     if args.stage == "train":
-        train(llm, days=args.days or TRAIN_DAYS)
+        train(llm, load=load, days=args.days or TRAIN_DAYS)
     else:
-        final(llm, days=args.days or FINAL_DAYS)
+        final(llm, load=load, days=args.days or FINAL_DAYS)
     print("\ntokens used:", dict(llm.usage))
 
 

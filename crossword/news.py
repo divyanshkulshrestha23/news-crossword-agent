@@ -9,6 +9,10 @@ no network. The cache holds full article text and is not committed.
 
 A day is the publication date each source reports.
 
+News services often file stories under the wrong topic (a politician joining a party under
+"sports"), and topics decide what each persona reads in full. So sort_topics() has a model
+sort each day's stories once, and the result is cached with the news.
+
 Usage: python -m crossword.news 2026-12-22 2026-12-23
 """
 
@@ -23,7 +27,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
@@ -196,6 +200,42 @@ def load(day: str, cache: Path = CACHE, **kwargs) -> list[Article]:
     cache.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps([asdict(a) for a in articles], ensure_ascii=False, indent=1), encoding="utf-8")
     return articles
+
+
+TOPIC_SCHEMA = {
+    "type": "object", "required": ["stories"],
+    "properties": {"stories": {"type": "array", "items": {
+        "type": "object", "required": ["number", "topic"],
+        "properties": {"number": {"type": "integer"}, "topic": {"type": "string", "enum": list(SECTIONS)}}}}},
+}
+
+
+def sort_topics(llm, articles: list[Article]) -> list[Article]:
+    """The same articles, each under the topic it is really about."""
+    listing = "\n".join(f"[{i}] {a.title} | {a.body[:300]}" for i, a in enumerate(articles))
+    reply = llm("sort", f"""Sort each news story into the newspaper section it belongs in, by what it is mainly about:
+- sports: cricket, football and other sports, their matches, players and teams
+- entertainment: films, television, music and celebrities
+- current_affairs: politics, government, business and technology
+- other: everything else, such as crime, accidents, weather, health, travel and lifestyle
+
+{listing}""", TOPIC_SCHEMA)
+    topics = {s["number"]: s["topic"] for s in reply["stories"]}
+    missing = [i for i in range(len(articles)) if topics.get(i) not in SECTIONS]
+    if missing:
+        raise RuntimeError(f"Stories were not sorted into a topic: {missing}")
+    return [replace(a, topic=topics[i]) for i, a in enumerate(articles)]
+
+
+def load_sorted(llm, day: str, cache: Path = CACHE, **kwargs) -> list[Article]:
+    """load(), with topics sorted by the model the first time and read from the cache after that."""
+    articles = load(day, cache, **kwargs)
+    path = cache / f"topics-{day}.json"
+    saved = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    if set(saved) != {a.id for a in articles}:
+        saved = {a.id: a.topic for a in sort_topics(llm, articles)}
+        path.write_text(json.dumps(saved, indent=1), encoding="utf-8")
+    return [replace(a, topic=saved[a.id]) for a in articles]
 
 
 def main() -> None:

@@ -17,6 +17,7 @@ The untrained creator starts with an even mix and no lessons.
 |---|---|---|
 | Proposing words and clues, reviewing them, reflecting | Gemini Flash | Needs language and judgement |
 | Checking each answer is really in the cited article | Code | A clue must be tied to that day's news |
+| Sorting stories into topics | Gemini Flash | The news service often files them wrongly, and topics decide what each reader reads |
 | Building the grid | Code (randomised search) | Language models are unreliable at grid geometry |
 | Playing | Gemini Flash-Lite, temperature 0 | Fixed prompt; its fingerprint is logged every round |
 | Give-up limits, crossing letters, scoring | Code | Rules must always hold |

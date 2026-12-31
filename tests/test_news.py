@@ -98,3 +98,20 @@ def test_indian_stories_are_kept_first(monkeypatch):
     monkeypatch.setattr(news, "same_story", lambda a, b: a == b)
     got = news.fetch_india(DAY, get=lambda params: found, pause=0)
     assert len(got) == news.PER_TOPIC + 2 and got[0].id == "99"
+
+
+def test_topics_are_sorted_once_and_cached(tmp_path, monkeypatch):
+    monkeypatch.setenv("WORLD_NEWS_API_KEY", "k")
+    found = {"news": [indian(1, "Former minister joins rival party"), indian(2, "Bowler explains hamstring injury")]}
+    calls = []
+
+    def llm(purpose, prompt, schema):
+        calls.append(prompt)
+        return {"stories": [{"number": 0, "topic": "current_affairs"}, {"number": 1, "topic": "sports"}]}
+
+    for _ in range(2):
+        got = news.load_sorted(llm, DAY, cache=tmp_path, get=lambda params: found, pause=0)
+        assert [a.topic for a in got] == ["current_affairs", "sports"]
+    assert len(calls) == 1
+    with pytest.raises(RuntimeError, match="not sorted"):
+        news.sort_topics(lambda *a: {"stories": []}, got)

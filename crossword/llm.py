@@ -16,6 +16,7 @@ PLAYER_MODEL = os.environ.get("PLAYER_MODEL", "gemini-3.5-flash-lite")
 
 # The player runs at temperature 0 and is never changed by the creator.
 SETTINGS = {
+    "sort": (CREATOR_MODEL, 0.0),
     "write": (CREATOR_MODEL, 0.8),
     "review": (CREATOR_MODEL, 0.0),
     "reflect": (CREATOR_MODEL, 0.2),

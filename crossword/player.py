@@ -30,7 +30,7 @@ import re
 import sys
 from dataclasses import dataclass
 
-from crossword.news import Article, load
+from crossword.news import Article, load_sorted
 
 MAX_TRIES = 2
 
@@ -204,7 +204,8 @@ def main() -> None:
 
     with open(sys.argv[1], encoding="utf-8") as f:
         puzzle = json.load(f)
-    llm, articles = Gemini(), load(puzzle["news_date"])
+    llm = Gemini()
+    articles = load_sorted(llm, puzzle["news_date"])
     for w in puzzle["words"]:
         print(f"{w['id']:>3} {w['clue']} -> {w['answer']}")
     for persona in PERSONAS:
