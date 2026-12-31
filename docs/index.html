@@ -128,42 +128,43 @@ const source = w => el("span", {className:"src"}, "From: ", el("a", {href:w.sour
 function drawPlay() {
   drawBoard(typed, "", word, word.cells[at]);
   const count = words.filter(solved).length;
-  $("now").textContent = count === 8 ? "All 8 solved. Now see how the three readers did." : `${word.id}. ${word.clue} (${word.answer.length} letters)`;
+  $("now").textContent = count === 8 ? "All 8 solved. Now see how the three readers did." : words.every(full) ? "The grid is full, but something is wrong. Check letters will show you where." : `${word.id}. ${word.clue} (${word.answer.length} letters)`;
   $("tools").replaceChildren(
     el("button", {type:"button", textContent:"Check letters", onclick:() => { wrong = new Set(Object.keys(typed).filter(k => typed[k] !== answerAt(k))); draw(); $("now").textContent = wrong.size ? `${wrong.size} wrong ${wrong.size > 1 ? "letters are" : "letter is"} crossed out.` : "No mistakes so far."; }}),
     el("button", {type:"button", textContent:"Show this word", onclick:() => { word.cells.forEach(k => { typed[k] = answerAt(k); wrong.delete(k); }); draw(); }}),
     el("span", {textContent:`${count} of 8 solved`}));
   $("side").replaceChildren(...["across", "down"].flatMap(d => [el("h3", {textContent:d[0].toUpperCase() + d.slice(1)}),
     el("ul", {className:"clues"}, ...words.filter(w => w.direction === d).sort((a, b) => parseInt(a.id) - parseInt(b.id)).map(w => {
-      const b = el("button", {type:"button", className:"clue" + (w === word ? " on" : "") + (solved(w) ? " done" : ""), onclick:() => { word = w; at = 0; leftover = ""; draw(); focusKey(); if (innerWidth <= 780) $("board").scrollIntoView(); }},
+      const b = el("button", {type:"button", className:"clue" + (w === word ? " on" : "") + (solved(w) ? " done" : ""), onclick:() => { word = w; at = 0; leftover = []; draw(); focusKey(); if (innerWidth <= 780) $("board").scrollIntoView(); }},
         el("b", {textContent:parseInt(w.id)}), el("span", {textContent:`${w.clue} (${w.answer.length})`}));
       const li = el("li", {}, b); if (solved(w)) li.append(source(w)); return li; }))]));
 }
 function focusKey() { $("key").focus({preventScroll:true}); }
 function choose(k) {
   const here = words.filter(w => w.cells.includes(k));
-  leftover = "";
+  leftover = [];
   word = here.includes(word) && word.cells[at] === k ? here.find(w => w !== word) || word : here.includes(word) ? word : here[0];
   at = word.cells.indexOf(k); draw(); focusKey();
 }
-// The next unsolved clue in the same direction, going round to the start, then the first in the other direction.
+const full = w => w.cells.every(k => typed[k]);
+// The next clue with an empty square in the same direction, going round to the start, then the first in the other direction.
 function nextClue() {
   const list = d => words.filter(w => w.direction === d).sort((a, b) => parseInt(a.id) - parseInt(b.id));
   const same = list(word.direction), i = same.indexOf(word);
-  return [...same.slice(i + 1), ...same.slice(0, i), ...list(word.direction === "down" ? "across" : "down")].find(w => !solved(w));
+  return [...same.slice(i + 1), ...same.slice(0, i), ...list(word.direction === "down" ? "across" : "down")].find(w => !full(w));
 }
-// A word can be solved before its last letter is typed, when crossing words have filled in the end.
-// People keep typing to the end of the word, so those letters are ignored instead of landing in the next clue.
-let leftover = "", lastKey = 0;
+// A word can be full before its last letter is typed, when crossing words have filled in the end.
+// People keep typing to the end of the word, so letters typed straight after go there, not into the next clue.
+let leftover = [], lastKey = 0;
 function type(ch) {
   if (mode !== "you") return;
-  const quick = Date.now() - lastKey < 1000; lastKey = Date.now();
-  if (quick && leftover && leftover[0] === ch) { leftover = leftover.slice(1); return; }
-  leftover = "";
-  const before = solved(word), k = word.cells[at]; typed[k] = ch; wrong.delete(k);
-  const next = !before && solved(word) && nextClue();
-  if (next) { leftover = word.answer.slice(at + 1); word = next; at = 0; }
-  else if (at < word.cells.length - 1) at++;
+  const quick = Date.now() - lastKey < 600; lastKey = Date.now();
+  if (quick && leftover.length) { const k = leftover.shift(); typed[k] = ch; wrong.delete(k); return draw(); }
+  leftover = [];
+  const before = full(word), last = at === word.cells.length - 1, k = word.cells[at]; typed[k] = ch; wrong.delete(k);
+  const next = full(word) && (!before || last) && nextClue();
+  if (next) { leftover = word.cells.slice(at + 1); word = next; at = 0; }
+  else if (!last) at++;
   draw();
 }
 $("key").addEventListener("input", e => { const ch = e.target.value.toUpperCase().replace(/[^A-Z]/g, "").slice(-1); e.target.value = ""; if (ch) type(ch); });
