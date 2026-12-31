@@ -1,0 +1,169 @@
+import json
+
+import pytest
+
+from check_puzzle import check
+from crossword import learn, player, run
+from crossword.creator import GROUPS, State, Word, create, gives_away, problem
+from crossword.news import Article
+from crossword.player import PERSONAS, play
+from tests.sim import SimLLM, articles
+
+DAY = "2026-12-22"
+KNOWS = {"headline": 0.9, "own_article": 0.8, "other_article": 0.1}
+SPORT = Article("a", "India win the final Test", "sports", "sport", "https://x", DAY, "Kohli hit a century at Lord's.")
+FILM = Article("b", "Space film breaks records", "entertainment", "film", "https://y", DAY, "The director was thrilled.")
+
+
+# --- creator ---
+
+@pytest.mark.parametrize("answer, clue, group, article, expected", [
+    ("INDIA", "Winners of the final match", "headline", SPORT, None),
+    ("KOHLI", "He reached three figures", "headline", SPORT, "answer is not in the headline"),
+    ("KOHLI", "He reached three figures", "sports", SPORT, None),
+    ("BUMRAH", "Fast bowler", "sports", SPORT, "answer is not in the article"),
+    ("FINAL", "The last one", "sports", SPORT, "answer is not in the article"),
+    ("DIRECTOR", "Thrilled film-maker", "sports", FILM, "article is from another topic"),
+    ("INDIA", "Indian side's nation", "headline", SPORT, "clue is empty or gives the answer away"),
+    ("AT", "Preposition", "headline", SPORT, "not a single word of 3 to 9 letters"),
+    ("INDIA", "Winners", "headline", None, "no such article"),
+])
+def test_proposed_words_are_checked_against_the_news(answer, clue, group, article, expected):
+    assert problem(answer, clue, group, article, [SPORT, FILM]) == expected
+
+
+def test_article_words_may_not_be_in_any_headline():
+    a = Article("c", "Cup drama", "sports", "sport", "https://z", DAY, "The film crew cheered.")
+    assert "headline" in problem("FILM", "It rolled at the ground", "sports", a, [a, FILM])
+
+
+def test_giveaway_clues():
+    assert gives_away("Won by the winners", "WINNER")
+    assert gives_away("A re-elect ion day", "ELECTION")  # hidden across a space, as check_puzzle.py sees it
+    assert not gives_away("Two-minute film preview", "TRAILER")
+
+
+def test_create_meets_the_mix_and_the_checker():
+    state = State(mix={"headline": 4, "sports": 2, "entertainment": 1, "current_affairs": 1})
+    grid, words = create(SimLLM(KNOWS), state, articles(DAY))
+    assert len(grid) == 9 and {g: sum(w["group"] == g for w in words) for g in GROUPS} == state.mix
+
+
+# --- player ---
+
+def two_words():
+    return [{"id": "1A", "direction": "across", "row": 1, "col": 1, "answer": "CAT", "clue": "Pet"},
+            {"id": "1D", "direction": "down", "row": 1, "col": 1, "answer": "COW", "clue": "Farm animal"},
+            {"id": "2D", "direction": "down", "row": 1, "col": 3, "answer": "TEN", "clue": "Number"}]
+
+
+def scripted(moves, prompts=None):
+    moves = iter(moves)
+
+    def llm(purpose, prompt, schema):
+        if purpose == "read":
+            return {"notes": []}
+        if prompts is not None:
+            prompts.append(prompt)
+        word, guess = next(moves)
+        return {"word": word, "guess": guess}
+    return llm
+
+
+def test_crossing_letters_appear_and_answers_never_do():
+    prompts = []
+    result = play(scripted([("1A", "cat"), ("1D", "COW"), ("2D", "TEN")], prompts), PERSONAS[0], two_words(), [])
+    assert result == {"persona": "sports_fan", "gave_up": False, "words_solved": 3, "attempts": [
+        {"word": "1A", "guess": "CAT"}, {"word": "1D", "guess": "COW"}, {"word": "2D", "guess": "TEN"}]}
+    assert "1D: Farm animal (3 letters) C__" in prompts[1]
+    assert "CAT" not in prompts[0] and "COW" not in prompts[1] and "TEN" not in prompts[2]
+
+
+def test_gives_up_at_the_limit_and_bad_guesses_count_as_misses():
+    moves = [("1A", "HORSE"), ("9Z", "CAT"), ("2D", "")]  # wrong length, no such clue, no idea
+    result = play(scripted(moves), PERSONAS[0], two_words(), [])
+    assert result["gave_up"] and [a["guess"] for a in result["attempts"]] == ["", "", ""]
+
+
+def test_a_word_is_retried_only_after_new_letters():
+    prompts = []
+    moves = [("1D", "PIG"), ("1A", "CAT"), ("1D", "COW"), ("2D", "")]
+    result = play(scripted(moves, prompts), PERSONAS[2], two_words(), [])
+    assert "1D:" not in prompts[1]  # nothing new to go on yet
+    assert "1D: Farm animal (3 letters) C__ [already wrong: PIG]" in prompts[2]
+    assert result["words_solved"] == 2 and not result["gave_up"]
+
+
+def test_each_persona_reads_only_its_own_topic_in_full():
+    for persona in PERSONAS:
+        llm = SimLLM(KNOWS)
+        player.read(llm, persona, [SPORT, FILM])
+        text = " ".join(p for _, p in llm.prompts)
+        assert ("century at Lord's" in text) == (persona.topic == "sports")
+
+
+# --- learning ---
+
+def test_mix_follows_the_evidence():
+    def rates(h, own, other):
+        return {p.name: {"headline": [h * 40, 40], "own_article": [own * 40, 40], "other_article": [other * 40, 40]}
+                for p in PERSONAS}
+    even = State().mix
+    hard, easy = (learn.best_mix(rates(*r), even) for r in ((0.9, 0.8, 0.05), (0.98, 0.95, 0.7)))
+    assert sum(hard.values()) == sum(easy.values()) == 8
+    assert hard["headline"] > easy["headline"]
+    assert all(hard[g] >= 1 and easy[g] >= 1 for g in GROUPS[1:])
+
+
+def test_mix_is_kept_when_the_gain_is_too_small():
+    counts = {k: [0, 0] for k in learn.KINDS}
+    no_evidence = {p.name: dict(counts) for p in PERSONAS}
+    assert learn.best_mix(no_evidence, State().mix) == State().mix
+
+
+def test_lessons_need_evidence_and_may_not_name_answers():
+    words = [{"id": "1A", "answer": "CAT", "clue": "Pet", "group": "headline"}]
+    plays = [{"persona": p.name, "attempts": [], "gave_up": False, "words_solved": 0} for p in PERSONAS]
+    old = {"id": "L1.1", "lesson": "Old", "evidence": ["1A"], "added_round": 1}
+
+    def llm(purpose, prompt, schema):
+        return {"diagnosis": "d", "remove": [{"id": "L1.1", "reason": "no help"}, {"id": "nope", "reason": "x"}],
+                "add": llm.add}
+    llm.add = [{"lesson": "Always clue the cat", "word_ids": ["1A"]}, {"lesson": "Be vivid", "word_ids": ["7D"]}]
+    playbook, changes = learn.reflect(llm, State(playbook=(old,)), 2, words, plays, [])
+    assert playbook == () and len(changes["rejected"]) == 2 and [r["id"] for r in changes["removed"]] == ["L1.1"]
+    llm.add = [{"lesson": "Be vivid", "word_ids": ["1A"]}]
+    playbook, _ = learn.reflect(llm, State(), 2, words, plays, [])
+    assert playbook[0]["id"] == "L2.1"
+
+
+def test_lessons_reach_the_next_puzzle():
+    llm = SimLLM(KNOWS)
+    create(llm, State(playbook=({"id": "L1.1", "lesson": "Name the role", "evidence": [], "added_round": 1},)), articles(DAY))
+    assert any("- Name the role" in p for purpose, p in llm.prompts if purpose == "write")
+
+
+# --- the whole loop ---
+
+def test_train_then_final_writes_valid_files(tmp_path):
+    llm = SimLLM(KNOWS)
+    state = run.train(llm, load=articles, root=tmp_path)
+    log = json.loads((tmp_path / "runs/improvement-log.json").read_text())
+    assert [e["round"] for e in log] == [1, 2, 3, 4, 5]
+    assert len({e["player_fingerprint"] for e in log}) == 1
+    assert log[0]["mix_used"] == State().mix and log[-1]["mix_next"] == state.mix
+    assert State.from_json(state.to_json()) == state
+    assert "unchanged in every round" in (tmp_path / "IMPROVEMENT_LOG.md").read_text()
+    results = run.final(llm, load=articles, root=tmp_path)
+    for i in (1, 2, 3):
+        puzzle = json.loads((tmp_path / f"puzzles/final-{i}.json").read_text())
+        assert check(puzzle) == [] and puzzle["puzzle_id"] == f"final-{i}"
+        assert "group" not in puzzle["words"][0]
+    assert results["trained"]["out_of"] == results["untrained"]["out_of"] == 9
+
+
+def test_player_never_receives_an_answer_or_the_playbook(tmp_path):
+    llm = SimLLM(KNOWS)
+    run.train(llm, load=articles, root=tmp_path, days=["2026-12-22", "2026-12-23"])
+    plays = [p for purpose, p in llm.prompts if purpose in ("read", "play")]
+    assert plays and not any("->" in p or "Name the person's role" in p for p in plays)
