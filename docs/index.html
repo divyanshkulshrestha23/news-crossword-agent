@@ -25,7 +25,7 @@ button[aria-pressed=true] { background:var(--ink); color:#fff; }
 .bar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:22px 0 18px; }
 select { background:var(--sheet); border:1.5px solid var(--ink); border-radius:4px; padding:7px 10px; max-width:100%; }
 .play { display:grid; grid-template-columns:minmax(0,460px) minmax(0,1fr); gap:32px; align-items:start; }
-.board { position:relative; display:grid; grid-template-columns:repeat(9,1fr); aspect-ratio:1; background:var(--ink); border:3px solid var(--ink); gap:1.5px; }
+.board { position:relative; display:grid; grid-template:repeat(9,minmax(0,1fr)) / repeat(9,minmax(0,1fr)); aspect-ratio:1; background:var(--ink); border:3px solid var(--ink); gap:1.5px; }
 .cell { position:relative; background:var(--sheet); display:grid; place-items:center; font-weight:650; font-size:clamp(17px,4.6vw,27px); line-height:1; user-select:none; cursor:pointer; }
 .cell.block { background:var(--ink); cursor:default; }
 .cell.inword { background:var(--word); } .cell.here { background:var(--mark); }
