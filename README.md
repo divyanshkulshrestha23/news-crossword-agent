@@ -28,7 +28,8 @@ Needs Python 3.10+, a Google Cloud project with Vertex AI, and a news API key.
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-export GOOGLE_CLOUD_PROJECT=your-project GUARDIAN_API_KEY=your-key
+export GOOGLE_CLOUD_PROJECT=your-project
+export NEWSAPI_AI_KEY=your-key   # Indian news from newsapi.ai; or GUARDIAN_API_KEY for the Guardian
 
 python -m crossword.run train   # 5 rounds on 5 days of news
 python -m crossword.run final   # 3 unseen days, trained creator against untrained

@@ -5,6 +5,11 @@ from crossword import news
 DAY = "2026-12-22"
 
 
+@pytest.fixture(autouse=True)
+def no_real_keys(monkeypatch):
+    monkeypatch.delenv("NEWSAPI_AI_KEY", raising=False)
+
+
 def result(i, **changes):
     return {"id": f"a{i}", "webTitle": f"Title &amp; {i}", "sectionId": "sport", "type": "article",
             "webUrl": f"https://www.theguardian.com/a{i}", "webPublicationDate": f"{DAY}T10:00:00Z",
@@ -31,7 +36,7 @@ def test_load_fetches_once_then_uses_the_cache(tmp_path, monkeypatch):
     assert len(calls) == len(news.SECTIONS) + 1 == len(first)
     assert news.load(DAY, cache=tmp_path, get=get, pause=0) == first
     assert len(calls) == len(news.SECTIONS) + 1
-    assert "secret-key" not in (tmp_path / f"news-{DAY}.json").read_text()
+    assert "secret-key" not in (tmp_path / f"guardian-{DAY}.json").read_text()
 
 
 def test_unfinished_day_is_refused(tmp_path):
@@ -56,3 +61,27 @@ def test_india_and_cricket_come_first_but_do_not_fill_a_topic(monkeypatch):
     ids = [a.id for a in news.fetch(DAY, get=get, pause=0)]
     assert len(ids) == len(set(ids)) == news.PER_TOPIC
     assert sum("cricket" in i for i in ids) == news.PER_TOPIC // 2 and "cricket" in ids[0]
+
+
+def indian(uri, title="India win", when=f"{DAY}T08:00:00Z", event=None, body="word " * 200):
+    return {"uri": uri, "title": title, "dateTime": when, "dateTimePub": when, "eventUri": event, "body": body,
+            "url": f"https://example.com/{uri}", "source": {"title": "The Hindu", "uri": "thehindu.com"}}
+
+
+def test_indian_source_keeps_one_story_per_event_from_that_day_in_india(tmp_path, monkeypatch):
+    monkeypatch.setenv("NEWSAPI_AI_KEY", "secret-key")
+    bodies = []
+
+    def post(body):
+        bodies.append(body)
+        return {"results": [
+            indian("a", event="e1"), indian("b", event="e1"),  # the same story twice
+            indian("c", when=f"{DAY}T19:00:00Z"),  # already the 23rd in India
+            indian("d", title="Horoscope today"), indian("e", body="short"), indian("f"),
+        ]}
+
+    got = news.load(DAY, cache=tmp_path, post=post)
+    assert [a.id for a in got] == ["a", "f"]  # and nothing repeated under the other topics
+    assert got[0].topic == "sports" and got[0].section == "The Hindu"
+    assert len(bodies) == 3 and bodies[0]["dateStart"] == bodies[0]["dateEnd"] == DAY
+    assert "secret-key" not in (tmp_path / f"india-{DAY}.json").read_text()

@@ -1,10 +1,13 @@
-"""One day's news from the Guardian Open Platform, cached to disk.
+"""One day's news, cached to disk.
 
-Needs GUARDIAN_API_KEY (free developer key). Each day is saved to
-cache/news-YYYY-MM-DD.json, so later runs of that day use the same articles and
-need no network. The cache holds full article text and is not committed.
+Two sources, both with full article text (the personas need it) and past dates:
+- newsapi.ai, limited to large Indian outlets, if NEWSAPI_AI_KEY is set;
+- otherwise the Guardian Open Platform, with GUARDIAN_API_KEY.
 
-A day means the Guardian's publication date in UTC.
+Each day is saved to cache/, so later runs of that day use the same articles and need
+no network. The cache holds full article text and is not committed.
+
+A day is the publication date in India for newsapi.ai, and in UTC for the Guardian.
 
 Usage: python -m crossword.news 2026-12-22 2026-12-23
 """
@@ -21,7 +24,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from dataclasses import asdict, dataclass
-from datetime import date
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 URL = "https://content.guardianapis.com/search"
@@ -37,6 +40,19 @@ SECTIONS = {
 }
 # Stories that players in India are likelier to enjoy. They are kept first when a topic is full.
 PRIORITY_TAGS = "world/india|sport/cricket"
+
+INDIA_URL = "https://eventregistry.org/api/v1/article/getArticles"
+INDIA_SOURCES = ["timesofindia.indiatimes.com", "hindustantimes.com", "indianexpress.com", "thehindu.com", "ndtv.com"]
+INDIA_CATEGORIES = {
+    "sports": ["news/Sports"],
+    "entertainment": ["news/Arts_and_Entertainment"],
+    "current_affairs": ["news/Politics", "news/Business", "news/Technology"],
+}
+IST = timezone(timedelta(hours=5, minutes=30))
+# Pages that aren't one news story.
+NOT_A_STORY = re.compile(r"horoscope|live updates?|wordle|quiz|lottery|\bhints?\b|photos?:|watch:|box office collection day",
+                         re.IGNORECASE)
+
 PER_TOPIC = 15
 MAX_BODY_CHARS = 3500
 
@@ -56,23 +72,60 @@ def clean(text: str) -> str:
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", text or ""))).strip()
 
 
-def get_json(params: dict, retries: int = 4) -> dict:
-    request = f"{URL}?{urllib.parse.urlencode(params)}"
+def call(request: urllib.request.Request, key_name: str, retries: int = 4) -> dict:
     for i in range(retries):
         try:
-            with urllib.request.urlopen(request, timeout=30) as response:
-                return json.load(response)["response"]
+            with urllib.request.urlopen(request, timeout=60) as response:
+                return json.load(response)
         except urllib.error.HTTPError as exc:
-            # Never let the request URL, which holds the API key, reach a log.
+            # Never let the request, which holds the API key, reach a log.
             if exc.code in (401, 403):
-                raise SystemExit("The Guardian rejected GUARDIAN_API_KEY. Check the key.") from None
+                raise SystemExit(f"The news source rejected {key_name}. Check the key.") from None
             if exc.code != 429 and exc.code < 500 or i == retries - 1:
-                raise SystemExit(f"Guardian API error {exc.code}") from None
+                raise SystemExit(f"News source error {exc.code}") from None
         except (urllib.error.URLError, TimeoutError):
             if i == retries - 1:
-                raise SystemExit("Could not reach the Guardian API") from None
+                raise SystemExit("Could not reach the news source") from None
         time.sleep(2 ** (i + 1))
     raise AssertionError("unreachable")
+
+
+def get_json(params: dict) -> dict:
+    return call(urllib.request.Request(f"{URL}?{urllib.parse.urlencode(params)}"), "GUARDIAN_API_KEY")["response"]
+
+
+def post_json(body: dict) -> dict:
+    data = call(urllib.request.Request(INDIA_URL, json.dumps(body).encode(), {"Content-Type": "application/json"}),
+                "NEWSAPI_AI_KEY")
+    if "articles" not in data:
+        raise SystemExit(f"newsapi.ai error: {str(data.get('error', data))[:300]}")
+    return data["articles"]
+
+
+def fetch_india(day: str, post=post_json) -> list[Article]:
+    """About 15 stories per topic from large Indian outlets, most shared first. Costs 3 tokens a day."""
+    articles, seen, events = [], set(), set()
+    for topic, categories in INDIA_CATEGORIES.items():
+        found = post({
+            "apiKey": os.environ["NEWSAPI_AI_KEY"], "resultType": "articles", "categoryUri": categories,
+            "sourceUri": INDIA_SOURCES, "lang": "eng", "dateStart": day, "dateEnd": day,
+            "isDuplicateFilter": "skipDuplicates", "articlesSortBy": "socialScore",
+            "articlesCount": 100, "articleBodyLen": -1,
+        })["results"]
+        kept = 0
+        for r in found:
+            published = datetime.fromisoformat((r.get("dateTimePub") or r["dateTime"]).replace("Z", "+00:00"))
+            title, body, event = clean(r["title"]), clean(r["body"]), r.get("eventUri")
+            if (published.astimezone(IST).date().isoformat() != day or len(body) < 400
+                    or NOT_A_STORY.search(title) or r["uri"] in seen or (event and event in events)):
+                continue  # `event` groups reports of the same story, so each story appears once
+            seen.add(r["uri"])
+            events.add(event)
+            articles.append(Article(r["uri"], title, topic, r["source"]["title"], r["url"], day, body[:MAX_BODY_CHARS]))
+            kept += 1
+            if kept == PER_TOPIC:
+                break
+    return articles
 
 
 def parse(results: list[dict], topic: str, day: str) -> list[Article]:
@@ -90,7 +143,7 @@ def parse(results: list[dict], topic: str, day: str) -> list[Article]:
 def fetch(day: str, get=get_json, pause: float = 1.1) -> list[Article]:
     key = os.environ.get("GUARDIAN_API_KEY")
     if not key:
-        raise SystemExit("Set GUARDIAN_API_KEY first (free key: open-platform.theguardian.com/access)")
+        raise SystemExit("Set NEWSAPI_AI_KEY or GUARDIAN_API_KEY first")
     common = {"api-key": key, "from-date": day, "to-date": day, "type": "article",
               "show-fields": "bodyText", "page-size": 200, "order-by": "oldest"}
     topic_of = {section: topic for topic, sections in SECTIONS.items() for section in sections}
@@ -116,12 +169,13 @@ def spread(items: list, n: int) -> list:
 
 def load(day: str, cache: Path = CACHE, **kwargs) -> list[Article]:
     date.fromisoformat(day)
-    path = cache / f"news-{day}.json"
+    source, fetcher = ("india", fetch_india) if os.environ.get("NEWSAPI_AI_KEY") else ("guardian", fetch)
+    path = cache / f"{source}-{day}.json"
     if path.exists():
         return [Article(**a) for a in json.loads(path.read_text(encoding="utf-8"))]
-    if day >= date.today().isoformat():
+    if day >= datetime.now(IST).date().isoformat():
         raise SystemExit(f"{day} is not over yet, so its news is incomplete")
-    articles = fetch(day, **kwargs)
+    articles = fetcher(day, **kwargs)
     if not articles:
         raise SystemExit(f"No articles found for {day}")
     cache.mkdir(parents=True, exist_ok=True)
@@ -132,11 +186,11 @@ def load(day: str, cache: Path = CACHE, **kwargs) -> list[Article]:
 def main() -> None:
     for day in sys.argv[1:]:
         articles = load(day)
-        counts = {t: sum(a.topic == t for a in articles) for t in SECTIONS}
+        counts = {t: sum(a.topic == t for a in articles) for t in SECTIONS if any(a.topic == t for a in articles)}
         print(f"{day}: {len(articles)} articles {counts}")
-        for topic in SECTIONS:
+        for topic in counts:
             for a in [a for a in articles if a.topic == topic][:3]:
-                print(f"   [{topic}] {a.title}")
+                print(f"   [{topic}] {a.title} ({a.section})")
 
 
 if __name__ == "__main__":
