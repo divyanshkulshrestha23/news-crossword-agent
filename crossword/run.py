@@ -25,7 +25,7 @@ from crossword.learn import TARGET, improve
 
 ROOT = Path(__file__).resolve().parents[1]
 TRAIN_DAYS = ["2026-12-22", "2026-12-23", "2026-12-24", "2026-12-26", "2026-12-27"]
-FINAL_DAYS = ["2026-12-31", "2027-01-01", "2027-01-02"]
+FINAL_DAYS = ["2026-12-30", "2026-12-31", "2027-01-01"]  # up to the day before submitting
 
 
 def save(path: Path, data) -> None:
