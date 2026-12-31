@@ -89,3 +89,12 @@ def test_indian_source_keeps_one_real_story_each_from_that_day(tmp_path, monkeyp
     assert len(calls) == 6 and calls[0]["earliest-publish-date"] == f"{DAY} 00:00:00"
     assert len(news.INDIA_SOURCES) <= 10  # the API's limit
     assert "secret-key" not in (tmp_path / f"india-{DAY}.json").read_text()
+
+
+def test_indian_stories_are_kept_first(monkeypatch):
+    names = "alpha bravo charlie delta echoes foxtrot golfer hotels juliet kilos limas mikes november oscar papas quebec".split()
+    found = {"news": [indian(i, f"{n} premiere") for i, n in enumerate(names)]
+             + [indian(99, "Mumbai festival opens")]}
+    monkeypatch.setattr(news, "same_story", lambda a, b: a == b)
+    got = news.fetch_india(DAY, get=lambda params: found, pause=0)
+    assert len(got) == news.PER_TOPIC + 2 and got[0].id == "99"

@@ -56,6 +56,9 @@ IST = timezone(timedelta(hours=5, minutes=30))
 NOT_A_STORY = re.compile(r"horoscope|live updates?|wordle|quiz|lottery|\bhints?\b|photos?:|watch:|box office collection day",
                          re.IGNORECASE)
 
+ABOUT_INDIA = re.compile(r"\b(india|indian|indians|bollywood|bcci|ipl|delhi|mumbai|bengaluru|chennai|kolkata|hyderabad"
+                         r"|modi|rupee|sensex|crore|lakh)\b", re.IGNORECASE)
+
 PER_TOPIC = 15
 MAX_BODY_CHARS = 3500
 
@@ -132,7 +135,11 @@ def fetch_india(day: str, get=get_india, pause: float = 1.2) -> list[Article]:
                 outlet = urllib.parse.urlparse(r["url"]).netloc.removeprefix("www.")
                 usable.append(Article(str(r["id"]), title, topic, outlet, r["url"], day, body[:MAX_BODY_CHARS]))
             time.sleep(pause)  # the free plan allows one call per second
-        articles.extend(spread(usable, PER_TOPIC))
+        # Indian outlets also carry a lot of foreign celebrity and sports news. Keep Indian stories first.
+        local = [a for a in usable if ABOUT_INDIA.search(a.title + " " + a.body[:600])]
+        rest = [a for a in usable if a not in local]
+        chosen = spread(local, PER_TOPIC)
+        articles.extend(chosen + spread(rest, PER_TOPIC - len(chosen)))
     return articles
 
 

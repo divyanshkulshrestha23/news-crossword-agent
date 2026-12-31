@@ -9,17 +9,23 @@ It never changes and keeps nothing between puzzles. For each puzzle a persona:
 
 Rules enforced by code, not by the prompt: the give-up limit, and that a word can be
 tried a second time only if new crossing letters have appeared since the first try.
-The answers never appear in a prompt.
+A guess that doesn't fit the boxes gets one second thought, as a person counting squares
+would have; after that it is a miss. The answers never appear in a prompt.
+
+Replay a saved puzzle to see what each persona remembered and said (uses the cached news):
+    python -m crossword.player runs/train/round-1.json
 """
 
 from __future__ import annotations
 
 import hashlib
 import inspect
+import json
+import re
 import sys
 from dataclasses import dataclass
 
-from crossword.news import Article
+from crossword.news import Article, load
 
 MAX_TRIES = 2
 
@@ -68,8 +74,20 @@ def pattern(word: dict, letters: dict) -> str:
                    for i in range(len(word["answer"])))
 
 
-def play(llm, persona: Persona, words: list[dict], articles: list[Article]) -> dict:
+def fit(said: str, shown: str) -> str:
+    """The guess as it would be written in the boxes, or "" if it can't be. When a full name is
+    given ("Virat Kohli"), the part that fits the boxes is used."""
+    parts = [re.sub(r"[^A-Z]", "", p) for p in said.upper().split()]
+    for guess in ["".join(parts), *reversed(parts)]:
+        if len(guess) == len(shown) and all(s in ("_", g) for s, g in zip(shown, guess)):
+            return guess
+    return ""
+
+
+def play(llm, persona: Persona, words: list[dict], articles: list[Article], trace=lambda line: None) -> dict:
     notes = read(llm, persona, articles)
+    for n in notes:
+        trace(f"  remembers: {n}")
     headlines = "\n".join(f"- {a.title}" for a in articles) or "(none)"
     remembered = "\n".join(f"- {n}" for n in notes) or "(nothing)"
     by_id = {w["id"]: w for w in words}
@@ -88,7 +106,7 @@ def play(llm, persona: Persona, words: list[dict], articles: list[Article]) -> d
             f"{w['id']}: {w['clue']} ({len(w['answer'])} letters) {pattern(w, letters)}"
             + (f" [already wrong: {', '.join(wrong[w['id']])}]" if wrong[w["id"]] else "")
             for w in choices)
-        move = llm("play", f"""You are {persona.about}, doing today's news crossword on your phone.
+        prompt = f"""You are {persona.about}, doing today's news crossword on your phone.
 
 Headlines you saw today:
 {headlines}
@@ -100,17 +118,22 @@ Clues you can still try (underscores are unknown letters):
 {clues}
 
 Pick the ONE clue you are most sure about and answer it. The guess must be a single word of exactly
-the right length and must match the letters shown. Use only the headlines, what you remember and what
-someone like you would know. If you have no real idea for any clue, pick one and leave the guess empty.""",
-                   MOVE_SCHEMA)
-        word = by_id.get(str(move.get("word", "")).strip().upper())
-        if word not in choices:
-            word = choices[0]
-            move = {"guess": ""}
-        guess = "".join(ch for ch in str(move.get("guess", "")).upper() if "A" <= ch <= "Z")
-        shown = pattern(word, letters)
-        if len(guess) != len(shown) or any(s not in ("_", g) for s, g in zip(shown, guess)):
-            guess = ""  # it would not fit in the boxes
+the right length and must match the letters shown. For a person, give only the name that fits, usually
+the surname. Use only the headlines, what you remember and what
+someone like you would know. If you have no real idea for any clue, pick one and leave the guess empty."""
+        for _ in range(2):
+            move = llm("play", prompt, MOVE_SCHEMA)
+            word = by_id.get(str(move.get("word", "")).strip().upper())
+            if word not in choices:
+                word, move = choices[0], {"guess": ""}
+            said = str(move.get("guess", "")).strip()
+            shown = pattern(word, letters)
+            guess = fit(said, shown)
+            trace(f"  {word['id']} {shown}: said {said!r}" + ("" if guess or not said else ", which does not fit"))
+            if guess or not said:
+                break
+            prompt += (f"\n\nYou were about to write {said} for {word['id']}, but it does not fit {shown} "
+                       f"({len(shown)} letters). Think again: change it, or choose another clue.")
         tries[word["id"]].append(shown)
         attempts.append({"word": word["id"], "guess": guess})
         if guess == word["answer"]:
@@ -137,3 +160,22 @@ def fingerprint() -> str:
 
     source = inspect.getsource(sys.modules[__name__]) + repr([SETTINGS["read"], SETTINGS["play"]])
     return hashlib.sha256(source.encode()).hexdigest()[:12]
+
+
+def main() -> None:
+    from crossword.llm import Gemini
+
+    with open(sys.argv[1], encoding="utf-8") as f:
+        puzzle = json.load(f)
+    llm, articles = Gemini(), load(puzzle["news_date"])
+    for w in puzzle["words"]:
+        print(f"{w['id']:>3} {w['clue']} -> {w['answer']}")
+    for persona in PERSONAS:
+        print(f"\n{persona.name}")
+        result = play(llm, persona, puzzle["words"], articles, trace=print)
+        print(f"  solved {result['words_solved']}/8" + (" (gave up)" if result["gave_up"] else ""))
+    print("\ntokens used:", dict(llm.usage))
+
+
+if __name__ == "__main__":
+    main()

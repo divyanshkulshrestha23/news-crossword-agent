@@ -80,7 +80,7 @@ def test_crossing_letters_appear_and_answers_never_do():
 
 
 def test_gives_up_at_the_limit_and_bad_guesses_count_as_misses():
-    moves = [("1A", "HORSE"), ("9Z", "CAT"), ("2D", "")]  # wrong length, no such clue, no idea
+    moves = [("1A", "HORSE"), ("1A", "TIGER"), ("9Z", "CAT"), ("2D", "")]  # wrong length twice, no such clue, no idea
     result = play(scripted(moves), PERSONAS[0], two_words(), [])
     assert result["gave_up"] and [a["guess"] for a in result["attempts"]] == ["", "", ""]
 
@@ -167,3 +167,19 @@ def test_player_never_receives_an_answer_or_the_playbook(tmp_path):
     run.train(llm, load=articles, root=tmp_path, days=["2026-12-22", "2026-12-23"])
     plays = [p for purpose, p in llm.prompts if purpose in ("read", "play")]
     assert plays and not any("->" in p or "Name the person's role" in p for p in plays)
+
+
+@pytest.mark.parametrize("said, shown, expected", [
+    ("Virat Kohli", "_____", "KOHLI"), ("kohli", "K____", "KOHLI"), ("Kohli", "B____", ""),
+    ("New York", "_______", "NEWYORK"), ("Kohli", "______", ""), ("", "___", ""),
+])
+def test_a_guess_is_written_as_it_fits_the_boxes(said, shown, expected):
+    assert player.fit(said, shown) == expected
+
+
+def test_a_guess_that_does_not_fit_gets_one_second_thought():
+    prompts = []
+    moves = [("1A", "HORSE"), ("1A", "CAT"), ("1D", ""), ("2D", ""), ("1D", "")]
+    result = play(scripted(moves, prompts), PERSONAS[0], two_words(), [])
+    assert result["attempts"][0] == {"word": "1A", "guess": "CAT"}
+    assert "HORSE" in prompts[1] and "HORSE" not in prompts[2]

@@ -117,7 +117,8 @@ Rules:
 - Answers are single English words or names of 3 to 9 letters, A-Z only. Mix short and long ones.
 - The answer should be what the story is about: a person, team, place, title, company or the key thing
   that happened. Never an incidental word that merely appears in the text.
-- Take each answer from a different story, and prefer stories that many people would talk about.
+- Take each answer from a different story, and prefer stories that many people in India,
+  where the players live, would talk about.
 - One clue per answer, under 15 words, about this specific news. Never use the answer or a form of it.
 - Skip stories about death, violence or abuse: this is a game.
 - Do not use these answers: {', '.join(sorted(avoid)) or '(none)'}
