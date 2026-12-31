@@ -102,29 +102,30 @@ def post_json(body: dict) -> dict:
     return data["articles"]
 
 
-def fetch_india(day: str, post=post_json) -> list[Article]:
-    """About 15 stories per topic from large Indian outlets, most shared first. Costs 3 tokens a day."""
+def fetch_india(day: str, post=post_json, pages: int = 3) -> list[Article]:
+    """Stories from large Indian outlets, spread over the day. Costs up to 9 of the 2,000 free tokens."""
     articles, seen, events = [], set(), set()
     for topic, categories in INDIA_CATEGORIES.items():
-        found = post({
-            "apiKey": os.environ["NEWSAPI_AI_KEY"], "resultType": "articles", "categoryUri": categories,
-            "sourceUri": INDIA_SOURCES, "lang": "eng", "dateStart": day, "dateEnd": day,
-            "isDuplicateFilter": "skipDuplicates", "articlesSortBy": "socialScore",
-            "articlesCount": 100, "articleBodyLen": -1,
-        })["results"]
-        kept = 0
-        for r in found:
-            published = datetime.fromisoformat((r.get("dateTimePub") or r["dateTime"]).replace("Z", "+00:00"))
-            title, body, event = clean(r["title"]), clean(r["body"]), r.get("eventUri")
-            if (published.astimezone(IST).date().isoformat() != day or len(body) < 400
-                    or NOT_A_STORY.search(title) or r["uri"] in seen or (event and event in events)):
-                continue  # `event` groups reports of the same story, so each story appears once
-            seen.add(r["uri"])
-            events.add(event)
-            articles.append(Article(r["uri"], title, topic, r["source"]["title"], r["url"], day, body[:MAX_BODY_CHARS]))
-            kept += 1
-            if kept == PER_TOPIC:
+        usable = []
+        for page in range(1, pages + 1):
+            found = post({
+                "apiKey": os.environ["NEWSAPI_AI_KEY"], "resultType": "articles", "categoryUri": categories,
+                "sourceUri": INDIA_SOURCES, "lang": "eng", "dateStart": day, "dateEnd": day,
+                "isDuplicateFilter": "skipDuplicates", "articlesSortBy": "date",
+                "articlesPage": page, "articlesCount": 100, "articleBodyLen": -1,
+            })
+            for r in found["results"]:
+                published = datetime.fromisoformat((r.get("dateTimePub") or r["dateTime"]).replace("Z", "+00:00"))
+                title, body, event = clean(r["title"]), clean(r["body"]), r.get("eventUri")
+                if (published.astimezone(IST).date().isoformat() != day or len(body) < 400
+                        or NOT_A_STORY.search(title) or r["uri"] in seen or (event and event in events)):
+                    continue  # `event` groups reports of the same story, so each story appears once
+                seen.add(r["uri"])
+                events.add(event)
+                usable.append(Article(r["uri"], title, topic, r["source"]["title"], r["url"], day, body[:MAX_BODY_CHARS]))
+            if page >= found.get("pages", 1):
                 break
+        articles.extend(spread(usable, PER_TOPIC))
     return articles
 
 
