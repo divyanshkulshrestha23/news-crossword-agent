@@ -57,12 +57,14 @@ footer { margin-top:56px; padding-top:14px; border-top:3px solid var(--ink); col
 <body>
 <main>
 <h1>Eight words from the news</h1>
-<p>An agent wrote this crossword from one day of Indian news. Play it, then watch how three simulated readers did on the same puzzle.</p>
+<p>An agent wrote this crossword from one day of Indian news. Click a clue and type your answer. Three simulated readers have already played the same puzzle: choose one to replay its moves.</p>
 
 <div class="bar">
   <select id="pick" aria-label="Choose a puzzle"></select>
   <span id="modes" class="bar" style="margin:0"></span>
 </div>
+
+<p id="day"></p>
 
 <div class="play">
   <div>
@@ -95,12 +97,13 @@ const solved = w => cellsOf(w).every(k => typed[k] === answerAt(k));
 
 function open(i) {
   puzzle = DATA.puzzles[i]; words = puzzle.words.map(w => ({...w, cells: cellsOf(w)}));
+  $("day").replaceChildren("Every clue is about a story published on ", el("strong", {textContent:nice(puzzle.news_date)}), ". It suits someone who followed the news that day.");
   typed = {}; wrong = new Set(); word = words[0]; at = 0; setMode("you");
 }
 function setMode(m) { mode = m; step = 0; draw(); }
 
 function draw() {
-  $("modes").replaceChildren(...[["you", "Play it"], ...Object.entries(READERS)].map(([id, name]) => {
+  $("modes").replaceChildren(...[["you", "Play it"], ...Object.entries(READERS).map(([id, name]) => [id, "Replay: " + name])].map(([id, name]) => {
     const b = el("button", {type:"button", textContent:name, onclick:() => setMode(id)}); b.setAttribute("aria-pressed", mode === id); return b; }));
   mode === "you" ? drawPlay() : drawReader();
 }
