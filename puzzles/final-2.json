@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "final-2",
+  "news_date": "2026-12-31",
+  "grid": [
+    "MIAMI####",
+    "####P#K##",
+    "####OMAR#",
+    "###H##N#J",
+    "##KAREENA",
+    "###S####L",
+    "###I####S",
+    "###N#RHEA",
+    "###A#####"
+  ],
+  "words": [
+    {
+      "id": "1A",
+      "direction": "across",
+      "row": 1,
+      "col": 1,
+      "answer": "MIAMI",
+      "clue": "The NBA team whose star Giannis Antetokounmpo faced heavy criticism for his defensive effort after four straight losses.",
+      "topic": "sports",
+      "source": {
+        "title": "Kevin O'Connor Slams Giannis Antetokounmpo's Defensive Effort",
+        "url": "https://sports.ndtv.com/us/nba/kevin-o-connor-calls-out-giannis-antetokounmpo-s-defensive-effort-as-miami-heat-lose-again-12535860",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 5,
+      "answer": "IPO",
+      "clue": "The type of market in India that hit a record Rs 1.93 lakh crore in 2026.",
+      "topic": "current_affairs",
+      "source": {
+        "title": "India's IPO market hits record Rs 1.93 lakh crore in 2026",
+        "url": "https://economictimes.indiatimes.com/markets/ipos/fpos/indias-ipo-market-hits-record-rs-1-93-lakh-crore-in-2026/articleshow/137184957.cms",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 2,
+      "col": 7,
+      "answer": "KANE",
+      "clue": "First name of the New Zealand batting legend who was knighted for services to cricket.",
+      "topic": "sports",
+      "source": {
+        "title": "Sir Kane Williamson: New Zealand batting legend knighted for services to cricket",
+        "url": "https://economictimes.indiatimes.com/news/sports/cricket/sir-kane-williamson-new-zealand-batting-legend-knighted-for-services-to-cricket/articleshow/137187830.cms",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "4A",
+      "direction": "across",
+      "row": 3,
+      "col": 5,
+      "answer": "OMAR",
+      "clue": "First name of the Jammu and Kashmir Chief Minister who met Amit Shah after a Gurez avalanche.",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Omar Abdullah meets Amit Shah after Gurez avalanche, seeks more NDRF teams, choppers",
+        "url": "https://www.indiatoday.in/india/story/jammu-kashmir-avalanches-omar-abdullah-seeks-ndrf-teams-helicopters-3072748-2026-12-31",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "5D",
+      "direction": "down",
+      "row": 4,
+      "col": 4,
+      "answer": "HASINA",
+      "clue": "The first name of the ousted Bangladeshi Prime Minister whose attempted return home strained ties with India in late 2026.",
+      "topic": "current_affairs",
+      "source": {
+        "title": "India's diplomacy weathered a turbulent 2026",
+        "url": "https://economictimes.indiatimes.com/news/india/indias-diplomacy-weathered-a-turbulent-2026/articleshow/137188314.cms",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "6D",
+      "direction": "down",
+      "row": 4,
+      "col": 9,
+      "answer": "JALSA",
+      "clue": "The name of Bollywood superstar Amitabh Bachchan's Mumbai bungalow that received another bomb threat.",
+      "topic": "other",
+      "source": {
+        "title": "Another Bomb Threat To Amitabh Bachchan's 'Jalsa' Bungalow",
+        "url": "https://www.ndtv.com/india-news/another-bomb-threat-to-amitabh-bachchans-jalsa-bungalow-12535124",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 5,
+      "col": 3,
+      "answer": "KAREENA",
+      "clue": "First name of the actress who, along with Shah Rukh Khan, won a Greatest Koffee Guest Award.",
+      "topic": "entertainment",
+      "source": {
+        "title": "Shah Rukh Khan, Kareena Kapoor Take Home Greatest Koffee Guest Awards",
+        "url": "https://www.ndtv.com/entertainment/from-shah-rukh-khan-s-wit-to-kareena-kapoor-s-sass-koffee-awards-celebrate-show-s-greatest-guests-12533386",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 8,
+      "col": 6,
+      "answer": "RHEA",
+      "clue": "First name of the actress who joined Malaika Arora as a judge for the season nine Koffee Awards.",
+      "topic": "entertainment",
+      "source": {
+        "title": "Karan Johar reveals why he kept Kangana Ranaut's 'flagbearer of nepotism' remark",
+        "url": "https://www.indiatoday.in/movies/celebrities/story/karan-johar-reveals-why-he-kept-kangana-ranauts-flagbearer-of-nepotism-remark-3072306-2026-12-31",
+        "published_date": "2026-12-31"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "2D",
+          "guess": "IPO"
+        },
+        {
+          "word": "3D",
+          "guess": "KANE"
+        },
+        {
+          "word": "1A",
+          "guess": "MIAMI"
+        },
+        {
+          "word": "4A",
+          "guess": "OMAR"
+        },
+        {
+          "word": "6D",
+          "guess": "JALSA"
+        },
+        {
+          "word": "7A",
+          "guess": "KAREENA"
+        },
+        {
+          "word": "5D",
+          "guess": ""
+        },
+        {
+          "word": "8A",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "2D",
+          "guess": "IPO"
+        },
+        {
+          "word": "3D",
+          "guess": "KANE"
+        },
+        {
+          "word": "4A",
+          "guess": "OMAR"
+        },
+        {
+          "word": "6D",
+          "guess": "JALSA"
+        },
+        {
+          "word": "7A",
+          "guess": "KAREENA"
+        },
+        {
+          "word": "8A",
+          "guess": "NEHA"
+        },
+        {
+          "word": "1A",
+          "guess": ""
+        },
+        {
+          "word": "5D",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 5
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "2D",
+          "guess": "IPO"
+        },
+        {
+          "word": "3D",
+          "guess": "KANE"
+        },
+        {
+          "word": "4A",
+          "guess": "OMAR"
+        },
+        {
+          "word": "6D",
+          "guess": "JALSA"
+        },
+        {
+          "word": "7A",
+          "guess": "KAREENA"
+        },
+        {
+          "word": "1A",
+          "guess": ""
+        },
+        {
+          "word": "5D",
+          "guess": ""
+        },
+        {
+          "word": "8A",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 5
+    }
+  ]
+}

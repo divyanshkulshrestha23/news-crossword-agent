@@ -1,0 +1,240 @@
+{
+  "puzzle_id": "untrained-3",
+  "news_date": "2027-01-01",
+  "grid": [
+    "#BRISBANE",
+    "#R#######",
+    "TANMAY###",
+    "#D#U#####",
+    "#Y#L##K#K",
+    "##JAMDANI",
+    "###Y##R#A",
+    "UTHAPPA#R",
+    "###M##M#A"
+  ],
+  "words": [
+    {
+      "id": "1A",
+      "direction": "across",
+      "row": 1,
+      "col": 2,
+      "answer": "BRISBANE",
+      "clue": "The Australian city where Polish tennis star Iga Swiatek has chosen to begin her 2027 season.",
+      "topic": "sports",
+      "source": {
+        "title": "Refreshed Swiatek Eyeing 'Childhood Dream' Career Grand Slam In Australia",
+        "url": "https://sports.ndtv.com/tennis/refreshed-swiatek-eyeing-childhood-dream-career-grand-slam-in-australia-12536782",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 2,
+      "answer": "BRADY",
+      "clue": "Seven-time champion who questioned if the San Francisco 49ers can beat the Chiefs.",
+      "topic": "sports",
+      "source": {
+        "title": "Tom Brady Questions If San Francisco 49ers Can Beat Kansas City Chiefs",
+        "url": "https://sports.ndtv.com/us/nfl/why-tom-brady-believes-kansas-city-chiefs-could-be-the-one-team-san-francisco-49ers-cannot-afford-to-face-again-12538405",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "2A",
+      "direction": "across",
+      "row": 3,
+      "col": 1,
+      "answer": "TANMAY",
+      "clue": "The real first name of popular gaming streamer ScoutOP, who recently confirmed his breakup with Kaashvi Hiranandani.",
+      "topic": "entertainment",
+      "source": {
+        "title": "Bigg Boss 20 finalist ScoutOP confirms breakup with girlfriend Kaashvi, takes blame",
+        "url": "https://www.indiatoday.in/entertainment/story/scoutop-kaashvi-breakup-gamer-accepts-responsibility-requests-privacy-3073568-2027-01-01",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 3,
+      "col": 4,
+      "answer": "MULAYAM",
+      "clue": "The veteran politician whose sidelining by his son was compared to Aurangzeb's treatment of his father.",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Himanta Sarma's 'Aurangzeb' Jibe At Akhilesh Yadav, His Party Hits Back",
+        "url": "https://www.ndtv.com/india-news/up-elections-2027-himanta-biswa-sarmas-aurangzeb-jibe-at-akhilesh-yadav-his-party-sp-hits-back-12537575",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 5,
+      "col": 7,
+      "answer": "KARAM",
+      "clue": "The character played by Vicky Kaushal who is Samar's best friend in Sanjay Leela Bhansali's Love & War.",
+      "topic": "entertainment",
+      "source": {
+        "title": "'Keeps reminding me of Bombay Velvet': Ranbir Kapoor's Love & War look sparks comparisons!",
+        "url": "https://www.indiatimes.com/trending/keeps-reminding-me-of-bombay-velvet-ranbir-kapoors-love-war-look-sparks-comparisons/articleshow/137219553.html",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "5D",
+      "direction": "down",
+      "row": 5,
+      "col": 9,
+      "answer": "KIARA",
+      "clue": "Actress who, along with Sidharth, welcomed 2027 with 'fuller hearts' in an Instagram post.",
+      "topic": "entertainment",
+      "source": {
+        "title": "Kiara-Sidharth Welcome 2027 With 'Fuller Hearts'. See Loved-Up Post",
+        "url": "https://www.ndtv.com/entertainment/kiara-advani-sidharth-malhotra-welcome-2027-with-fuller-hearts-see-loved-up-post-12538790",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 6,
+      "col": 3,
+      "answer": "JAMDANI",
+      "clue": "The traditional variety of Dhakai garment sent by Bangladesh's Prime Minister as a gift to Narendra Modi.",
+      "topic": "current_affairs",
+      "source": {
+        "title": "In New Year Wish To PM Modi, Bangladesh PM Seeks Reset In Ties With India",
+        "url": "https://www.ndtv.com/world-news/in-new-year-wish-to-pm-narendra-modi-bangladesh-pm-tarique-rahman-seeks-reset-in-ties-with-india-12538580",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 8,
+      "col": 1,
+      "answer": "UTHAPPA",
+      "clue": "Former Indian batter who warned that constant selection changes could threaten the team's 2027 ODI World Cup chances.",
+      "topic": "sports",
+      "source": {
+        "title": "'Biggest Threat To Winning The World Cup': Gill, Gambhir Sent Big Warning",
+        "url": "https://sports.ndtv.com/cricket/biggest-threat-to-winning-the-world-cup-shubman-gill-gautam-gambhir-sent-big-warning-12538973",
+        "published_date": "2027-01-01"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "BRISBANE"
+        },
+        {
+          "word": "1D",
+          "guess": "BRADY"
+        },
+        {
+          "word": "5D",
+          "guess": "KIARA"
+        },
+        {
+          "word": "7A",
+          "guess": "UTHAPPA"
+        },
+        {
+          "word": "2A",
+          "guess": ""
+        },
+        {
+          "word": "3D",
+          "guess": ""
+        },
+        {
+          "word": "4D",
+          "guess": ""
+        }
+      ],
+      "gave_up": true,
+      "words_solved": 4
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "BRADY"
+        },
+        {
+          "word": "2A",
+          "guess": "TANMAY"
+        },
+        {
+          "word": "5D",
+          "guess": "KIARA"
+        },
+        {
+          "word": "7A",
+          "guess": "GAMBHIR"
+        },
+        {
+          "word": "1A",
+          "guess": ""
+        },
+        {
+          "word": "3D",
+          "guess": ""
+        },
+        {
+          "word": "4D",
+          "guess": "VICKY"
+        }
+      ],
+      "gave_up": true,
+      "words_solved": 3
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "BRADY"
+        },
+        {
+          "word": "5D",
+          "guess": "KIARA"
+        },
+        {
+          "word": "6A",
+          "guess": "JAMDANI"
+        },
+        {
+          "word": "7A",
+          "guess": "GAMBHIR"
+        },
+        {
+          "word": "1A",
+          "guess": ""
+        },
+        {
+          "word": "2A",
+          "guess": ""
+        },
+        {
+          "word": "3D",
+          "guess": ""
+        },
+        {
+          "word": "4D",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 3
+    }
+  ]
+}

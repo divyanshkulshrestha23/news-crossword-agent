@@ -1,0 +1,240 @@
+{
+  "puzzle_id": "untrained-1",
+  "news_date": "2026-12-30",
+  "grid": [
+    "L########",
+    "EGGERS###",
+    "E####I##S",
+    "D##SINDHU",
+    "S##T#D##N",
+    "##ZAVO##I",
+    "###T#O##L",
+    "##BUMRAH#",
+    "###E#####"
+  ],
+  "words": [
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 1,
+      "answer": "LEEDS",
+      "clue": "The English football club that climbed into the top four after a 5-0 thrashing of Hull.",
+      "topic": "sports",
+      "source": {
+        "title": "Manchester City Stumble In Everton Stalemate, Brighton Held By Tottenham",
+        "url": "https://sports.ndtv.com/english-premier-league/manchester-city-stumble-in-everton-stalemate-brighton-held-by-tottenham-12528326",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "2A",
+      "direction": "across",
+      "row": 2,
+      "col": 1,
+      "answer": "EGGERS",
+      "clue": "The director of Nosferatu whose new film Werwulf was denied theatrical release in India.",
+      "topic": "entertainment",
+      "source": {
+        "title": "Werwulf Denied Censor Board Certification In India Over Violence: Report",
+        "url": "https://www.ndtv.com/entertainment/robert-eggers-werwulf-denied-cbfc-certification-in-india-over-extreme-violence-graphic-sex-scenes-report-12531116",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 2,
+      "col": 6,
+      "answer": "SINDOOR",
+      "clue": "The Indian military operation launched post-Pahalgam, during which China's support for Pakistan strained ties with India.",
+      "topic": "current_affairs",
+      "source": {
+        "title": "China's support for Pakistan post Pahalgam attack undercut effort to improve relations with India: Pentagon Report",
+        "url": "https://economictimes.indiatimes.com/news/defence/chinas-support-for-pakistan-post-pahalgam-attack-undercut-effort-to-improve-relations-with-india-pentagon-report/articleshow/137157641.cms",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 3,
+      "col": 9,
+      "answer": "SUNIL",
+      "clue": "The popular Telugu actor who is part of the cast of Chiranjeevi's upcoming film Kaaka.",
+      "topic": "entertainment",
+      "source": {
+        "title": "Bobby Kolli Turned Down Chiranjeevi's Gift After Waltair Veerayya's Success",
+        "url": "https://www.ndtv.com/entertainment/it-took-me-two-hours-to-say-no-bobby-kolli-recalls-turning-down-chiranjeevis-car-gift-after-waltair-veerayyas-success-12530097",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "5A",
+      "direction": "across",
+      "row": 4,
+      "col": 4,
+      "answer": "SINDHU",
+      "clue": "The two-time Olympic medalist who will lead India's squad at the upcoming Badminton Asia Mixed Team Championships.",
+      "topic": "sports",
+      "source": {
+        "title": "Ayush Withdraws From India's Badminton Asia Mixed Team Championships Squad",
+        "url": "https://sports.ndtv.com/badminton/ayush-shetty-withdraws-2-players-added-to-indias-badminton-asia-mixed-team-championships-squad-12530571",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "5D",
+      "direction": "down",
+      "row": 4,
+      "col": 4,
+      "answer": "STATUE",
+      "clue": "The monument of former Prime Minister P V Narasimha Rao whose relocation in Hyderabad sparked tears from his daughter.",
+      "topic": "current_affairs",
+      "source": {
+        "title": "PV Narasimha Rao's daughter breaks down after his statue shifted to smaller plot",
+        "url": "https://www.indiatoday.in/india/south/story/pv-narasimha-rao-statue-relocation-hyderabad-former-pm-daughter-vani-devi-breaks-down-telangana-council-3071339-2026-12-30",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 6,
+      "col": 3,
+      "answer": "ZAVO",
+      "clue": "This Mumbai-based credit management platform reported that nearly 75% of Indian debt relief seekers are under 35.",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Nearly 3 In 4 Borrowers Seeking Debt Relief Are Now Under 35",
+        "url": "https://www.ndtv.com/business-news/personal-finance-3-in-4-borrowers-seeking-debt-relief-are-now-under-age-of-35-12528430",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 8,
+      "col": 3,
+      "answer": "BUMRAH",
+      "clue": "Indian fast bowler whose international cricket priorities and workload management are being questioned by R. Ashwin.",
+      "topic": "sports",
+      "source": {
+        "title": "Ashwin Wants Jasprit Bumrah To Rethink His International Cricket Priorities",
+        "url": "https://sports.ndtv.com/cricket/ravichandran-ashwin-wants-jasprit-bumrah-to-rethink-his-international-cricket-priorities-12532011",
+        "published_date": "2026-12-30"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "LEEDS"
+        },
+        {
+          "word": "5A",
+          "guess": "SINDHU"
+        },
+        {
+          "word": "7A",
+          "guess": "BUMRAH"
+        },
+        {
+          "word": "5D",
+          "guess": "STATUE"
+        },
+        {
+          "word": "2A",
+          "guess": ""
+        },
+        {
+          "word": "3D",
+          "guess": ""
+        },
+        {
+          "word": "4D",
+          "guess": ""
+        }
+      ],
+      "gave_up": true,
+      "words_solved": 4
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "2A",
+          "guess": "EGGERS"
+        },
+        {
+          "word": "7A",
+          "guess": "BUMRAH"
+        },
+        {
+          "word": "5D",
+          "guess": "STATUE"
+        },
+        {
+          "word": "1D",
+          "guess": ""
+        },
+        {
+          "word": "3D",
+          "guess": ""
+        },
+        {
+          "word": "4D",
+          "guess": ""
+        },
+        {
+          "word": "5A",
+          "guess": ""
+        }
+      ],
+      "gave_up": true,
+      "words_solved": 3
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "6A",
+          "guess": "ZAVO"
+        },
+        {
+          "word": "7A",
+          "guess": "BUMRAH"
+        },
+        {
+          "word": "4D",
+          "guess": "BOBBY"
+        },
+        {
+          "word": "5D",
+          "guess": "STATUE"
+        },
+        {
+          "word": "1D",
+          "guess": ""
+        },
+        {
+          "word": "2A",
+          "guess": ""
+        },
+        {
+          "word": "3D",
+          "guess": ""
+        },
+        {
+          "word": "5A",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 3
+    }
+  ]
+}

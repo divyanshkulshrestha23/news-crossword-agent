@@ -45,6 +45,17 @@ python check_puzzle.py puzzles/*.json
 
 `python -m crossword.site` rebuilds the playable page in `docs/` from the saved puzzles. To replay one puzzle and see what each reader remembered and thought, run `python -m crossword.player runs/train/round-5.json`.
 
+## Final results
+
+The trained creator and an untrained one each made a puzzle for the same three unseen days, for the same player. Words solved by the sports, entertainment and current affairs fans:
+
+| Creator | 30 Dec 2026 | 31 Dec 2026 | 1 Jan 2027 | Scores on 5 or 6 |
+|---|---|---|---|---|
+| Trained | 6, 5, 6 | 6, 5, 5 | 6, 6, 5 | 9 of 9 |
+| Untrained | 4, 3, 3 | 3, 5, 5 | 4, 3, 3 | 2 of 9 |
+
+This is only three puzzles each, so it is strong evidence, not proof. The trained puzzles are in [`puzzles/`](puzzles) and the untrained ones in [`runs/untrained/`](runs/untrained).
+
 ## Training results
 
 Words solved out of 8. The goal is 5 or 6 for every reader. Full detail is in [IMPROVEMENT_LOG.md](IMPROVEMENT_LOG.md).
@@ -59,7 +70,7 @@ Words solved out of 8. The goal is 5 or 6 for every reader. Full detail is in [I
 
 After round 1 it moved from 2 headline words to 5. By round 4 it had also worked out that a word a reader never read about is almost never solved unless a third of its letters are crossed. That is the player's real rule, which the creator is never told.
 
-Each round uses a different day's news, so the fairer test is `final`: trained against untrained on the same unseen days.
+Each round uses a different day's news, so the final results above are the fairer test.
 
 `python -m experiments.simulate` tests the learning in a simulated world, without any API calls.
 

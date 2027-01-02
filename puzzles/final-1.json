@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "final-1",
+  "news_date": "2026-12-30",
+  "grid": [
+    "#E##Z####",
+    "#VARANASI",
+    "#E##V####",
+    "#R#COMBS#",
+    "#T####U#S",
+    "#O####M#U",
+    "#N#LEBRON",
+    "######A#I",
+    "##SMITH#L"
+  ],
+  "words": [
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 2,
+      "answer": "EVERTON",
+      "clue": "Struggling Premier League football club that held Manchester City to a 0-0 draw on Tuesday.",
+      "topic": "sports",
+      "source": {
+        "title": "Manchester City Stumble In Everton Stalemate, Brighton Held By Tottenham",
+        "url": "https://sports.ndtv.com/english-premier-league/manchester-city-stumble-in-everton-stalemate-brighton-held-by-tottenham-12528326",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 5,
+      "answer": "ZAVO",
+      "clue": "The Mumbai-based digital credit management platform that reported a massive surge in debt settlement requests from young Indians.",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Nearly 3 In 4 Borrowers Seeking Debt Relief Are Now Under 35",
+        "url": "https://www.ndtv.com/business-news/personal-finance-3-in-4-borrowers-seeking-debt-relief-are-now-under-age-of-35-12528430",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "3A",
+      "direction": "across",
+      "row": 2,
+      "col": 2,
+      "answer": "VARANASI",
+      "clue": "Indian city where traditional crafts like pink Meenakari have seen a major revival under a government scheme.",
+      "topic": "current_affairs",
+      "source": {
+        "title": "One District One Product scheme revives Varanasi crafts, drives multi-crore trade",
+        "url": "https://www.indiatoday.in/india/video/odop-revives-varanasi-crafts-drives-multi-crore-trade-and-livelihoods-utrith-3071848-2026-12-30",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "4A",
+      "direction": "across",
+      "row": 4,
+      "col": 4,
+      "answer": "COMBS",
+      "clue": "Last name of the music mogul whose federal prison release date has been shifted to January 2028.",
+      "topic": "entertainment",
+      "source": {
+        "title": "Sean 'Diddy' Combs' prison release date moved up to January 2028",
+        "url": "https://economictimes.indiatimes.com/news/international/world-news/sean-diddy-combs-prison-release-date-moved-up-to-january-2028/articleshow/137156850.cms",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "5D",
+      "direction": "down",
+      "row": 4,
+      "col": 7,
+      "answer": "BUMRAH",
+      "clue": "Last name of the premier Indian fast bowler whose international cricket priorities and injury management are being debated.",
+      "topic": "sports",
+      "source": {
+        "title": "Ashwin Wants Jasprit Bumrah To Rethink His International Cricket Priorities",
+        "url": "https://sports.ndtv.com/cricket/ravichandran-ashwin-wants-jasprit-bumrah-to-rethink-his-international-cricket-priorities-12532011",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "6D",
+      "direction": "down",
+      "row": 5,
+      "col": 9,
+      "answer": "SUNIL",
+      "clue": "The popular Telugu actor who is part of the cast in Chiranjeevi's upcoming 2027 action film Kaaka.",
+      "topic": "entertainment",
+      "source": {
+        "title": "Bobby Kolli Turned Down Chiranjeevi's Gift After Waltair Veerayya's Success",
+        "url": "https://www.ndtv.com/entertainment/it-took-me-two-hours-to-say-no-bobby-kolli-recalls-turning-down-chiranjeevis-car-gift-after-waltair-veerayyas-success-12530097",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 7,
+      "col": 4,
+      "answer": "LEBRON",
+      "clue": "First name of the legendary basketball player who broke his own record as the oldest NBA player with a triple-double.",
+      "topic": "sports",
+      "source": {
+        "title": "76ers Crush Kings As LeBron James Sets NBA Triple-Double Age Record",
+        "url": "https://sports.ndtv.com/us/nba/philadelphia-76ers-crush-sacramento-kings-128-85-as-lebron-james-sets-nba-triple-double-age-record-in-23-minutes-12529612",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 9,
+      "col": 3,
+      "answer": "SMITH",
+      "clue": "The Australian batter whose unbeaten 64 on Day 4 kept his team alive in the Melbourne Boxing Day Test.",
+      "topic": "sports",
+      "source": {
+        "title": "Australia vs New Zealand third Test Day 5: Live Cricket Score And Updates",
+        "url": "https://sports.ndtv.com/cricket/australia-vs-new-zealand-third-test-day-5-live-cricket-score-and-updates-12528425",
+        "published_date": "2026-12-30"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "EVERTON"
+        },
+        {
+          "word": "3A",
+          "guess": "VARANASI"
+        },
+        {
+          "word": "4A",
+          "guess": "COMBS"
+        },
+        {
+          "word": "5D",
+          "guess": "BUMRAH"
+        },
+        {
+          "word": "7A",
+          "guess": "LEBRON"
+        },
+        {
+          "word": "8A",
+          "guess": "SMITH"
+        },
+        {
+          "word": "2D",
+          "guess": ""
+        },
+        {
+          "word": "6D",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "EVERTON"
+        },
+        {
+          "word": "3A",
+          "guess": "VARANASI"
+        },
+        {
+          "word": "4A",
+          "guess": "COMBS"
+        },
+        {
+          "word": "5D",
+          "guess": "BUMRAH"
+        },
+        {
+          "word": "7A",
+          "guess": "LEBRON"
+        },
+        {
+          "word": "2D",
+          "guess": ""
+        },
+        {
+          "word": "6D",
+          "guess": ""
+        },
+        {
+          "word": "8A",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 5
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "EVERTON"
+        },
+        {
+          "word": "2D",
+          "guess": "ZAVO"
+        },
+        {
+          "word": "3A",
+          "guess": "VARANASI"
+        },
+        {
+          "word": "4A",
+          "guess": "COMBS"
+        },
+        {
+          "word": "5D",
+          "guess": "BUMRAH"
+        },
+        {
+          "word": "7A",
+          "guess": "LEBRON"
+        },
+        {
+          "word": "6D",
+          "guess": ""
+        },
+        {
+          "word": "8A",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    }
+  ]
+}

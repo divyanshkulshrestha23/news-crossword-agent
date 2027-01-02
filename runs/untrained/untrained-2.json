@@ -1,0 +1,240 @@
+{
+  "puzzle_id": "untrained-2",
+  "news_date": "2026-12-31",
+  "grid": [
+    "#COMPUTER",
+    "####O####",
+    "##D#MINGS",
+    "##IPO###I",
+    "##W#N###N",
+    "#RANAUT#H",
+    "##L#####A",
+    "VAISHNAW#",
+    "#########"
+  ],
+  "words": [
+    {
+      "id": "1A",
+      "direction": "across",
+      "row": 1,
+      "col": 2,
+      "answer": "COMPUTER",
+      "clue": "The iconic virtual assistant of Kaun Banega Crorepati, whose humorous 'biopic' was narrated by Kiku Sharda.",
+      "topic": "entertainment",
+      "source": {
+        "title": "Kaun Banega Crorepati 18: Kiku Sharda expresses gratitude to Amitabh Bachchan for being ‘generous in appreciating his comedy’",
+        "url": "https://timesofindia.indiatimes.com/tv/news/hindi/kaun-banea-crorepati-18-kiku-sharda-expresses-gratitude-to-amitabh-bachchan-for-being-generous-in-appreciating-his-comedy/articleshow/137209727.cms",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 5,
+      "answer": "POMONA",
+      "clue": "The Southern California city where cricket matches will be played during the 2028 Los Angeles Games.",
+      "topic": "sports",
+      "source": {
+        "title": "India qualify for cricket in LA 2028 Olympics, Pakistan face tough road",
+        "url": "https://www.indiatoday.in/sports/cricket/story/cricket-olympics-2028-los-angeles-qualified-teams-cut-off-date-3072763-2026-12-31",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 3,
+      "col": 3,
+      "answer": "DIWALI",
+      "clue": "Festival during which superstar Mohanlal paid a special visit to the Bigg Boss Malayalam 8 house.",
+      "topic": "entertainment",
+      "source": {
+        "title": "Bigg Boss Malayalam 8 fame Gautham G Sasi looks back at his cherished fanboy moments with Mohanlal",
+        "url": "https://timesofindia.indiatimes.com/tv/news/malayalam/bigg-boss-malayalam-8-fame-gautham-g-sasi-looks-back-at-his-cherished-fanboy-moments-with-mohanlal/articleshow/137197010.cms",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "4A",
+      "direction": "across",
+      "row": 3,
+      "col": 5,
+      "answer": "MINGS",
+      "clue": "The Aston Villa defender whose first-half red card helped spark Liverpool's 5-2 comeback victory.",
+      "topic": "sports",
+      "source": {
+        "title": "Arsenal Survive Fulham Scare To Extend PL Lead, Rashford Rescues Man Utd",
+        "url": "https://sports.ndtv.com/football/arsenal-survive-fulham-scare-to-extend-premier-league-lead-marcus-rashford-rescues-manchester-united-12532685",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "5D",
+      "direction": "down",
+      "row": 3,
+      "col": 9,
+      "answer": "SINHA",
+      "clue": "The Jammu and Kashmir Lieutenant Governor whose nomination of five members to the assembly was challenged in court.",
+      "topic": "current_affairs",
+      "source": {
+        "title": "As J&K HC entertains Farooq Abdullah's plea on L-G's nominations to assembly, what next?",
+        "url": "https://www.indiatoday.in/india-today-insight/story/as-jk-hc-entertains-farooq-abdullahs-plea-on-l-gs-nominations-to-assembly-what-next-3072798-2026-12-31",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 4,
+      "col": 3,
+      "answer": "IPO",
+      "clue": "The type of public offering market in India that hit a record Rs 1.93 lakh crore in 2026.",
+      "topic": "current_affairs",
+      "source": {
+        "title": "India's IPO market hits record Rs 1.93 lakh crore in 2026",
+        "url": "https://economictimes.indiatimes.com/markets/ipos/fpos/indias-ipo-market-hits-record-rs-1-93-lakh-crore-in-2026/articleshow/137184957.cms",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 6,
+      "col": 2,
+      "answer": "RANAUT",
+      "clue": "The actor whose 'flagbearer of nepotism' remarks Karan Johar chose to keep in a 2017 episode.",
+      "topic": "entertainment",
+      "source": {
+        "title": "Karan Johar reveals why he kept Kangana Ranaut's 'flagbearer of nepotism' remark",
+        "url": "https://www.indiatoday.in/movies/celebrities/story/karan-johar-reveals-why-he-kept-kangana-ranauts-flagbearer-of-nepotism-remark-3072306-2026-12-31",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 8,
+      "col": 1,
+      "answer": "VAISHNAW",
+      "clue": "The Indian Railway Minister who reviewed a comprehensive plan in December 2026 to introduce 200 additional Delhi-region trains.",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Government Plans 200 More Trains For Delhi Region Over Next 4 Years",
+        "url": "https://www.ndtv.com/delhi-news/government-plans-200-more-trains-for-delhi-region-over-next-4-years-12536395",
+        "published_date": "2026-12-31"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "2D",
+          "guess": "POMONA"
+        },
+        {
+          "word": "4A",
+          "guess": "MINGS"
+        },
+        {
+          "word": "6A",
+          "guess": "IPO"
+        },
+        {
+          "word": "1A",
+          "guess": ""
+        },
+        {
+          "word": "3D",
+          "guess": ""
+        },
+        {
+          "word": "5D",
+          "guess": ""
+        }
+      ],
+      "gave_up": true,
+      "words_solved": 3
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "COMPUTER"
+        },
+        {
+          "word": "6A",
+          "guess": "IPO"
+        },
+        {
+          "word": "2D",
+          "guess": "POMONA"
+        },
+        {
+          "word": "5D",
+          "guess": "SINHA"
+        },
+        {
+          "word": "4A",
+          "guess": "MINGS"
+        },
+        {
+          "word": "3D",
+          "guess": ""
+        },
+        {
+          "word": "7A",
+          "guess": ""
+        },
+        {
+          "word": "8A",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 5
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "6A",
+          "guess": "IPO"
+        },
+        {
+          "word": "7A",
+          "guess": "RANAUT"
+        },
+        {
+          "word": "8A",
+          "guess": "VAISHNAW"
+        },
+        {
+          "word": "2D",
+          "guess": "POMONA"
+        },
+        {
+          "word": "3D",
+          "guess": "DIWALI"
+        },
+        {
+          "word": "1A",
+          "guess": ""
+        },
+        {
+          "word": "4A",
+          "guess": ""
+        },
+        {
+          "word": "5D",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 5
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "trained": {
+    "solved": {
+      "2026-12-30": {
+        "sports_fan": 6,
+        "entertainment_fan": 5,
+        "current_affairs_fan": 6
+      },
+      "2026-12-31": {
+        "sports_fan": 6,
+        "entertainment_fan": 5,
+        "current_affairs_fan": 5
+      },
+      "2027-01-01": {
+        "sports_fan": 6,
+        "entertainment_fan": 6,
+        "current_affairs_fan": 5
+      }
+    },
+    "on_target": 9,
+    "out_of": 9,
+    "average_distance_from_target": 0.0
+  },
+  "untrained": {
+    "solved": {
+      "2026-12-30": {
+        "sports_fan": 4,
+        "entertainment_fan": 3,
+        "current_affairs_fan": 3
+      },
+      "2026-12-31": {
+        "sports_fan": 3,
+        "entertainment_fan": 5,
+        "current_affairs_fan": 5
+      },
+      "2027-01-01": {
+        "sports_fan": 4,
+        "entertainment_fan": 3,
+        "current_affairs_fan": 3
+      }
+    },
+    "on_target": 2,
+    "out_of": 9,
+    "average_distance_from_target": 1.33
+  }
+}

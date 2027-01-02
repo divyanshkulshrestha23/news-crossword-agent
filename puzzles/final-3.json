@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "final-3",
+  "news_date": "2027-01-01",
+  "grid": [
+    "##SCOUTOP",
+    "########E",
+    "##UTHAPPA",
+    "###H####R",
+    "#STARC##C",
+    "#A#L####E",
+    "#MUIZZU##",
+    "#A#######",
+    "TRUMP####"
+  ],
+  "words": [
+    {
+      "id": "1A",
+      "direction": "across",
+      "row": 1,
+      "col": 3,
+      "answer": "SCOUTOP",
+      "clue": "YouTube gamer and Bigg Boss 20 finalist who confirmed his breakup with Kaashvi Hiranandani.",
+      "topic": "entertainment",
+      "source": {
+        "title": "Bigg Boss 20 finalist ScoutOP confirms breakup with girlfriend Kaashvi, takes blame",
+        "url": "https://www.indiatoday.in/entertainment/story/scoutop-kaashvi-breakup-gamer-accepts-responsibility-requests-privacy-3073568-2027-01-01",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 9,
+      "answer": "PEARCE",
+      "clue": "Last name of the RAW General Manager who thanked a young WWE fan for a holiday card.",
+      "topic": "entertainment",
+      "source": {
+        "title": "Adam Pearce Gets A Christmas Surprise From Young Fan",
+        "url": "https://sports.ndtv.com/us/wwe/wwes-adam-pearce-gets-a-special-christmas-surprise-from-a-young-fan-12537817",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "3A",
+      "direction": "across",
+      "row": 3,
+      "col": 3,
+      "answer": "UTHAPPA",
+      "clue": "Former Indian cricketer, last name, who warned that constant chopping and changing of the squad hurts World Cup prospects.",
+      "topic": "sports",
+      "source": {
+        "title": "'Biggest Threat To Winning The World Cup': Gill, Gambhir Sent Big Warning",
+        "url": "https://sports.ndtv.com/cricket/biggest-threat-to-winning-the-world-cup-shubman-gill-gautam-gambhir-sent-big-warning-12538973",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 3,
+      "col": 4,
+      "answer": "THALI",
+      "clue": "Traditional Indian platter meal that Israel's Ambassador-designate Sharon Bar-li posted about enjoying for the first time.",
+      "topic": "other",
+      "source": {
+        "title": "Israel's Ambassador-Designate Sharon Bar-li Enjoys Her First Indian Thali",
+        "url": "https://www.ndtv.com/offbeat/to-die-for-israels-ambassador-designate-sharon-bar-li-enjoys-her-first-indian-thali-12537029",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "5A",
+      "direction": "across",
+      "row": 5,
+      "col": 2,
+      "answer": "STARC",
+      "clue": "Last name of the veteran Australian pacer who revealed plans to focus entirely on Test cricket.",
+      "topic": "sports",
+      "source": {
+        "title": "Starc To Retire From White-Ball Cricket? Australia Pacer Makes Clear Plan",
+        "url": "https://sports.ndtv.com/cricket/mitchell-starc-to-retire-from-white-ball-cricket-australia-pacer-makes-clear-plan-12537294",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "5D",
+      "direction": "down",
+      "row": 5,
+      "col": 2,
+      "answer": "SAMAR",
+      "clue": "The retro-styled Air Force pilot character played by Ranbir Kapoor in the movie Love & War.",
+      "topic": "entertainment",
+      "source": {
+        "title": "'Keeps reminding me of Bombay Velvet': Ranbir Kapoor's Love & War look sparks comparisons!",
+        "url": "https://www.indiatimes.com/trending/keeps-reminding-me-of-bombay-velvet-ranbir-kapoors-love-war-look-sparks-comparisons/articleshow/137219553.html",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 7,
+      "col": 2,
+      "answer": "MUIZZU",
+      "clue": "Last name of the Maldives President whose anti-India rhetoric is seen as a pre-election campaign strategy.",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Maldives President Muizzu’s anti-India rhetoric part of his pre-election campaign strategy",
+        "url": "https://economictimes.indiatimes.com/news/india/maldives-president-muizzus-anti-india-rhetoric-part-of-his-pre-election-campaign-strategy/articleshow/137215443.cms",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 9,
+      "col": 1,
+      "answer": "TRUMP",
+      "clue": "The US President whose 'America First' trade policy was credited with securing multiple bilateral agreements in 2026.",
+      "topic": "current_affairs",
+      "source": {
+        "title": "USTR Greer lists trade deal with India among concrete wins in 2026",
+        "url": "https://economictimes.indiatimes.com/small-biz/trade/exports/insights/ustr-greer-lists-trade-deal-with-india-among-concrete-wins-in-2026/articleshow/137217323.cms",
+        "published_date": "2027-01-01"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "SCOUTOP"
+        },
+        {
+          "word": "2D",
+          "guess": "PEARCE"
+        },
+        {
+          "word": "4D",
+          "guess": "THALI"
+        },
+        {
+          "word": "5A",
+          "guess": "STARC"
+        },
+        {
+          "word": "3A",
+          "guess": "UTHAPPA"
+        },
+        {
+          "word": "6A",
+          "guess": "MUIZZU"
+        },
+        {
+          "word": "5D",
+          "guess": "SIMBA"
+        },
+        {
+          "word": "7A",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "SCOUTOP"
+        },
+        {
+          "word": "2D",
+          "guess": "PEARCE"
+        },
+        {
+          "word": "4D",
+          "guess": "THALI"
+        },
+        {
+          "word": "5A",
+          "guess": "STARC"
+        },
+        {
+          "word": "5D",
+          "guess": "SAMAR"
+        },
+        {
+          "word": "6A",
+          "guess": "MUIZZU"
+        },
+        {
+          "word": "3A",
+          "guess": ""
+        },
+        {
+          "word": "7A",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "4D",
+          "guess": "THALI"
+        },
+        {
+          "word": "1A",
+          "guess": "SCOUTOP"
+        },
+        {
+          "word": "2D",
+          "guess": "PEARCE"
+        },
+        {
+          "word": "5A",
+          "guess": "STARC"
+        },
+        {
+          "word": "6A",
+          "guess": "MUIZZU"
+        },
+        {
+          "word": "3A",
+          "guess": ""
+        },
+        {
+          "word": "5D",
+          "guess": ""
+        },
+        {
+          "word": "7A",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 5
+    }
+  ]
+}
